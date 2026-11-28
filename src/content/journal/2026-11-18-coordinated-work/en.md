@@ -19,7 +19,7 @@ Pavel Valentov describes the practical starting point for the programme (English
 
 > For agent-based work in Talomnia, I needed to connect company needs, people's competencies, processes and resource allocation. There are many individual classifications and models. But I have not yet found an integrated system that meets our requirements.
 
-For [Talomnia](https://talomnia.com/en), this raises questions about which knowledge and competencies a particular job actually requires, how people, agents and available resources fit together, and when there is insufficient information to make a recommendation. Talomnia's practical questions and the engineering work of the Arcanada ecosystem help formulate the programme's tasks and constraints. The proposed contribution still needs comparison with prior research, including coordination theory, and testing in practical cases.
+For [Talomnia](https://talomnia.com/en/blog/coordinated-work-2026-11-18), this raises questions about which knowledge and competencies a particular job actually requires, how people, agents and available resources fit together, and when there is insufficient information to make a recommendation. Talomnia's practical questions and the engineering work of the Arcanada ecosystem help formulate the programme's tasks and constraints. The proposed contribution still needs comparison with prior research, including coordination theory, and testing in practical cases.
 
 Author's announcement: [Telegram](https://t.me/valentovtypes/455) · [Arcanada AI on X](https://x.com/VeritasArcanaAI/status/2123093943373955265).
 
