@@ -21,20 +21,20 @@ import xml.etree.ElementTree as ET
 
 ORIGIN = "https://contract.place"
 LANGUAGES = ("en", "ru", "zh-Hans")
-LIMIT = 50
+LIMIT = 20
 CREATED = "2026-11-16T08:30:59Z"  # Committed feed creation time, never a build clock.
 ATOM = "http://www.w3.org/2005/Atom"
-CONTENT = "http://purl.org/rss/1.0/modules/content/"
+MEDIA = "http://search.yahoo.com/mrss/"
 XML = "http://www.w3.org/XML/1998/namespace"
 ET.register_namespace("atom", ATOM)
-ET.register_namespace("content", CONTENT)
+ET.register_namespace("media", MEDIA)
 LABELS = {
     "en": ("Knowledge Contract Arcana — Daily journal",
-           "Published daily journal issues from contract.place. Full articles and their canonical links."),
+           "Published daily journal issues from contract.place. Excerpts and links to the full articles."),
     "ru": ("Knowledge Contract Arcana — Ежедневный журнал",
-           "Опубликованные выпуски ежедневного журнала contract.place: полные статьи и ссылки на них."),
+           "Опубликованные выпуски ежедневного журнала contract.place: анонсы и ссылки на полные статьи."),
     "zh-Hans": ("Knowledge Contract Arcana — 每日专栏",
-                "contract.place 已发布的每日专栏：完整文章及其规范链接。"),
+                "contract.place 已发布的每日专栏：摘要及完整文章链接。"),
 }
 
 
@@ -169,6 +169,21 @@ def article_html(value: object, canonical: str) -> str:
     return "".join(parser.parts)
 
 
+class CoverImage(HTMLParser):
+    """Use article-specific local artwork only, never an arbitrary inline image."""
+
+    def __init__(self, slug: str) -> None:
+        super().__init__()
+        self.pattern = re.compile(re.escape(ORIGIN + "/assets/" + slug) + r"\.(?:jpg|jpeg|png|webp|avif)")
+        self.url: str | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "img" and self.url is None:
+            src = dict(attrs).get("src")
+            if src is not None and self.pattern.fullmatch(src):
+                self.url = src
+
+
 def entries(issues: object, language: str) -> list[dict]:
     if language not in LANGUAGES or not isinstance(issues, list):
         raise ValueError("Invalid journal feed input")
@@ -200,9 +215,13 @@ def entries(issues: object, language: str) -> list[dict]:
         if updated < published:
             raise ValueError("Journal updated date precedes publication")
         canonical = ORIGIN + "/" + language + "/journal/" + slug + "/"
+        # Preserve existing body validation without syndicating the body.
+        cover = CoverImage(slug)
+        cover.feed(article_html(page.get("html"), canonical))
+        cover.close()
         result.append({"id": canonical, "slug": slug, "title": title, "summary": summary,
                        "published": published, "updated": updated,
-                       "html": article_html(page.get("html"), canonical)})
+                       "cover": cover.url})
     result.sort(key=lambda item: (-date.fromisoformat(item["published"][:10]).toordinal(), item["slug"]))
     return result[:LIMIT]
 
@@ -245,7 +264,8 @@ def render(issues: object, language: str) -> dict[str, str]:
         child(item, "guid", entry["id"], isPermaLink="true")
         child(item, "pubDate", rfc822(entry["published"]))
         child(item, "description", entry["summary"])
-        child(item, f"{{{CONTENT}}}encoded", entry["html"])
+        if entry["cover"]:
+            child(item, f"{{{MEDIA}}}thumbnail", url=entry["cover"])
 
     atom = ET.Element("feed", {"xmlns": ATOM, f"{{{XML}}}lang": language})
     child(atom, "id", ORIGIN + feed_path(language, "atom"))
@@ -266,7 +286,8 @@ def render(issues: object, language: str) -> dict[str, str]:
         child(item, "published", entry["published"])
         child(item, "updated", entry["updated"])
         child(item, "summary", entry["summary"], type="text")
-        child(item, "content", entry["html"], type="html")
+        if entry["cover"]:
+            child(item, f"{{{MEDIA}}}thumbnail", url=entry["cover"])
     return {"rss": serialized(rss), "atom": serialized(atom)}
 
 

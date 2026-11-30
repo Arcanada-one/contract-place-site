@@ -17,7 +17,8 @@ SPEC = importlib.util.spec_from_file_location("journal_feeds", ROOT / "src/journ
 feeds = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(feeds)
 ATOM = {"a": feeds.ATOM}
-CONTENT = "{" + feeds.CONTENT + "}encoded"
+CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
+THUMBNAIL = "{" + feeds.MEDIA + "}thumbnail"
 
 
 def issue(slug="example", day="2026-11-15"):
@@ -51,7 +52,7 @@ class Fragment(HTMLParser):
 
 
 class JournalFeedTests(unittest.TestCase):
-    def test_all_languages_are_valid_xml_with_full_content_and_stable_links(self):
+    def test_all_languages_are_valid_xml_with_excerpts_and_stable_links(self):
         for lang in feeds.LANGUAGES:
             with self.subTest(lang=lang):
                 source = issue()
@@ -68,14 +69,32 @@ class JournalFeedTests(unittest.TestCase):
                 self.assertEqual(item.findtext("guid"), canonical)
                 self.assertEqual(item.find("guid").attrib["isPermaLink"], "true")
                 self.assertEqual(item.findtext("pubDate"), "Sun, 15 Nov 2026 00:00:00 GMT")
-                self.assertIn("<em>article</em>", item.findtext(CONTENT))
-                self.assertIn("Second paragraph.", item.findtext(CONTENT))
+                self.assertIsNone(item.find(CONTENT))
+                self.assertIsNone(item.find(THUMBNAIL))
+                self.assertEqual(item.findtext("link"), canonical)
                 self.assertEqual(entry.findtext("a:id", namespaces=ATOM), canonical)
-                self.assertEqual(entry.findtext("a:content", namespaces=ATOM), item.findtext(CONTENT))
-                self.assertEqual(entry.find("a:content", ATOM).attrib["type"], "html")
+                self.assertIsNone(entry.find("a:content", ATOM))
+                self.assertIsNone(entry.find(THUMBNAIL))
+                self.assertEqual(entry.findtext("a:summary", namespaces=ATOM), source["languages"][lang]["excerpt"])
+                self.assertEqual(entry.find("a:link[@rel='alternate']", ATOM).attrib["href"], canonical)
                 self.assertEqual(entry.findtext("a:updated", namespaces=ATOM), "2026-11-15T00:00:00Z")
                 self.assertEqual(atom.find("a:link[@rel='self']", ATOM).attrib["href"],
                                  f"https://contract.place/{lang}/journal/atom.xml")
+
+    def test_optional_cover_is_local_article_specific_and_not_a_body(self):
+        source = issue()
+        for lang in feeds.LANGUAGES:
+            source["languages"][lang]["html"] = (
+                '<p>Body not syndicated.</p><img src="/assets/other.png" alt="Illustration">'
+                '<img src="https://elsewhere.example/assets/example.jpg" alt="Unrelated external image">'
+                '<img src="/assets/example.webp" alt="Issue cover">')
+            result = feeds.render([source], lang)
+            rss = ET.fromstring(result["rss"]).find("channel/item")
+            atom = ET.fromstring(result["atom"]).find("a:entry", ATOM)
+            for entry in (rss, atom):
+                self.assertEqual([thumb.attrib["url"] for thumb in entry.findall(THUMBNAIL)],
+                                 ["https://contract.place/assets/example.webp"])
+            self.assertNotIn("Body not syndicated.", result["rss"] + result["atom"])
 
     def test_relative_urls_and_fragments_are_absolute_without_changing_link_text(self):
         canonical = "https://contract.place/ru/journal/example/"
@@ -93,7 +112,7 @@ class JournalFeedTests(unittest.TestCase):
         self.assertIn('<mspace width="1em"></mspace>', html)
         self.assertEqual(Fragment(html).text, Fragment(source).text)
 
-    def test_pandoc_table_semantics_survive_in_rss_and_atom_without_inline_css(self):
+    def test_validated_pandoc_table_semantics_survive_without_inline_css(self):
         # Pinned Pandoc emits integer-percent widths and cell alignment styles.
         # Preserve the entire semantic table, including headers, spans and links.
         table = (
@@ -124,13 +143,12 @@ class JournalFeedTests(unittest.TestCase):
             with self.subTest(lang=lang):
                 source["languages"][lang]["html"] = table
                 result = feeds.render([source], lang)
-                rss = ET.fromstring(result["rss"]).find("channel/item").findtext(CONTENT)
-                atom = ET.fromstring(result["atom"]).findtext("a:entry/a:content", namespaces=ATOM)
                 canonical = f"https://contract.place/{lang}/journal/example/"
-                self.assertEqual(rss, expected.format(canonical=canonical))
-                self.assertEqual(atom, rss)
-                self.assertNotIn("style=", rss)
-                self.assertEqual(Fragment(rss).text, Fragment(table).text)
+                safe = feeds.article_html(table, canonical)
+                self.assertEqual(safe, expected.format(canonical=canonical))
+                self.assertNotIn("style=", safe)
+                self.assertEqual(Fragment(safe).text, Fragment(table).text)
+                self.assertNotIn("No causal estimate.", result["rss"] + result["atom"])
 
     def test_pandoc_table_width_boundaries_and_each_alignment_are_discarded(self):
         canonical = "https://contract.place/en/journal/example/"
@@ -236,8 +254,9 @@ class JournalFeedTests(unittest.TestCase):
         after = ET.fromstring(feeds.render([second], "en")["atom"])
         self.assertEqual(before.findtext("a:entry/a:id", namespaces=ATOM),
                          after.findtext("a:entry/a:id", namespaces=ATOM))
-        self.assertNotEqual(before.findtext("a:entry/a:content", namespaces=ATOM),
-                            after.findtext("a:entry/a:content", namespaces=ATOM))
+        self.assertNotEqual(before.findtext("a:entry/a:title", namespaces=ATOM),
+                            after.findtext("a:entry/a:title", namespaces=ATOM))
+        self.assertIsNone(after.find("a:entry/a:content", ATOM))
 
     def test_declared_update_preserves_publication_identity_and_publication_order(self):
         original = issue("corrected", "2026-11-14")
@@ -287,7 +306,7 @@ class JournalFeedTests(unittest.TestCase):
         sources = [issue(f"entry-{index:03}", "2026-11-14") for index in range(60)]
         sources.append(issue("newest", "2026-11-15"))
         result = feeds.entries(sources, "en")
-        self.assertEqual(len(result), 50)
+        self.assertEqual(len(result), 20)
         self.assertEqual(result[0]["slug"], "newest")
         self.assertEqual(result[1]["slug"], "entry-000")
         self.assertEqual(feeds.render(sources, "en"), feeds.render(list(reversed(sources)), "en"))
@@ -316,7 +335,7 @@ class GeneratedJournalFeeds(unittest.TestCase):
         cls.issues = cls.catalogue["journal_issues"]
 
     def test_committed_feeds_match_only_manifest_daily_issues_in_each_locale(self):
-        expected = sorted(self.manifest["issues"], key=lambda row: (-date_ordinal(row["date"]), row["slug"]))[:50]
+        expected = sorted(self.manifest["issues"], key=lambda row: (-date_ordinal(row["date"]), row["slug"]))[:20]
         for lang in feeds.LANGUAGES:
             with self.subTest(lang=lang):
                 paths = {kind: ROOT / "public" / lang / "journal" / (kind + ".xml") for kind in ("rss", "atom")}
@@ -338,8 +357,17 @@ class GeneratedJournalFeeds(unittest.TestCase):
                     source = by_slug[row["slug"]]["languages"][lang]
                     self.assertEqual(rss_item.findtext("title"), source["title"])
                     self.assertEqual(rss_item.findtext("description"), source["excerpt"])
-                    self.assertEqual(Fragment(rss_item.findtext(CONTENT)).text, Fragment(source["html"]).text)
-                    self.assertEqual(atom_item.findtext("a:content", namespaces=ATOM), rss_item.findtext(CONTENT))
+                    self.assertIsNone(rss_item.find(CONTENT))
+                    self.assertIsNone(atom_item.find("a:content", ATOM))
+                    self.assertEqual(atom_item.findtext("a:summary", namespaces=ATOM), source["excerpt"])
+                    rss_cover, atom_cover = rss_item.find(THUMBNAIL), atom_item.find(THUMBNAIL)
+                    self.assertEqual(None if rss_cover is None else rss_cover.attrib,
+                                     None if atom_cover is None else atom_cover.attrib)
+                    if rss_cover is not None:
+                        relative = rss_cover.attrib["url"].removeprefix(feeds.ORIGIN + "/")
+                        self.assertTrue((ROOT / "public" / relative).is_file())
+                    if row["slug"] == "coordinated-work-2026-11-18":
+                        self.assertIsNotNone(rss_cover)
                     self.assertTrue((ROOT / "public" / lang / "journal" / row["slug"] / "index.html").is_file())
 
     def test_prerendered_discovery_and_visible_subscription_links(self):
