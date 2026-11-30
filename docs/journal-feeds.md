@@ -26,7 +26,7 @@ The sole membership source is the existing published daily-issue manifest,
 the source files against each declared SHA-256 and their front matter before
 the feed generator receives the compiled records.
 
-The first implementation includes the 50 most recent declared daily issues,
+The feeds include at most the 20 most recent published daily issues,
 ordered by authored date descending, then slug ascending. Each language uses
 that same membership window. Empty feeds remain valid.
 
@@ -38,14 +38,15 @@ storage and Lab data are outside these daily-Journal feeds. A future feed for
 another section needs that section's own actual publication membership and
 date metadata.
 
-Only the published article's existing localized title, excerpt and rendered
-body are reused. The generator does not author or translate an article.
-RSS has a summary in `description` and full article HTML in `content:encoded`;
-Atom has a text summary and HTML content. The canonical article URL remains
-available in both. Rendered HTML is parsed to make links and image URLs
-absolute, retain text and MathML, and refuse active HTML or unsafe URL schemes.
-This is feed serialization of the existing rendering, not another Markdown
-compiler or a new publication authority.
+Both formats carry the published localized title, excerpt, publication date,
+and canonical article link. RSS uses `description` and Atom uses `summary`;
+neither includes the full body. Readers follow the link to read the article.
+The generator does not author or translate an article. Rendered HTML is still
+validated for active markup and unsafe URLs, and supplies optional editorial
+artwork only: an image included in the issue at
+`/assets/<slug>.{jpg,jpeg,png,webp,avif}` is exposed as an absolute HTTPS
+`media:thumbnail` in both feeds. Use the same source asset in every locale;
+unrelated figures and external images are not covers.
 
 ## Identity, dates and corrections
 
@@ -70,8 +71,8 @@ For an empty feed, the committed creation timestamp
 `2026-11-16T08:30:59Z` supplies Atom's required feed `updated` and RSS
 `lastBuildDate`. Rebuilding identical inputs produces identical feed bytes.
 
-Corrections keep their canonical identity and become visible in the rendered
-content at the next deployment. Known dated corrections must declare `updated`;
+Corrections keep their canonical identity. A changed title or excerpt becomes
+visible in the feed at the next deployment; body-only edits stay on the site. Known dated corrections must declare `updated`;
 unknown historical dates are not invented. The 16 November 2026 DORA correction
 therefore retains publication date `2026-11-14` and declares update date
 `2026-11-16`. Whether a reader marks a corrected issue unread still depends on
@@ -93,7 +94,7 @@ python3 -B scripts/test_feeds.py
 ```
 
 It is part of the normal publication CI's renderer lane. It parses XML and
-checks locale identity, full text and summaries, absolute references, date
+checks locale identity, excerpts without full bodies, optional absolute cover URLs, date
 validation, stable IDs, XML escaping, malformed or active HTML refusal,
 duplicate/missing records, deterministic order and truncation, empty output,
 manifest membership and links in generated HTML.
@@ -110,7 +111,8 @@ Follow the existing review and manual Deploy workflow. After deployment,
 check all six ordinary feed URLs, not only query variants: HTTP 200 without an
 HTML fallback or redirect, XML media type (application/rss+xml,
 application/atom+xml or a generic XML type supported by the static host),
-well-formed XML, expected canonical entry URLs and language, and equality
+well-formed XML, no more than 20 localized excerpts (no full bodies), canonical
+entry URLs, working covers when present, and equality
 with committed feed bytes. Check RSS/Atom links on all three Journal indexes
 and a daily issue, keyboard access, and narrow-screen wrapping in a browser.
 The present served-page checker covers HTML only; its success alone does not
