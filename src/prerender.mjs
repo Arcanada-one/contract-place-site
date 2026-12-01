@@ -14,6 +14,7 @@ const renditionSource=fs.existsSync(path.join(root,'renditions.js'))?fs.readFile
 // Indexing decision per route. Everything not listed here is canonical, in the sitemap and indexable.
 // noindex: pages that duplicate a paper/article under another URL (aliases) or are design-brief references, not project content.
 const LAB_ROUTES=new Set(['lab/knowledge-journey']);
+const EN_ONLY=new Set(['support']);
 const NOINDEX=new Set([...LAB_ROUTES,'wiki/knowledge-contract','wiki/provenance','wiki/versioned-knowledge','journal/building-a-place','docs/model','references','research/anthropic','research/deepmind','research/hugging-face','research/mcp','research/stripe','research/supabase']);
 // Fallback-indexing rule for the localized pages of a work (K8, docs/versioned-renditions.md section 5). ONE switch. It applies to
 // builds that compiled renditions (a sidecar exists). Whether it also applies to a build without renditions, where every
@@ -47,6 +48,8 @@ function seo(route,lang){
  const lab=LAB_ROUTES.has(rest.replace(/\/+$/,''));
  if(noindex&&!lab)return '<meta name="robots" content="noindex,follow">';
  let alternates=LANGS;
+ // /support is English-only: ru/zh-Hans render the English text with a notice, stay noindex and leave the sitemap.
+ if(EN_ONLY.has(rest.replace(/\/+$/,''))){if(lang!=='en')return '<meta name="robots" content="noindex,follow">';alternates=['en'];}
  if(!lab&&fallbackIndexing()&&rest){const record=workOf(rest);
   if(record){
    if(!counts(record,lang))return '<meta name="robots" content="noindex,follow">';
@@ -97,12 +100,12 @@ for(const issue of data.journal_issues||[]){
 }
 if(data.programme)routes.push('programme');
 if(data.coordinated_work)routes.push('roadmap/coordinated-work');
-routes.push('about','references');
+routes.push('about','references','support');
 const uniqueRoutes=[...new Set(routes)];
 const sitemapEntries=[{url:ORIGIN+'/'}];
 for(const lang of LANGS)for(const route of uniqueRoutes){const dir=path.join(root,lang,route);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),generate(`/${lang}/${route}`,lang));
  const record=fallbackIndexing()&&route?workOf(route):null;
- const indexable=!NOINDEX.has(route)&&!(record&&!counts(record,lang));
+ const indexable=!NOINDEX.has(route)&&!(EN_ONLY.has(route)&&lang!=='en')&&!(record&&!counts(record,lang));
  if(indexable)sitemapEntries.push({url:`${ORIGIN}/${lang}/${route?route+'/':''}`,lastmod:issueDates.get(route)});}
 for(const alias of Object.keys(data.reader_aliases)){const dir=path.join(root,alias);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),generate('/'+alias,'en'));}
 fs.writeFileSync(path.join(root,'index.html'),generate('/en','en').replace('<link rel="canonical" href="'+ORIGIN+'/en/">','<link rel="canonical" href="'+ORIGIN+'/">').replace('<meta property="og:url" content="'+ORIGIN+'/en/">','<meta property="og:url" content="'+ORIGIN+'/">'));

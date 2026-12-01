@@ -110,6 +110,8 @@ def check_jsonld(page: str) -> None:
 
 NOINDEX_ROUTES = ("wiki/knowledge-contract", "wiki/provenance", "wiki/versioned-knowledge", "journal/building-a-place", "docs/model", "references",
                   "research/anthropic", "research/deepmind", "research/hugging-face", "research/mcp", "research/stripe", "research/supabase")
+# English-only pages: /en/ is indexed; /ru/ and /zh-Hans/ show the English text with a notice and stay noindex.
+EN_ONLY_ROUTES = {"support"}
 
 
 def url_target(root: Path, url: str) -> Path:
@@ -152,6 +154,7 @@ def check_urls(root: Path) -> None:
         locale = parts[0] if parts and parts[0] in LOCALES else ""
         bare = parts[1] if len(parts) == 2 and parts[0] in LOCALES else ""
         fallback_noindex = bool(locale and bare and not locale_counts_for_indexing(catalog, locale, bare))
+        fallback_noindex = fallback_noindex or (locale not in ("", "en") and bare in EN_ONLY_ROUTES)
         if rel == "404.html" or bare in NOINDEX_ROUTES or bare in aliases or route in catalog.get("reader_aliases", {}) or fallback_noindex:
             assert 'name="robots" content="noindex' in head, rel + ": must be noindex"
             assert not urls, rel + ": noindex page must not carry canonical/hreflang"
