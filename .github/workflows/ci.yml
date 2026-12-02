@@ -17,7 +17,7 @@ jobs:
   reuse-lint:
     name: reuse-lint
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, ci-general]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,7 +34,7 @@ jobs:
     with:
       stack: framework
       datarim_ref: 5a204199acd5b708ea63d99f6d642848f532bead
-      runner_labels: '["ubuntu-latest"]'
+      runner_labels: '["self-hosted","Linux","X64","ci-general"]'
 
   network-exposure:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
@@ -43,4 +43,4 @@ jobs:
       # This static repository has no Compose, Redis, PostgreSQL or systemd bind files.
       compose_paths: ''
       datarim_ref: 5a204199acd5b708ea63d99f6d642848f532bead
-      runner_labels: '["ubuntu-latest"]'
+      runner_labels: '["self-hosted","Linux","X64","ci-general"]'
