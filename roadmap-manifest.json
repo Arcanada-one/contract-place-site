@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "repository": "Arcanada-one/knowledge-contract",
-  "commit": "1e9aba657a580535cea4487c87fede13dff28c92",
+  "commit": "3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d",
   "files": [
     {
       "path": "ROADMAP.md",
       "role": "rendered",
-      "sha256": "2a9cc334123f51aaec9fa8684221240f6b0b4716f83b6c284671c1a1f3b77e66"
+      "sha256": "8259251c93166fd898a42cdb80423a8761db213bfa96ceb5377215540584980c"
     },
     {
       "path": "roadmap/TASKS.md",
@@ -36,17 +36,17 @@
     {
       "path": "roadmap/localizations.json",
       "role": "rendition-manifest",
-      "sha256": "172d80a619fd855eb5f6ae5eed3e053468478679ecd7654347343d92de9860ce"
+      "sha256": "eee0f5a5f242091dc3ec5f0e7d889deb25e327bdae928c4834fcc9d84486c5f6"
     },
     {
       "path": "roadmap/ROADMAP.full.ru.md",
       "role": "rendition",
-      "sha256": "80a834dfa4659ce66a6c50756c1b87fe9d92c7615af5c3c790330a8d52927030"
+      "sha256": "a4980ca91bcbff982f85f1fa3f420a35235a313bfa6ddccf3f0962fc5c5dfdf9"
     },
     {
       "path": "roadmap/ROADMAP.full.zh-Hans.md",
       "role": "rendition",
-      "sha256": "b7aff5cc94725925daf51e26d18a4e549aa4eb1b6a0150567249a1cb093e31ef"
+      "sha256": "34a4fd4b81cce3f5c08faac2497626fa50585da67039db8df7d51f3b93e7ed80"
     },
     {
       "path": "roadmap/TASKS.ru.json",

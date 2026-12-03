@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "repository": "Arcanada-one/knowledge-contract",
-  "commit": "1e9aba657a580535cea4487c87fede13dff28c92",
+  "commit": "3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d",
   "files": [
     {
       "path": "roadmap/coordinated-work/plan/PROGRAMME.md",
-      "sha256": "86b3561ad79717f6971dfed17e4a9f6b4333728a00cd80209ac144385966a5a7"
+      "sha256": "656bd9fd3724ee6a9b8b06b6de230a8a2093893ae0f0fc281cc8932d4dbbdccb"
     },
     {
       "path": "roadmap/coordinated-work/plan/PROGRAMME.ru.md",
-      "sha256": "95b0e19d813a2c25216ec62ee26167ccb7153e6953fa8e7de5172d7208035f3b"
+      "sha256": "d8b8e30d84d72851c8ac326bb695702b95c2481661ce183d409c3e5971e06312"
     },
     {
       "path": "roadmap/coordinated-work/plan/PROGRAMME.zh-Hans.md",
-      "sha256": "454de24bf904762e98a37431bbcb2c1f01e7e738b1d333c0bff7cf7796b86e9d"
+      "sha256": "53d3824ae81969a0e6fbfd188ee3f35b0ee2d6b5ac272ca4d121c74b8bdb34ba"
     },
     {
       "path": "roadmap/coordinated-work/plan/execution-graph.json",
