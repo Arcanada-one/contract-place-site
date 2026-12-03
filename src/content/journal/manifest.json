@@ -344,6 +344,86 @@
           "sha256": "c5f46c8913ab9942960ed4c96ef5d36ed4e69bcb72b84fcf350de795d3b5a795"
         }
       }
+    },
+    {
+      "slug": "rdf-three-way-merge-conflicts-2026-11-28",
+      "date": "2026-11-28",
+      "folder": "2026-11-28-rdf-three-way-merge-conflicts",
+      "cover": "rdf-three-way-merge-conflicts-2026-11-28.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "5354b09167408265bd071085d0d52f2a069bc4680629b76beed4cba3d7f68bff"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "5d3ce09f35591bbbedf134168c43f0c24294241bc0f9874335fc681a743e0748"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "6cab492c2b3d1db921e6260db592a117bb004d7ab002feaf31404f2fb1c30ce5"
+        }
+      }
+    },
+    {
+      "slug": "knowledge-base-tuning-human-questions-2026-11-29",
+      "date": "2026-11-29",
+      "folder": "2026-11-29-knowledge-base-tuning-human-questions",
+      "cover": "knowledge-base-tuning-human-questions-2026-11-29.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "31a1a1b7513d765718c352e58e26d200813e42a01150060dde6ac307d5d675eb"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "ef3d77f3c4bdff79ccbfb6aec017a1614e3f060dfc7fc2de2540598eeff38ff3"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "bfd96f5e21ec4cd6b6c533a44878377accf17eddc2bc3b6fcd3762f2866a19e5"
+        }
+      }
+    },
+    {
+      "slug": "community-notes-cross-platform-reuse-2026-11-30",
+      "date": "2026-11-30",
+      "folder": "2026-11-30-community-notes-cross-platform-reuse",
+      "cover": "community-notes-cross-platform-reuse-2026-11-30.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "5a80ea351446a5d74e1ca986bb18dac3f61163d25bce5fd10bad61b68ed72126"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "aaaadcf164c3d2eda81a3c58e2e511b0ee977989bbab4fc5d903fbc3edb7bd0d"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "83968d43b3e33dee7de035f584f3b25d54d9086853edc604d992780142dde4ad"
+        }
+      }
+    },
+    {
+      "slug": "governed-memory-use-timlmembench-2026-12-01",
+      "date": "2026-12-01",
+      "folder": "2026-12-01-governed-memory-use-timlmembench",
+      "cover": "governed-memory-use-timlmembench-2026-12-01.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "8b8f8e9fbd473b52a0f89a623e2c6f502861d06ec856efb19e8fb7470d68702d"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "5ea5bd9ce8a1f61865e0f132a062d1914e02411ab97c3f249d0db8ef375be6f6"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "22f49edbfb1d95a9a37bb1ab4e2d4c15ff7c9af9918b9765ba330f6027dc15e1"
+        }
+      }
     }
   ]
 }
