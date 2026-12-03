@@ -324,6 +324,26 @@
           "sha256": "d931e1a12225d4c8040e93344c9f6fb564f3b5f62f747c620cf28d7ece3d1c18"
         }
       }
+    },
+    {
+      "slug": "skill-library-growth-routing-2026-11-27",
+      "date": "2026-11-27",
+      "folder": "2026-11-27-skill-library-growth-routing",
+      "cover": "skill-library-growth-routing-2026-11-27.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "2ee54f4acd5d1d941825274678a5293d7ec4ba3bcd192aec1240baa8aafa8a3d"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "06c16a52745b8c9095ac01d4984840ef76f6c81f2a4cc45e2676d73c113f6553"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "c5f46c8913ab9942960ed4c96ef5d36ed4e69bcb72b84fcf350de795d3b5a795"
+        }
+      }
     }
   ]
 }

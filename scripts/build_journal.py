@@ -106,7 +106,8 @@ def render_body(body: str) -> str:
 def compile_journal(site: Path | None = None) -> list[dict]:
     """Verify the manifest against committed files and return compiled issues (newest first)."""
     require_pandoc()
-    root = (site or ROOT) / "src" / "content" / "journal"
+    source = (site or ROOT) / "src"
+    root = source / "content" / "journal"
     manifest_path = root / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("schema_version") != 1 or not isinstance(manifest.get("issues"), list):
@@ -127,6 +128,12 @@ def compile_journal(site: Path | None = None) -> list[dict]:
         languages = entry.get("languages") or {}
         if set(languages) != set(LANGS):
             raise ValueError(f"Journal issue {slug} must declare en, ru and zh-Hans")
+        cover_html = ""
+        if "cover" in entry:
+            cover = entry["cover"]
+            if cover != f"{slug}.webp" or not (source / "site" / "assets" / cover).is_file():
+                raise ValueError(f"Missing or invalid cover for journal issue {slug}")
+            cover_html = f'<p><img src="/assets/{cover}" alt="" width="1280" height="720"></p>\n'
         compiled_langs: dict[str, dict] = {}
         for lang in LANGS:
             info = languages[lang]
@@ -154,7 +161,7 @@ def compile_journal(site: Path | None = None) -> list[dict]:
                 "sha256": actual,
                 "title": meta["title"],
                 "excerpt": meta["excerpt"],
-                "html": render_body(body),
+                "html": cover_html + render_body(body),
             }
         issues.append(
             {
