@@ -384,6 +384,14 @@ class RoadmapCompiler(unittest.TestCase):
         for leak in ("see arcana-devs host", "the dev-ai box", "file in inbox/contract-place", "via kc-mail", "node.tail1234.ts.net"):
             self.write(roadmap_md=f"---\ntitle: x\n---\n\n# Roadmap\n\n## 1. Scope\n\nText: {leak}.\n")
             self.fails("internal host name or mailbox path|private")
+        for leak in ("see Arcana-DEVS host", "the ARCANA-PRD box", "arcana-swe-box host", "Arcana-SWEhost"):
+            self.write(roadmap_md=f"---\ntitle: x\n---\n\n# Roadmap\n\n## 1. Scope\n\nText: {leak}.\n")
+            self.fails("internal host name or mailbox path|private")
+
+    def test_public_role_name_arcana_swe_is_not_a_host(self):
+        for role in ("Arcana-SWE handles runtime work", "Arcana-SWE.", "(Arcana-SWE)"):
+            self.write(roadmap_md=f"---\ntitle: x\n---\n\n# Roadmap\n\n## 1. Scope\n\nText: {role}\n")
+            self.assertIn("Arcana-SWE", json.dumps(self.compile(), ensure_ascii=False))
 
     # --- status and privacy ------------------------------------------------------------------
     def test_non_planned_status_without_evidence_rejected(self):

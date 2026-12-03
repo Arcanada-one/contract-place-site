@@ -58,7 +58,10 @@ PRIVATE = [
     (re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"), "IPv4 address"),
     (re.compile(r"/home/|/Users/|arcanada-inbox|\.claude/|\bwss?://|\.internal\b|\.local\b"), "internal path or host"),
     (re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"), "e-mail address"),
-    (re.compile(r"\barcana-[a-z]+|dev-ai|\binbox/|kc-mail|\.ts\.net", re.I), "internal host name or mailbox path"),
+    # Host names such as arcana-devs share the "Arcana-" prefix with the public collective role name Arcana-SWE,
+    # which the published Knowledge Contract roadmap names alongside KC-Brain and Agent-Brain. Only that exact
+    # role token is exempt; any longer name such as arcana-swe-box is still treated as a host.
+    (re.compile(r"\barcana-(?!swe(?![\w-]))[a-z]+|dev-ai|\binbox/|kc-mail|\.ts\.net", re.I), "internal host name or mailbox path"),
 ]
 # Known value of the only free-text execution field; anything else could publish a task state.
 EXECUTION_BINDINGS = "unverified; RM labels are not work-item IDs"
