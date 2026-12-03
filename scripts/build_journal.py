@@ -135,7 +135,7 @@ def compile_journal(site: Path | None = None) -> list[dict]:
             cover = entry["cover"]
             if cover != f"{slug}.webp" or not (source / "site" / "assets" / cover).is_file():
                 raise ValueError(f"Missing or invalid cover for journal issue {slug}")
-            cover_html = f'<p><img src="/assets/{cover}" alt="" width="1280" height="720"></p>\n'
+            cover_html = f'<figure><img src="/assets/{cover}" alt="" width="1280" height="720"></figure>\n'
         compiled_langs: dict[str, dict] = {}
         for lang in LANGS:
             info = languages[lang]
