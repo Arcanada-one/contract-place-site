@@ -65,8 +65,8 @@ def decorate_inline_links(html: str) -> str:
     """Keep https Markdown/autolink anchors clickable; leave other schemes as plain text.
 
     https targets become <a href="...">…</a> with rel="noopener noreferrer".
-    Any other scheme is flattened to an HTML-escaped [text](url) literal so the
-    brackets stay visible and are never executable.
+    Pandoc's automatic email links keep their original visible text.
+    Other targets are rendered as plain [text](url) literals.
     """
 
     def replace(match: re.Match[str]) -> str:
@@ -79,6 +79,8 @@ def decorate_inline_links(html: str) -> str:
         if href.startswith("https://"):
             return f'<a href="{escape(href, quote=True)}" rel="noopener noreferrer">{inner}</a>'
         text = unescape(re.sub(r"<[^>]+>", "", inner))
+        if re.search(r'(?:^|\s)class="email"(?=\s|$)', attrs) and unescape(href) == "mailto:" + text:
+            return escape(text)
         return escape(f"[{text}]({href})")
 
     return ANCHOR_TAG.sub(replace, html)

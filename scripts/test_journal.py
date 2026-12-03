@@ -150,9 +150,9 @@ def inline_text(inlines: list[dict]) -> str:
             parts.append(inline_text(value[1]))
         elif kind == "Link":
             label, target = inline_text(value[1]), value[2][0]
-            # The current journal decorator intentionally renders non-https
-            # targets (including relative paths) as literal [label](target).
-            parts.append(label if target.startswith("https://") else f"[{label}]({target})")
+            automatic_email = "email" in value[0][1] and target == "mailto:" + label
+            # Other non-https links retain the visible [label](target) form.
+            parts.append(label if target.startswith("https://") or automatic_email else f"[{label}]({target})")
         elif kind == "Image":
             # Alternative text is an attribute, not a visible prose block.
             # Exact image source and alt text are checked separately below.
@@ -351,6 +351,20 @@ class JournalTests(unittest.TestCase):
                     assert_manuscript_content(body, changed, "synthetic/en")
         with self.assertRaisesRegex(AssertionError, "does not support raw blocks"):
             manuscript_blocks('<figure><img src="/assets/synthetic.jpg"></figure>\n')
+
+    def test_benchmark_notation_stays_plain_text(self) -> None:
+        from build_journal import render_body
+        from check_localization import Audit
+
+        source = "FC@5 and FC@K.\n"
+        html = render_body(source)
+        self.assertEqual(html, "<p>FC@5 and FC@K.</p>")
+        audit = Audit(ROOT / "public")
+        audit.source_body(source, html, "benchmark notation", drop_title=False, journal=True)
+        self.assertEqual(audit.errors, [])
+        audit.source_body(source, html.replace("FC@5", "FC@4"), "altered notation", drop_title=False, journal=True)
+        self.assertEqual(audit.errors[-1]["code"], "SOURCE_BODY")
+        self.assertEqual(render_body("[contact](mailto:contact@example.org)"), "<p>[contact](mailto:contact@example.org)</p>")
 
     def test_ast_oracle_emphasis_and_relative_link_labels(self) -> None:
         body = (
