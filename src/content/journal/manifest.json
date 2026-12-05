@@ -428,20 +428,21 @@
     {
       "slug": "gated-skill-reuse-skill-nb-2026-12-05",
       "date": "2026-12-05",
+      "updated": "2026-12-05",
       "folder": "2026-12-05-gated-skill-reuse-skill-nb",
       "cover": "gated-skill-reuse-skill-nb-2026-12-05.webp",
       "languages": {
         "en": {
           "file": "en.md",
-          "sha256": "0c4433dddbd6d1d978066ed8a5411c4ffac8bdaf026151e0142d14dcc7919ab4"
+          "sha256": "667911a9a8688c3945f535adabdab343411d53f0b0e69b622e8bf688228616b1"
         },
         "ru": {
           "file": "ru.md",
-          "sha256": "73ae719538d8c2216f62d50ff400d96259d2a132de6375f947ea56ce7fbf9d5c"
+          "sha256": "9b7017eb7f70ffcdb86f72539fcc43321f7425df54233f40f6417dd612ea3e06"
         },
         "zh-Hans": {
           "file": "zh-Hans.md",
-          "sha256": "147dbf24e6efec15e9f759d7a9af8d8f9f0c5d74f9620e113d35c9c2a44df68c"
+          "sha256": "2e20947e7a25dc5369b3f6e45be836812674a1c82998427958cfa5f4c875f34a"
         }
       }
     }

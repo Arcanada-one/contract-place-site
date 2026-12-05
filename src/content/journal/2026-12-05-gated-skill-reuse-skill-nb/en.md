@@ -8,7 +8,7 @@ title: "A stored agent skill that carries its own conditions: SKILL.nb gates eve
 excerpt: "SKILL.nb, a June 2026 arXiv paper, stores a web-agent procedure as a notebook whose steps have state gates and a natural-language fallback, with evidence thresholds for formalizing or demoting a step and retiring the workflow. On WebArena-Verified the authors report 91.7% retention over three re-runs among tasks solved in a first round, with method-specific populations and repair paths. We reproduced nothing."
 ---
 
-A June 2026 paper describes a reusable agent skill that carries its own conditions of use. Each stored step has state checks before and after it runs, a natural-language fallback when they fail, and accumulated evidence that decides when the step becomes code, when it reverts, and when the whole skill is retired. On the 812-task WebArena-Verified benchmark, the authors report that 91.7% of the tasks their system solved in a first round were solved again in all three perturbed re-runs of the frozen skill. The authors are Amine El Hattami, Nicolas Chapados and Christopher Pal (arXiv:2606.08049v1, submitted 6 June 2026). The paper is not new, only new to our reading. All figures are the authors'; we reproduced nothing.
+A June 2026 paper describes a reusable agent skill that carries its own conditions of use. Each stored step has state checks before and after it runs, a fallback from code to a natural-language procedure once its precondition holds, and accumulated evidence that decides when the step becomes code, when it reverts, and when the whole skill is retired. On the 812-task WebArena-Verified benchmark, the authors report that 91.7% of the tasks their system solved in a first round were solved again in all three perturbed re-runs of the frozen skill. The authors are Amine El Hattami, Nicolas Chapados and Christopher Pal (arXiv:2606.08049v1, submitted 6 June 2026). The paper is not new, only new to our reading. All figures are the authors'; we reproduced nothing.
 
 ## What a stored skill carries
 
@@ -16,7 +16,7 @@ SKILL.nb stores each procedure as a versioned Jupyter notebook. Each step holds 
 
 A gate is a deterministic predicate over browser-observable state and task-provided expected values, such as URLs, form values and page text. The authors state gates never call the benchmark evaluator or hidden success labels.
 
-At run time the precondition is checked; on a failure attributed to interface drift, the agent attempts a local repair. The step then tries code, the natural-language procedure, then the bare intent, until one satisfies the gates. If none does within the retry budget, the run is unresolved, its trace goes to offline maintenance, and the stored skill changes only after offline validation accepts a repair or replacement.
+At run time each step checks its precondition. If a mismatch is attributed to environmental drift and a local repair succeeds, execution may proceed; otherwise the step fails before attempting any realization. Once admitted, the step tries code, the natural-language procedure, then the bare intent, until one satisfies the postcondition. Workflow-level recovery is separate (Algorithm 1). If none does within the retry budget, the run is unresolved, its trace goes to offline maintenance, and the stored skill changes only after offline validation accepts a repair or replacement.
 
 Source: Amine El Hattami, Nicolas Chapados, Christopher Pal, "SKILL.nb: Selective Formalization and Gated Execution for Durable Agent Workflows", Sections 3.1 and 3.4, Appendices A.5 and A.6, Table 5, [arxiv.org/abs/2606.08049v1](https://arxiv.org/abs/2606.08049v1).
 
@@ -52,8 +52,10 @@ Source: Amine El Hattami, Nicolas Chapados, Christopher Pal, "SKILL.nb: Selectiv
 
 ## How we read it, and where we stand
 
-The paper makes no claim about Knowledge Contract. Our reading: a stored procedure that is reused only while its stated preconditions hold, with a fallback when they fail and an evidence rule for retirement, is the shape a knowledge contract asks for.
+The paper makes no claim about Knowledge Contract. Our reading: a stored procedure that is reused only while its stated preconditions hold, that refuses a step whose precondition fails unrepaired, and has an evidence rule for retirement, is the shape a knowledge contract asks for.
 
 On hold. We read the paper as a reference; nothing was built, changed or reproduced because of it.
 
-Source: Amine El Hattami, Nicolas Chapados, Christopher Pal, "SKILL.nb: Selective Formalization and Gated Execution for Durable Agent Workflows", Sections 3 and 5, Appendix A.8, [arxiv.org/abs/2606.08049v1](https://arxiv.org/abs/2606.08049v1).
+*Correction, 2026-12-05: an earlier version let the fallback follow any failed gate. In Algorithm 2 (Appendix A.6) a failed, unrepaired precondition stops the step.*
+
+Source: Amine El Hattami, Nicolas Chapados, Christopher Pal, "SKILL.nb: Selective Formalization and Gated Execution for Durable Agent Workflows", Sections 3 and 5, Appendices A.6 and A.8, [arxiv.org/abs/2606.08049v1](https://arxiv.org/abs/2606.08049v1).
