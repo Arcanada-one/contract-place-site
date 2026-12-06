@@ -1,7 +1,7 @@
 {
   "schema": "ProjectSelfReport/v1",
   "project": "contract-place-site",
-  "canon_revision": "r1",
+  "canon_revision": "r2",
   "generated_at": "2026-12-06T02:44:33Z",
   "commit": "f151ccb6cc0b3dca3e6b78163d88583be4b7f89e",
   "status": "active",
@@ -49,7 +49,7 @@
     },
     {
       "id": "availability_probe",
-      "group": "operations",
+      "group": "reliability",
       "unit": "HTTP code",
       "value": 200,
       "verdict": "MEASURED",
@@ -60,7 +60,7 @@
     },
     {
       "id": "dependency_alerts",
-      "group": "security",
+      "group": "quality",
       "unit": "count",
       "value": 0,
       "verdict": "MEASURED",
@@ -80,21 +80,31 @@
     },
     {
       "id": "uptime",
+      "group": "reliability",
+      "unit": "%",
       "value": null,
       "verdict": "NOT_MEASURED",
-      "reason": "no uptime series is collected for contract.place; one probe only"
+      "reason": "no uptime series is collected for contract.place; one probe only",
+      "source": "uptime monitor (none for contract.place)",
+      "measured_at": null,
+      "target": "NOT_DECIDED (KC-SWE)"
     },
     {
       "id": "lead_time",
+      "group": "delivery",
+      "unit": "hours",
       "value": null,
       "verdict": "NOT_MEASURED",
-      "reason": "source-to-served time is reported by the parent canon (NOT_MEASURED there)"
+      "reason": "source-to-served time has no collector; the parent canon reports the same gap",
+      "source": "site handoff records",
+      "measured_at": null,
+      "target": "NOT_DECIDED (KC-SWE)"
     }
   ],
   "incidents": [],
   "not_measured": [
     "uptime: no uptime series is collected for contract.place; one probe only",
-    "lead_time: source-to-served time is reported by the parent canon (NOT_MEASURED there)"
+    "lead_time: source-to-served time has no collector; the parent canon reports the same gap"
   ],
   "links": {
     "canon": "https://github.com/Arcanada-one/contract-place-site/blob/main/PROJECT-CANON.md",

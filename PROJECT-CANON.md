@@ -36,8 +36,8 @@ Inherited from the parent canon.
 | availability_probe | HTTP status of https://contract.place/ from arcana-devs | HTTP code | one curl probe | curl --max-time 10 | weekly | 200 | 200 | 2026-12-06T02:44:33Z |
 | dependency_alerts | open Dependabot alerts | count | GitHub API | gh api dependabot/alerts?state=open | weekly | 0 | 0 | 2026-12-06T02:44:33Z |
 | open_defects | open issues (not pull requests) | count | GitHub API | gh api issues?state=open | weekly | 0 | 0 | 2026-12-06T02:44:33Z |
-| uptime | see self-report | — | — | not built | weekly | NOT_DECIDED (KC-SWE) | NOT_MEASURED (no uptime series is collected for contract.place; one probe only) | — |
-| lead_time | see self-report | — | — | not built | weekly | NOT_DECIDED (KC-SWE) | NOT_MEASURED (source-to-served time is reported by the parent canon (NOT_MEASURED there)) | — |
+| uptime | see self-report | % | uptime monitor (none for contract.place) | not built | weekly | NOT_DECIDED (KC-SWE) | NOT_MEASURED (no uptime series is collected for contract.place; one probe only) | — |
+| lead_time | see self-report | hours | site handoff records | not built | weekly | NOT_DECIDED (KC-SWE) | NOT_MEASURED (source-to-served time has no collector; the parent canon reports the same gap) | — |
 
 Outcome, autonomy and cost metrics are reported by the parent canon.
 
@@ -47,7 +47,8 @@ Outcome, autonomy and cost metrics are reported by the parent canon.
 
 ### 5.3 Cadence
 
-Weekly, and after any change to this canon.
+At least weekly; on every production release of this component; within 24 hours of an incident; and after any
+change to this canon.
 
 ### 5.4 Channels
 
@@ -69,3 +70,4 @@ A value that was not measured is NOT_MEASURED with a reason; it is never shown a
 | Revision | Date | Author role | Change |
 | --- | --- | --- | --- |
 | r1 | 2026-12-06 | KC-SWE | First component canon under ProjectCanon/v1 |
+| r2 | 2026-12-06 | KC-SWE | Metric groups and NOT_MEASURED rows match the ProjectSelfReport/v1 schema; cadence adds release and incident triggers (Agent-Brain f63684b5) |
