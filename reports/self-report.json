@@ -1,0 +1,104 @@
+{
+  "schema": "ProjectSelfReport/v1",
+  "project": "contract-place-site",
+  "canon_revision": "r1",
+  "generated_at": "2026-12-06T02:44:33Z",
+  "commit": "f151ccb6cc0b3dca3e6b78163d88583be4b7f89e",
+  "status": "active",
+  "autonomy": {
+    "target_level": "inherited from the parent canon",
+    "demonstrated_level": "NOT_MEASURED",
+    "authorized_level_cap": "inherited from the parent canon",
+    "certificate": null,
+    "certificate_expires_at": null
+  },
+  "goals": [],
+  "metrics": [
+    {
+      "id": "tests_on_main",
+      "group": "quality",
+      "unit": "1 = all pass, 0 = any fail",
+      "value": 1,
+      "verdict": "MEASURED",
+      "source": "GitHub Actions runs on main",
+      "measured_at": "2026-12-06T02:44:33Z",
+      "target": "1",
+      "note": "CI and Deploy success at f151ccb6"
+    },
+    {
+      "id": "deployment_frequency",
+      "group": "delivery",
+      "unit": "count/week",
+      "value": 6,
+      "verdict": "MEASURED",
+      "source": "GitHub Actions Deploy workflow",
+      "measured_at": "2026-12-06T02:44:33Z",
+      "target": "NOT_DECIDED (KC-SWE)",
+      "note": "6 success, 2 failure, 1 cancelled in the window"
+    },
+    {
+      "id": "change_failure_rate",
+      "group": "delivery",
+      "unit": "%",
+      "value": 25,
+      "verdict": "MEASURED",
+      "source": "GitHub Actions Deploy workflow",
+      "measured_at": "2026-12-06T02:44:33Z",
+      "target": "NOT_DECIDED (KC-SWE)",
+      "note": "2 of 8 completed; cancelled run excluded"
+    },
+    {
+      "id": "availability_probe",
+      "group": "operations",
+      "unit": "HTTP code",
+      "value": 200,
+      "verdict": "MEASURED",
+      "source": "one curl probe",
+      "measured_at": "2026-12-06T02:44:33Z",
+      "target": "200",
+      "note": "single probe, not an uptime series"
+    },
+    {
+      "id": "dependency_alerts",
+      "group": "security",
+      "unit": "count",
+      "value": 0,
+      "verdict": "MEASURED",
+      "source": "GitHub API",
+      "measured_at": "2026-12-06T02:44:33Z",
+      "target": "0"
+    },
+    {
+      "id": "open_defects",
+      "group": "quality",
+      "unit": "count",
+      "value": 0,
+      "verdict": "MEASURED",
+      "source": "GitHub API",
+      "measured_at": "2026-12-06T02:44:33Z",
+      "target": "0"
+    },
+    {
+      "id": "uptime",
+      "value": null,
+      "verdict": "NOT_MEASURED",
+      "reason": "no uptime series is collected for contract.place; one probe only"
+    },
+    {
+      "id": "lead_time",
+      "value": null,
+      "verdict": "NOT_MEASURED",
+      "reason": "source-to-served time is reported by the parent canon (NOT_MEASURED there)"
+    }
+  ],
+  "incidents": [],
+  "not_measured": [
+    "uptime: no uptime series is collected for contract.place; one probe only",
+    "lead_time: source-to-served time is reported by the parent canon (NOT_MEASURED there)"
+  ],
+  "links": {
+    "canon": "https://github.com/Arcanada-one/contract-place-site/blob/main/PROJECT-CANON.md",
+    "human_report": "https://github.com/Arcanada-one/contract-place-site/blob/main/reports/SELF-REPORT.md",
+    "parent_canon": "https://github.com/Arcanada-one/knowledge-contract/blob/main/PROJECT-CANON.md"
+  }
+}

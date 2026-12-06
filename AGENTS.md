@@ -1,5 +1,7 @@
 # Working on the Knowledge Contract publication site
 
+Project canon: [PROJECT-CANON.md](PROJECT-CANON.md) — read it before work; goals, autonomy and the reporting contract live there.
+
 ## Canonical sources
 
 Read [README.md](README.md), [src/DESIGN.md](src/DESIGN.md), `publication-manifest.json` and the pinned knowledge repository's `AGENTS.md`. Scientific manuscripts, engineering specifications, studies and reference documents are authored in the knowledge repository. The site compiles those exact files; do not maintain a second manuscript in generated catalogue data.
