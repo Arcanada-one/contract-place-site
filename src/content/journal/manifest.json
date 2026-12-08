@@ -465,6 +465,26 @@
           "sha256": "c4ad2b9f131cd1ebf4107bab1a655db3f1d80688bb627fc9e6e151cd5dec2463"
         }
       }
+    },
+    {
+      "slug": "skilltide-cause-attribution-2026-12-07",
+      "date": "2026-12-07",
+      "folder": "2026-12-07-skilltide-cause-attribution",
+      "cover": "skilltide-cause-attribution-2026-12-07.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "c5193b809daa275d3278b9807e4bef94bce3376b3f3464fc07387135cd326126"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "8f4f5da7b35231fa9cbc9540fb574617ea26253d0662bb1060111939d681f787"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "fbc5f31e3d5da717f3d91e02f519e29233ea9ff4c440851e87c470d75db04d35"
+        }
+      }
     }
   ]
 }
