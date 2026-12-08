@@ -16,9 +16,11 @@ from hashlib import sha256
 from html import unescape
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 
+from pinned_tree import NO_REPLACE, PinnedPath
 import roadmap
 import roadmap_localization
 
@@ -160,9 +162,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("public", type=Path)
     parser.add_argument("--source-dir", type=Path, required=True)
+    parser.add_argument("--from-pins", action="store_true",
+                        help="read the roadmap pin from the git object store of --source-dir (see build_publication.py)")
     args = parser.parse_args()
     public, source = args.public.resolve(), args.source_dir.resolve()
     pin = json.loads((ROOT / "roadmap-manifest.json").read_text())
+    if args.from_pins:
+        os.environ.update(NO_REPLACE)
+        source = PinnedPath.root(source, pin["commit"])
     manuscript = json.loads((ROOT / "publication-manifest.json").read_text())
     errors: list[str] = []
 

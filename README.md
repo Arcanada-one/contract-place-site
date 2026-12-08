@@ -64,7 +64,7 @@ node scripts/test_lab.js
 python3 -m http.server 8000 --directory public
 ```
 
-On a shared host with one canonical knowledge-contract checkout (no extra checkouts or worktrees), add `--from-pins` to the build and pass that checkout as both directories: both pinned commits are then read from its git object store at any HEAD, with byte-identical output (`scripts/pinned_tree.py`). The `check_roadmap.py` and `check_localization.py` steps still read checkouts of the pins; CI runs them.
+On a shared host with one canonical knowledge-contract checkout (no extra checkouts or worktrees), add `--from-pins` to the build and pass that checkout as both directories: both pinned commits are then read from its git object store at any HEAD, with byte-identical output (`scripts/pinned_tree.py`). `check_roadmap.py` and `check_localization.py` accept the same flag.
 
 Open `http://localhost:8000/en/`. Commit generated catalogue, provenance and `public/` with their source pin. `node build.mjs` reproduces the site from already compiled data for interface-only work; it does not reread Markdown. A source change requires the full Python compiler. Source commit and cleanliness are checked before and after compilation.
 

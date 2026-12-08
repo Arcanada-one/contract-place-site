@@ -20,9 +20,12 @@ from dataclasses import dataclass, field
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+
+from pinned_tree import NO_REPLACE, PinnedPath
 from typing import Callable
 
 SITE = Path(__file__).resolve().parents[1]
@@ -707,13 +710,17 @@ def run_audit(public: Path, site: Path, source: Path, roadmap_source: Path, base
         ("roadmap", roadmap_source, "roadmap-manifest.json", catalog.get("roadmap", {}).get("pin", {})),
     ):
         pin = read_json(site / filename)
-        process = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
-        audit.require(process.returncode == 0 and process.stdout.strip() == pin["commit"] == actual.get("commit"),
-                      "CHECKOUT_PIN", name, "source checkout, site manifest and compiled commit must agree")
-        clean = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=normal"],
-                               capture_output=True, text=True, check=False)
-        audit.require(clean.returncode == 0 and not clean.stdout.strip(), "CHECKOUT_DIRTY", name,
-                      "source checkout has uncommitted changes; local drafts cannot establish a pinned release")
+        if isinstance(root, PinnedPath):  # a pinned object-store tree has no HEAD or working tree to be dirty
+            audit.require(root.rev == pin["commit"] == actual.get("commit"),
+                          "CHECKOUT_PIN", name, "pinned tree, site manifest and compiled commit must agree")
+        else:
+            process = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
+            audit.require(process.returncode == 0 and process.stdout.strip() == pin["commit"] == actual.get("commit"),
+                          "CHECKOUT_PIN", name, "source checkout, site manifest and compiled commit must agree")
+            clean = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=normal"],
+                                   capture_output=True, text=True, check=False)
+            audit.require(clean.returncode == 0 and not clean.stdout.strip(), "CHECKOUT_DIRTY", name,
+                          "source checkout has uncommitted changes; local drafts cannot establish a pinned release")
         if name == "roadmap":
             for entry in pin["files"]:
                 audit.hash(root, entry["path"], entry["sha256"], "roadmap pin/" + entry["path"])
@@ -745,9 +752,16 @@ def main() -> int:
     parser.add_argument("--site-dir", type=Path, default=SITE)
     parser.add_argument("--baseline", type=Path, default=SITE / "scripts/fixtures/localization-routes.json")
     parser.add_argument("--json-report", type=Path)
+    parser.add_argument("--from-pins", action="store_true",
+                        help="read both pinned commits from the git object store of the source directories (see build_publication.py)")
     args = parser.parse_args()
     try:
-        audit = run_audit(args.public, args.site_dir, args.source_dir, args.roadmap_source_dir, args.baseline)
+        source, roadmap_source = args.source_dir, args.roadmap_source_dir
+        if args.from_pins:
+            os.environ.update(NO_REPLACE)
+            source = PinnedPath.root(source, read_json(args.site_dir / "publication-manifest.json")["commit"])
+            roadmap_source = PinnedPath.root(roadmap_source, read_json(args.site_dir / "roadmap-manifest.json")["commit"])
+        audit = run_audit(args.public, args.site_dir, source, roadmap_source, args.baseline)
         report = {"schema_version": 1, "status": "FAIL" if audit.errors else "PASS",
                   "checked": dict(audit.counts), "errors": audit.errors,
                   "scope": "local source/compiled/HTML regression; no independent semantic review, browser or deployment claim"}
