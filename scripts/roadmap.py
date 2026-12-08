@@ -20,6 +20,8 @@ import re
 import subprocess
 from urllib.parse import quote, unquote, urlsplit
 
+from pinned_tree import PinnedPath, require_pin
+
 from roadmap_names import (normalize_tasks, strip_editorial_markers, DISPLAY_NAME_KEYS,
                            validate_display_names, check_card_display_name,
                            EDITORIAL_METADATA, validate_editorial_metadata)
@@ -107,11 +109,14 @@ def load_pin(source: Path, manifest_path: Path) -> dict:
             raise ValueError(f"Roadmap file {item['path']} must have role {expected_files[item['path']]}")
         if not isinstance(item.get("sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", item["sha256"]):
             raise ValueError(f"Roadmap file {item['path']} needs a SHA-256 digest")
-    actual = run(["git", "rev-parse", "HEAD"], cwd=source).strip()
-    if actual != pin["commit"]:
-        raise ValueError(f"Roadmap source HEAD {actual} differs from roadmap manifest {pin['commit']}")
-    if run(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=source).strip():
-        raise ValueError("Roadmap source repository has uncommitted changes; use a clean checkout of the pin")
+    if isinstance(source, PinnedPath):
+        require_pin(source, pin["commit"], "Roadmap source")
+    else:
+        actual = run(["git", "rev-parse", "HEAD"], cwd=source).strip()
+        if actual != pin["commit"]:
+            raise ValueError(f"Roadmap source HEAD {actual} differs from roadmap manifest {pin['commit']}")
+        if run(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=source).strip():
+            raise ValueError("Roadmap source repository has uncommitted changes; use a clean checkout of the pin")
     for item in files:
         path = (source / item["path"]).resolve()
         if not path.is_relative_to(source.resolve()) or not path.is_file():

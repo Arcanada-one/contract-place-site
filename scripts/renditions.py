@@ -26,6 +26,8 @@ import re
 import subprocess
 from urllib.parse import unquote, urlsplit
 
+from pinned_tree import PinnedPath
+
 SIDECAR_KIND = "arcanada-publication-renditions"
 SOURCE_LANGUAGE = "en"
 # Interface locales other than the English source language, with the script each declares.
@@ -832,7 +834,8 @@ def compile_renditions(source: Path, manifest: dict, documents: list[dict], rend
         file = inside(source, declared)
         if not file.is_file():
             fail("RENDITION_SIDECAR_SCHEMA", f"declared sidecar is missing: {declared}")
-        run(["git", "ls-files", "--error-unmatch", declared], cwd=source)
+        if not isinstance(source, PinnedPath):  # a pinned tree holds only committed files
+            run(["git", "ls-files", "--error-unmatch", declared], cwd=source)
         sidecar_path, kind, raw = declared, REPOSITORY_SOURCE, file.read_bytes()
     try:
         sidecar = json.loads(raw.decode("utf-8"))

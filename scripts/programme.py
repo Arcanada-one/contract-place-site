@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 
 from build_publication import Renderer, csp_table_classes, inside, plain, run
+from pinned_tree import PinnedPath, require_pin
 
 REPOSITORY = "Arcanada-one/knowledge-contract"
 GITHUB = "https://github.com/" + REPOSITORY
@@ -49,6 +50,8 @@ def git_blob(source: Path, relative: str, commit: str) -> str:
 
 
 def working_blob(path: Path) -> str:
+    if isinstance(path, PinnedPath):
+        return path.blob()
     return run(["git", "hash-object", str(path)]).strip()
 
 
@@ -137,11 +140,14 @@ def compile_programme(source: Path, commit: str, renderer: Renderer) -> dict:
     """Compile the three programme guides against the publication pin."""
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("Programme compilation requires the full publication commit")
-    actual = run(["git", "rev-parse", "HEAD"], cwd=source).strip()
-    if actual != commit:
-        raise ValueError(f"Programme source HEAD {actual} differs from publication pin {commit}")
-    if run(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=source).strip():
-        raise ValueError("Programme source repository has uncommitted changes; use a clean checkout of the pin")
+    if isinstance(source, PinnedPath):
+        require_pin(source, commit, "Programme source")
+    else:
+        actual = run(["git", "rev-parse", "HEAD"], cwd=source).strip()
+        if actual != commit:
+            raise ValueError(f"Programme source HEAD {actual} differs from publication pin {commit}")
+        if run(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=source).strip():
+            raise ValueError("Programme source repository has uncommitted changes; use a clean checkout of the pin")
 
     routes = {locale: f"/{locale}/programme/" for locale in LOCALES}
     metas: list[dict] = []

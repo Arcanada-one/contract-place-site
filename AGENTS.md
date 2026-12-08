@@ -36,6 +36,8 @@ ROADMAP_SOURCE_DIR=/absolute/path/to/knowledge-contract-roadmap python3 -B scrip
 node scripts/test_search.js
 ```
 
+On a shared host with one canonical knowledge-contract checkout (no extra checkouts or worktrees), add `--from-pins` to the build and pass that checkout as both directories: both pinned commits are then read from its git object store at any HEAD, with byte-identical output (`scripts/pinned_tree.py`). The `check_roadmap.py` and `check_localization.py` steps still read checkouts of the pins; CI runs them.
+
 Commit generated `src/content/catalog.json`, `src/site/content-provenance.json` and `public/` with their pin. The full build must reproduce these files. `node build.mjs` uses compiled data and does not substitute for compiling a changed knowledge revision.
 
 Run relevant existing CI and REUSE checks. Inspect changed reading/layout behavior in a real browser on desktop and mobile. Record whether API/browser tests use fixtures or the deployed service.

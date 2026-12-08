@@ -22,6 +22,8 @@ from xml.etree import ElementTree as ET
 import subprocess
 from urllib.parse import quote, unquote, urlsplit
 
+from pinned_tree import PinnedPath, require_pin
+
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://contract.place"
 REPOSITORY = "Arcanada-one/knowledge-contract"
@@ -82,11 +84,14 @@ def load_inputs(source: Path, manifest_path: Path, allow_uncommitted: bool = Fal
         raise ValueError("The publication manifest must pin a full 40-character commit")
     if not re.fullmatch(r"[0-9]+\.[0-9]+(?:\.[0-9]+)?", manifest.get("edition", "")):
         raise ValueError("The publication edition must be a numeric release identifier")
-    actual = run(["git", "rev-parse", "HEAD"], cwd=source).strip()
-    if actual != manifest["commit"]:
-        raise ValueError(f"Source HEAD {actual} differs from manifest {manifest['commit']}")
-    if run(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=source).strip() and not allow_uncommitted:
-        raise ValueError("Source repository has uncommitted changes; commit the publication before building")
+    if isinstance(source, PinnedPath):
+        require_pin(source, manifest["commit"], "Source")
+    else:
+        actual = run(["git", "rev-parse", "HEAD"], cwd=source).strip()
+        if actual != manifest["commit"]:
+            raise ValueError(f"Source HEAD {actual} differs from manifest {manifest['commit']}")
+        if run(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=source).strip() and not allow_uncommitted:
+            raise ValueError("Source repository has uncommitted changes; commit the publication before building")
     if allow_uncommitted:
         manifest["preview"] = True
     catalog = read_json(inside(source, manifest.get("catalog", "publication-catalog.json")))
@@ -138,10 +143,11 @@ def plain(node: object) -> str:
 
 
 def parse_markdown(path: Path) -> dict:
-    return json.loads(run([
-        "pandoc", "--from=markdown+gfm_auto_identifiers+pipe_tables+tex_math_dollars+tex_math_single_backslash+autolink_bare_uris",
-        "--to=json", str(path),
-    ]))
+    command = ["pandoc", "--from=markdown+gfm_auto_identifiers+pipe_tables+tex_math_dollars+tex_math_single_backslash+autolink_bare_uris",
+               "--to=json"]
+    if isinstance(path, PinnedPath):  # pinned object bytes go through stdin; Pandoc parses them as it parses the file
+        return json.loads(run(command, path.read_text(encoding="utf-8")))
+    return json.loads(run(command + [str(path)]))
 
 
 def node_count(value: object, kind: str) -> int:
@@ -221,7 +227,10 @@ class Renderer:
             asset_path = Path("assets/documents") / relative
             destination = self.output / asset_path
             destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source_path, destination)
+            if isinstance(source_path, PinnedPath):
+                destination.write_bytes(source_path.read_bytes())
+            else:
+                shutil.copyfile(source_path, destination)
             return "/" + asset_path.as_posix() + suffix
         return self.source_url(relative) + suffix
 
@@ -277,8 +286,15 @@ def main() -> None:
     parser.add_argument('--renditions-file', type=Path, default=None,
                         help='TEST/FIXTURE ONLY: read the renditions sidecar from this file instead of the catalogue-declared one. '
                              'The output is marked renditions_source=fixture and check_publication.py refuses it; never use it for a production build.')
+    parser.add_argument('--from-pins', action='store_true',
+                        help='read both pinned commits from the git object store of the --source-dir and --roadmap-source-dir '
+                             'repositories (they may be one canonical checkout at any HEAD) instead of from clean checkouts of the pins')
     args = parser.parse_args()
     source = args.source_dir.resolve()
+    roadmap_source = args.roadmap_source_dir.resolve()
+    if args.from_pins:
+        source = PinnedPath.root(source, read_json(args.manifest)["commit"])
+        roadmap_source = PinnedPath.root(roadmap_source, read_json(args.roadmap_manifest)["commit"])
     version = run(['pandoc', '--version']).splitlines()[0].split()[1]
     if version != PANDOC_VERSION:
         raise ValueError(f'Expected Pandoc {PANDOC_VERSION}, found {version}')
@@ -286,7 +302,6 @@ def main() -> None:
     # The roadmap is compiled and validated first: a stale pin, missing task or inconsistent graph
     # stops the build before any generated file is written.
     from roadmap import compile_roadmap
-    roadmap_source = args.roadmap_source_dir.resolve()
     manuscripts = {d['path']: {'route': d['route'], 'source_sha256': d['sha256']} for d in documents}
     roadmap = compile_roadmap(roadmap_source, args.roadmap_manifest, manuscripts)
     # Generate from the source before the JS build copies the current site assets.

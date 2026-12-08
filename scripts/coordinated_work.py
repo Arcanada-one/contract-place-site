@@ -15,6 +15,7 @@ import re
 from urllib.parse import quote, unquote, urlsplit
 
 from build_publication import csp_table_classes, inside, parse_markdown, plain, run
+from pinned_tree import PinnedPath, require_pin
 
 REPOSITORY = "Arcanada-one/knowledge-contract"
 PREFIX = "roadmap/coordinated-work/plan/"
@@ -123,10 +124,13 @@ def compile_coordinated_work(source: Path, manifest_path: Path, roadmap_commit: 
     if (manifest.get("schema_version") != 1 or manifest.get("repository") != REPOSITORY
             or not re.fullmatch(r"[0-9a-f]{40}", commit) or commit != roadmap_commit):
         raise ValueError("Coordinated Work must bind the exact roadmap source commit")
-    if run(["git", "rev-parse", "HEAD"], cwd=source).strip() != commit:
-        raise ValueError("Coordinated Work source checkout does not match its pin")
-    if run(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=source).strip():
-        raise ValueError("Coordinated Work source checkout must be clean")
+    if isinstance(source, PinnedPath):
+        require_pin(source, commit, "Coordinated Work source")
+    else:
+        if run(["git", "rev-parse", "HEAD"], cwd=source).strip() != commit:
+            raise ValueError("Coordinated Work source checkout does not match its pin")
+        if run(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=source).strip():
+            raise ValueError("Coordinated Work source checkout must be clean")
     entries = manifest.get("files", [])
     expected = set(PAGE_PATHS.values()) | {GRAPH_PATH}
     if (len(entries) != len(expected) or {item.get("path") for item in entries} != expected):
