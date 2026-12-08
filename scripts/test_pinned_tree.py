@@ -17,7 +17,9 @@ from pinned_tree import PinnedPath, require_pin  # noqa: E402
 
 
 def git(repo: Path, *args: str, input: str | None = None) -> str:
-    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+    # Plain git, as a caller would run it: drop an inherited GIT_NO_REPLACE_OBJECTS so the replacement control case
+    # holds on a hardened runner too (DEVIL-Arcana 4177a5cd nit).
+    env = {**{k: v for k, v in os.environ.items() if k != "GIT_NO_REPLACE_OBJECTS"}, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
     return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True, env=env, input=input).stdout.strip()
 
 
