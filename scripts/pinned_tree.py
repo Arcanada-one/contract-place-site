@@ -13,13 +13,21 @@ refuses ``os.fspath``: a module that tries to open it as a file fails loudly ins
 """
 from __future__ import annotations
 
+from hashlib import sha1
+import os
 import posixpath
+import re
 import subprocess
 from pathlib import Path, PurePosixPath
 
 
+# Replacement objects (git replace) would let `git cat-file <pin>:<path>` return other bytes while `ls-tree` still
+# names the pinned blob; every read ignores them (DEVIL-Arcana 89f5883a, measured on git 2.43.0).
+NO_REPLACE = {"GIT_NO_REPLACE_OBJECTS": "1"}
+
+
 def _git(repo: Path, *args: str) -> bytes:
-    result = subprocess.run(["git", "-C", str(repo), *args], capture_output=True)
+    result = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, env={**os.environ, **NO_REPLACE})
     if result.returncode:
         raise ValueError(f"git {' '.join(args)} failed: {result.stderr.decode(errors='replace').strip()}")
     return result.stdout
@@ -28,20 +36,22 @@ def _git(repo: Path, *args: str) -> bytes:
 class _Tree:
     def __init__(self, repo: Path, rev: str):
         self.repo, self.rev = repo, rev
+        if not re.fullmatch(r"[0-9a-f]{40}", rev):
+            raise ValueError(f"A pin must be a full 40-character commit id, found {rev!r}")
         if _git(repo, "cat-file", "-t", rev).strip() != b"commit":
             raise ValueError(f"Pinned commit {rev} is not a commit in {repo}")
-        self.files: set[str] = set()
+        self.files: dict[str, str] = {}
         self.dirs: set[str] = {""}
         for entry in _git(repo, "ls-tree", "-r", "-t", "-z", rev).split(b"\0"):
             if not entry:
                 continue
             meta, name = entry.split(b"\t", 1)
-            mode, kind, _ = meta.split(b" ")
+            mode, kind, oid = meta.split(b" ")
             path = name.decode("utf-8")
             if kind == b"tree":
                 self.dirs.add(path)
             elif kind == b"blob" and mode in (b"100644", b"100755"):
-                self.files.add(path)
+                self.files[path] = oid.decode()
             else:
                 raise ValueError(f"Pinned tree {rev} holds unsupported entry {mode.decode()} {kind.decode()} {path}")
         self.cache: dict[str, bytes] = {}
@@ -50,7 +60,10 @@ class _Tree:
         if rel not in self.files:
             raise FileNotFoundError(f"{self.rev}:{rel}")
         if rel not in self.cache:
-            self.cache[rel] = _git(self.repo, "cat-file", "blob", f"{self.rev}:{rel}")
+            data = _git(self.repo, "cat-file", "blob", self.files[rel])
+            if sha1(b"blob %d\0" % len(data) + data).hexdigest() != self.files[rel]:
+                raise ValueError(f"Pinned blob {self.rev}:{rel} does not hash to its tree entry {self.files[rel]}")
+            self.cache[rel] = data
         return self.cache[rel]
 
 
@@ -127,7 +140,9 @@ class PinnedPath:
         return self.rel
 
     def blob(self) -> str:
-        return _git(self.repo, "rev-parse", f"{self.rev}:{self.rel}").decode().strip()
+        if not self.is_file():
+            raise FileNotFoundError(str(self))
+        return self._tree.files[self.rel]
 
     def __fspath__(self) -> str:
         if self.rel:

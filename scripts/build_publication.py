@@ -14,6 +14,7 @@ from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
@@ -22,7 +23,7 @@ from xml.etree import ElementTree as ET
 import subprocess
 from urllib.parse import quote, unquote, urlsplit
 
-from pinned_tree import PinnedPath, require_pin
+from pinned_tree import NO_REPLACE, PinnedPath, require_pin
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://contract.place"
@@ -293,6 +294,7 @@ def main() -> None:
     source = args.source_dir.resolve()
     roadmap_source = args.roadmap_source_dir.resolve()
     if args.from_pins:
+        os.environ.update(NO_REPLACE)  # the renditions and localization modules run their own git reads
         source = PinnedPath.root(source, read_json(args.manifest)["commit"])
         roadmap_source = PinnedPath.root(roadmap_source, read_json(args.roadmap_manifest)["commit"])
     version = run(['pandoc', '--version']).splitlines()[0].split()[1]

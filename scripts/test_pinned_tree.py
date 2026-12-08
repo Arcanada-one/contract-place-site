@@ -12,12 +12,13 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_publication import inside, parse_markdown  # noqa: E402
+import pinned_tree  # noqa: E402
 from pinned_tree import PinnedPath, require_pin  # noqa: E402
 
 
-def git(repo: Path, *args: str) -> str:
+def git(repo: Path, *args: str, input: str | None = None) -> str:
     env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
-    return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True, env=env).stdout.strip()
+    return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True, env=env, input=input).stdout.strip()
 
 
 def main() -> None:
@@ -66,7 +67,34 @@ def main() -> None:
             pass
         else:
             raise AssertionError("a missing pin object was accepted")
-    print("pinned tree: 9 checks passed")
+        # DEVIL-Arcana 89f5883a: replacement objects must not substitute pinned bytes.
+        evil = git(repo, "hash-object", "-w", "--stdin", input="EVIL\n")
+        git(repo, "replace", a.blob(), evil)
+        assert git(repo, "show", f"{pin}:docs/a.md") == "EVIL", "control: plain git honours the replacement"
+        assert PinnedPath.root(repo, pin).__truediv__("docs/a.md").read_text() == "# Pinned\n\nText.\n", "blob replacement ignored"
+        git(repo, "replace", "-d", a.blob())
+        git(repo, "replace", pin, git(repo, "rev-parse", "HEAD"))
+        assert PinnedPath.root(repo, pin).__truediv__("docs/a.md").read_text() == "# Pinned\n\nText.\n", "commit replacement ignored"
+        git(repo, "replace", "-d", pin)
+        for short in (pin[:4], pin[:39], pin.upper()):
+            try:
+                PinnedPath.root(repo, short)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError(f"a non-canonical pin was accepted: {short}")
+        tampered = PinnedPath.root(repo, pin)
+        original = pinned_tree._git
+        pinned_tree._git = lambda r, *args: original(r, *args) + (b"x" if args[:2] == ("cat-file", "blob") else b"")
+        try:
+            (tampered / "docs/a.md").read_bytes()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("bytes that do not hash to the tree entry were accepted")
+        finally:
+            pinned_tree._git = original
+    print("pinned tree: 14 checks passed")
 
 
 def parse_markdown_file(repo: Path, text: str) -> dict:
