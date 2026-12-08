@@ -445,6 +445,26 @@
           "sha256": "2e20947e7a25dc5369b3f6e45be836812674a1c82998427958cfa5f4c875f34a"
         }
       }
+    },
+    {
+      "slug": "fact-check-ambiguity-aware-evaluation-2026-12-06",
+      "date": "2026-12-06",
+      "folder": "2026-12-06-fact-check-ambiguity-aware-evaluation",
+      "cover": "fact-check-ambiguity-aware-evaluation-2026-12-06.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "342b71bf3ad80d79beef7f67d5e27c7fc8c41f5f390686580968ee0bd84de18d"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "61ba6e6569c104f1308f51488f366d84899e77a800741b6ded43787a3182ecc7"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "c4ad2b9f131cd1ebf4107bab1a655db3f1d80688bb627fc9e6e151cd5dec2463"
+        }
+      }
     }
   ]
 }
