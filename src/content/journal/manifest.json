@@ -485,6 +485,26 @@
           "sha256": "fbc5f31e3d5da717f3d91e02f519e29233ea9ff4c440851e87c470d75db04d35"
         }
       }
+    },
+    {
+      "slug": "science-of-agent-reliability-2026-12-08",
+      "date": "2026-12-08",
+      "folder": "2026-12-08-science-of-agent-reliability",
+      "cover": "science-of-agent-reliability-2026-12-08.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "8e80b0059dbf4aec498d6cdc80d056155554b41db9108914d51c8effc2691ee5"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "ef3e68a803d163be32d36de2e6219b2129ece1fa8bfc3d1dde18ff25ab2b2726"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "d2af128a5cfe227dde8f9165575ca7071270a257ebc5b1d412c817f7f2d81c6b"
+        }
+      }
     }
   ]
 }

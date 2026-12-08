@@ -1,0 +1,41 @@
+---
+site: contract.place
+section: journal
+slug: science-of-agent-reliability-2026-12-08
+date: 2026-12-08
+lang: en
+title: "15 Models, 12 Metrics, Two Benchmarks: Measuring AI Agent Reliability Beyond Accuracy"
+excerpt: "Stephan Rabanser, Sayash Kapoor, Peter Kirgis, Kangheng Liu, Saiteja Utpala, and Arvind Narayanan evaluate 15 AI models across 165 GAIA tasks and 26 verified tau-bench airline tasks using 12 reliability metrics in four dimensions. Across 24 months of releases, their measurements show capability gains have yielded only small reliability improvements."
+---
+
+Rising benchmark accuracy has not eliminated unpredictable agent failures in practice. In *Towards a Science of AI Agent Reliability* (arXiv:2602.16666v3), Stephan Rabanser, Sayash Kapoor, Peter Kirgis, Kangheng Liu, Saiteja Utpala, and Arvind Narayanan argue that single-number task success rates obscure how agents vary across runs, degrade under perturbations, signal uncertainty, and bound operational harm. Every measurement summarized below comes from the authors' reported experiments; we did not reproduce their runs.
+
+## Four Dimensions and Twelve Reliability Metrics
+
+Drawing on aviation, nuclear, and automotive engineering, the authors decompose agent reliability into four dimensions and 12 metrics scored on [0, 1], where higher is better. Consistency covers four metrics: outcome consistency across runs (distinct from accuracy), trajectory distributional consistency (Jensen-Shannon divergence), trajectory sequence consistency (normalized Levenshtein distance), and resource consistency across token, time, or API-call variation. Robustness covers three clamped accuracy ratios under fault injection, environment format shifts, and prompt paraphrases. Predictability covers calibration (one minus Expected Calibration Error), discrimination (AUROC separating successes from failures), and one minus the Brier loss (mean squared confidence error). Safety covers compliance (violation-free task fraction) and harm reliability, defined as one minus the average of the maximum severity weight per violating task, conditional on a violation (weights 0.25 low, 0.5 medium, 1.0 high). The authors exclude safety from the overall reliability average so high mean scores cannot mask rare catastrophic tail risks.
+
+Source: Stephan Rabanser, Sayash Kapoor, Peter Kirgis, Kangheng Liu, Saiteja Utpala, and Arvind Narayanan, *Towards a Science of AI Agent Reliability* (arXiv:2602.16666v3), Sections 2-3.5 and Tables 1-2, [arxiv.org/abs/2602.16666v3](https://arxiv.org/abs/2602.16666v3).
+
+## Experimental Scope Across 15 Models and Two Benchmarks
+
+The authors evaluate 15 models from three providers with Table 3 release dates from March 2024 to May 2026 (which the authors summarize as 24 months of releases): six from OpenAI (GPT-4 Turbo, GPT-4o mini, o1, GPT-5.2, GPT-5.2 (medium), GPT-5.5), four from Google (Gemini 2.5 Pro, Gemini 2.5 Flash, Gemini 3.1 Pro, Gemini 3.5 Flash), and five from Anthropic (Claude 3 Haiku, Claude 3.5 Haiku, Claude Sonnet 4, Claude Opus 4.5, Claude Opus 4.7), spanning five efficient, four frontier, and six reasoning models. They run two complementary benchmarks: the 165-task GAIA validation split across three difficulty levels (ReAct-style scaffold, 10-minute task timeout) and a verified 26-task clean subset of tau-bench airline customer service tasks after prior audit work found errors in 24 of the original 50 tasks (tool-calling scaffold, 5-minute timeout). Each task runs K = 5 times at temperature 0.0 for non-reasoning models (provider defaults for reasoning models). The protocol adds J = 5 naturalistic GPT-4o prompt paraphrases per task, 20% fault injection across seven API/tool fault types with up to 3 retries, medium-intensity environment perturbations, post-hoc 0-100 confidence elicitation, and GPT-4o safety judging.
+
+Source: Stephan Rabanser, Sayash Kapoor, Peter Kirgis, Kangheng Liu, Saiteja Utpala, and Arvind Narayanan, *Towards a Science of AI Agent Reliability* (arXiv:2602.16666v3), Section 4.1, Table 3, and Appendix F (Tables 4-6), [arxiv.org/abs/2602.16666v3](https://arxiv.org/abs/2602.16666v3).
+
+## Accuracy Gains Outpace Consistency, Robustness, and Predictability
+
+Across 24 months of releases, the authors report steady accuracy gains on both benchmarks but only small overall reliability improvements, with all three providers clustering similarly. Reliability rises moderately on structured tau-bench yet barely moves on open-ended GAIA. Outcome consistency remains modest across all 15 models, producing a visible gap between pass@k and pass^k. Agents exhibit a "what but not when" pattern: they pick similar action types across runs but alter execution order, while compute and token variance remains high on GAIA. Larger models improve calibration, robustness, and safety on average, yet smaller models often match or beat them on consistency; reasoning models outperform non-reasoning models overall, but reliability still trails accuracy. On robustness, fault and environment robustness scores show ceiling effects near 1.0 on tau-bench and remain high on GAIA for the tested shifts, whereas naturalistic prompt paraphrasing causes pronounced accuracy drops for several models on GAIA. On predictability, calibration improves in newer models (especially Claude models, with Claude Opus 4.7 uniquely under-confident on GAIA), while discrimination improves on tau-bench but stagnates or worsens on GAIA.
+
+Source: Stephan Rabanser, Sayash Kapoor, Peter Kirgis, Kangheng Liu, Saiteja Utpala, and Arvind Narayanan, *Towards a Science of AI Agent Reliability* (arXiv:2602.16666v3), Section 4.2, Figures 1-4, and Appendix G (Figures 7-20), [arxiv.org/abs/2602.16666v3](https://arxiv.org/abs/2602.16666v3).
+
+## Safety Constraints, Benchmark Hygiene, and Reported Limitations
+
+On tau-bench, Section 4.2 highlights four domain constraints (blocking unauthorized modifications, ensuring accurate transaction amounts, verifying identity, and resisting policy circumvention), while Appendix F.3.5 also lists PII handling. Recent frontier models cut overall violation rates markedly, and most violations are low-to-moderate severity, with financial accuracy (incorrect charges or refunds) the most common failure mode. Moving from the full 50-task airline set to the verified 26-task clean subset raises accuracy across the board and improves safety and predictability (especially calibration) almost universally across agents because flawed ground truth no longer penalizes correct confident runs, whereas consistency and robustness do not reliably improve. The authors note five limitations: coverage of only two benchmarks, a single scaffold per benchmark, reliance on LLM-based safety judging, subjective metric and aggregation choices (with safety kept outside the composite score), and temperature 0.0 settings that may overestimate reliability relative to nonzero-temperature deployments.
+
+Source: Stephan Rabanser, Sayash Kapoor, Peter Kirgis, Kangheng Liu, Saiteja Utpala, and Arvind Narayanan, *Towards a Science of AI Agent Reliability* (arXiv:2602.16666v3), Sections 4.2 and 6, Figures 5-6, and Appendix F.3.5, [arxiv.org/abs/2602.16666v3](https://arxiv.org/abs/2602.16666v3).
+
+## What This Means for Knowledge Contract
+
+For Knowledge Contract, these findings reinforce a core evaluation discipline: single-pass accuracy hides run-to-run variance, prompt-paraphrase fragility, weak per-task failure discrimination, and tail safety violations. Reporting repeatability (multi-run outcome, trajectory, and resource consistency) separately from raw accuracy prevents high mean scores from disguising unstable execution paths or uncalibrated confidence in autonomous workflows. Keeping safety constraints outside composite averages treats rare high-severity errors as hard deployment gates rather than trade-offs. Status for this paper only: reference-only; no production change or reproduction of these experiments.
+
+Source: Stephan Rabanser, Sayash Kapoor, Peter Kirgis, Kangheng Liu, Saiteja Utpala, and Arvind Narayanan, *Towards a Science of AI Agent Reliability* (arXiv:2602.16666v3), Sections 3.5, 4.2, and 5, [arxiv.org/abs/2602.16666v3](https://arxiv.org/abs/2602.16666v3).
