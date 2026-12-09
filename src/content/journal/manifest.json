@@ -505,6 +505,26 @@
           "sha256": "d2af128a5cfe227dde8f9165575ca7071270a257ebc5b1d412c817f7f2d81c6b"
         }
       }
+    },
+    {
+      "slug": "ager-certificate-reinspection-unknowns-2026-12-09",
+      "date": "2026-12-09",
+      "folder": "2026-12-09-ager-certificate-reinspection-unknowns",
+      "cover": "ager-certificate-reinspection-unknowns-2026-12-09.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "360d2ac168908f093c85234859c8a19c209f843ed22846f86079a3b196db34c9"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "a800e00e51aca83bb38ae503de86d7c798146a5bc80160619f4ad692be21980f"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "67868c23e106bcbd6605142e7758766bfc208778c641ffb28c435e11eb078016"
+        }
+      }
     }
   ]
 }
