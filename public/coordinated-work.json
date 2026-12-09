@@ -4,27 +4,27 @@
   "programme_id": "KC-CW-20261118",
   "pin": {
     "repository": "Arcanada-one/knowledge-contract",
-    "commit": "3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d",
+    "commit": "0df29145ad4030d7f1d669694777b25c4ad41b69",
     "files": [
       {
         "path": "roadmap/coordinated-work/plan/PROGRAMME.md",
         "sha256": "656bd9fd3724ee6a9b8b06b6de230a8a2093893ae0f0fc281cc8932d4dbbdccb",
-        "url": "https://github.com/Arcanada-one/knowledge-contract/blob/3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d/roadmap/coordinated-work/plan/PROGRAMME.md"
+        "url": "https://github.com/Arcanada-one/knowledge-contract/blob/0df29145ad4030d7f1d669694777b25c4ad41b69/roadmap/coordinated-work/plan/PROGRAMME.md"
       },
       {
         "path": "roadmap/coordinated-work/plan/PROGRAMME.ru.md",
         "sha256": "d8b8e30d84d72851c8ac326bb695702b95c2481661ce183d409c3e5971e06312",
-        "url": "https://github.com/Arcanada-one/knowledge-contract/blob/3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d/roadmap/coordinated-work/plan/PROGRAMME.ru.md"
+        "url": "https://github.com/Arcanada-one/knowledge-contract/blob/0df29145ad4030d7f1d669694777b25c4ad41b69/roadmap/coordinated-work/plan/PROGRAMME.ru.md"
       },
       {
         "path": "roadmap/coordinated-work/plan/PROGRAMME.zh-Hans.md",
         "sha256": "53d3824ae81969a0e6fbfd188ee3f35b0ee2d6b5ac272ca4d121c74b8bdb34ba",
-        "url": "https://github.com/Arcanada-one/knowledge-contract/blob/3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d/roadmap/coordinated-work/plan/PROGRAMME.zh-Hans.md"
+        "url": "https://github.com/Arcanada-one/knowledge-contract/blob/0df29145ad4030d7f1d669694777b25c4ad41b69/roadmap/coordinated-work/plan/PROGRAMME.zh-Hans.md"
       },
       {
         "path": "roadmap/coordinated-work/plan/execution-graph.json",
         "sha256": "8c7b7e6fb1f95df9f9c1c85ce083fa7ba3250ed6637ae7ce1a41d6cc1c49e3a6",
-        "url": "https://github.com/Arcanada-one/knowledge-contract/blob/3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d/roadmap/coordinated-work/plan/execution-graph.json"
+        "url": "https://github.com/Arcanada-one/knowledge-contract/blob/0df29145ad4030d7f1d669694777b25c4ad41b69/roadmap/coordinated-work/plan/execution-graph.json"
       }
     ]
   },
