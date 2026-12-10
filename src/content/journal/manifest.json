@@ -525,6 +525,26 @@
           "sha256": "67868c23e106bcbd6605142e7758766bfc208778c641ffb28c435e11eb078016"
         }
       }
+    },
+    {
+      "slug": "reference-pool-intervals-llm-judges-2026-12-10",
+      "date": "2026-12-10",
+      "folder": "2026-12-10-reference-pool-intervals-llm-judges",
+      "cover": "reference-pool-intervals-llm-judges-2026-12-10.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "221a6da96d08919aa12bb95c34d2ad9c957dc5c48ce5e8835516654e8c8c3fdf"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "e3ddf77fb2be0e96d1888b3913b2629732bfd76c10db1157dbfb41da93c29a81"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "a994d20b89e3ad42c2ed021f2b6874638815f058c6e8271f9017354006d92111"
+        }
+      }
     }
   ]
 }
