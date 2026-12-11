@@ -545,6 +545,26 @@
           "sha256": "a994d20b89e3ad42c2ed021f2b6874638815f058c6e8271f9017354006d92111"
         }
       }
+    },
+    {
+      "slug": "specdeck-auditable-evidence-deletion-2026-12-11",
+      "date": "2026-12-11",
+      "folder": "2026-12-11-specdeck-auditable-evidence-deletion",
+      "cover": "specdeck-auditable-evidence-deletion-2026-12-11.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "aac8b1b24b174e3100a36bf7b095558a75a988c85c9f61eabcaef2a64684c47d"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "f75c331c4f66e96751cd0d55fabf29fae010f38216755863726d799788301431"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "213c3d830938b3d5a93c12a488bac2fcdcffa633a56916cf15931c71f8bdf30c"
+        }
+      }
     }
   ]
 }
