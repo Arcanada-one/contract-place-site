@@ -12094,6 +12094,7 @@
     {
       "slug": "skill-adherence-reward-diagnostic-2026-12-12",
       "date": "2026-12-12",
+      "cover": "skill-adherence-reward-diagnostic-2026-12-12.webp",
       "folder": "2026-12-12-skill-adherence-reward-diagnostic",
       "route": "journal/skill-adherence-reward-diagnostic-2026-12-12",
       "languages": {
@@ -12123,6 +12124,7 @@
     {
       "slug": "specdeck-auditable-evidence-deletion-2026-12-11",
       "date": "2026-12-11",
+      "cover": "specdeck-auditable-evidence-deletion-2026-12-11.webp",
       "folder": "2026-12-11-specdeck-auditable-evidence-deletion",
       "route": "journal/specdeck-auditable-evidence-deletion-2026-12-11",
       "languages": {
@@ -12152,6 +12154,7 @@
     {
       "slug": "reference-pool-intervals-llm-judges-2026-12-10",
       "date": "2026-12-10",
+      "cover": "reference-pool-intervals-llm-judges-2026-12-10.webp",
       "folder": "2026-12-10-reference-pool-intervals-llm-judges",
       "route": "journal/reference-pool-intervals-llm-judges-2026-12-10",
       "languages": {
@@ -12181,6 +12184,7 @@
     {
       "slug": "ager-certificate-reinspection-unknowns-2026-12-09",
       "date": "2026-12-09",
+      "cover": "ager-certificate-reinspection-unknowns-2026-12-09.webp",
       "folder": "2026-12-09-ager-certificate-reinspection-unknowns",
       "route": "journal/ager-certificate-reinspection-unknowns-2026-12-09",
       "languages": {
@@ -12210,6 +12214,7 @@
     {
       "slug": "science-of-agent-reliability-2026-12-08",
       "date": "2026-12-08",
+      "cover": "science-of-agent-reliability-2026-12-08.webp",
       "folder": "2026-12-08-science-of-agent-reliability",
       "route": "journal/science-of-agent-reliability-2026-12-08",
       "languages": {
@@ -12239,6 +12244,7 @@
     {
       "slug": "skilltide-cause-attribution-2026-12-07",
       "date": "2026-12-07",
+      "cover": "skilltide-cause-attribution-2026-12-07.webp",
       "folder": "2026-12-07-skilltide-cause-attribution",
       "route": "journal/skilltide-cause-attribution-2026-12-07",
       "languages": {
@@ -12268,6 +12274,7 @@
     {
       "slug": "fact-check-ambiguity-aware-evaluation-2026-12-06",
       "date": "2026-12-06",
+      "cover": "fact-check-ambiguity-aware-evaluation-2026-12-06.webp",
       "folder": "2026-12-06-fact-check-ambiguity-aware-evaluation",
       "route": "journal/fact-check-ambiguity-aware-evaluation-2026-12-06",
       "languages": {
@@ -12298,6 +12305,7 @@
       "slug": "gated-skill-reuse-skill-nb-2026-12-05",
       "date": "2026-12-05",
       "updated": "2026-12-05",
+      "cover": "gated-skill-reuse-skill-nb-2026-12-05.webp",
       "folder": "2026-12-05-gated-skill-reuse-skill-nb",
       "route": "journal/gated-skill-reuse-skill-nb-2026-12-05",
       "languages": {
@@ -12327,6 +12335,7 @@
     {
       "slug": "governed-memory-use-timlmembench-2026-12-01",
       "date": "2026-12-01",
+      "cover": "governed-memory-use-timlmembench-2026-12-01.webp",
       "folder": "2026-12-01-governed-memory-use-timlmembench",
       "route": "journal/governed-memory-use-timlmembench-2026-12-01",
       "languages": {
@@ -12356,6 +12365,7 @@
     {
       "slug": "community-notes-cross-platform-reuse-2026-11-30",
       "date": "2026-11-30",
+      "cover": "community-notes-cross-platform-reuse-2026-11-30.webp",
       "folder": "2026-11-30-community-notes-cross-platform-reuse",
       "route": "journal/community-notes-cross-platform-reuse-2026-11-30",
       "languages": {
@@ -12385,6 +12395,7 @@
     {
       "slug": "knowledge-base-tuning-human-questions-2026-11-29",
       "date": "2026-11-29",
+      "cover": "knowledge-base-tuning-human-questions-2026-11-29.webp",
       "folder": "2026-11-29-knowledge-base-tuning-human-questions",
       "route": "journal/knowledge-base-tuning-human-questions-2026-11-29",
       "languages": {
@@ -12414,6 +12425,7 @@
     {
       "slug": "rdf-three-way-merge-conflicts-2026-11-28",
       "date": "2026-11-28",
+      "cover": "rdf-three-way-merge-conflicts-2026-11-28.webp",
       "folder": "2026-11-28-rdf-three-way-merge-conflicts",
       "route": "journal/rdf-three-way-merge-conflicts-2026-11-28",
       "languages": {
@@ -12443,6 +12455,7 @@
     {
       "slug": "skill-library-growth-routing-2026-11-27",
       "date": "2026-11-27",
+      "cover": "skill-library-growth-routing-2026-11-27.webp",
       "folder": "2026-11-27-skill-library-growth-routing",
       "route": "journal/skill-library-growth-routing-2026-11-27",
       "languages": {

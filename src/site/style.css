@@ -223,3 +223,4 @@ html[data-theme=dark] {--reader-link:#83dce3;--reader-hover:#b5f4f6;--reader-vis
 
 /* Full supplied Journal illustrations retain their aspect ratio. */
 .journal-body figure{margin:32px 0}.journal-body figure img{display:block;max-width:100%;height:auto}.journal-body figcaption{font:13px/1.5 var(--sans);color:var(--muted);margin-top:12px}
+.journal-entry{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;align-items:start;border-top:1px solid var(--line)}.journal-entry>.record{border-top:0}.journal-thumb{display:block;margin-top:30px;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:var(--subtle);border:1px solid var(--line)}.journal-thumb img{display:block;width:100%;height:100%;object-fit:cover}a.journal-thumb:hover{border-color:var(--teal)}@media(max-width:767px){.journal-entry{grid-template-columns:96px minmax(0,1fr);gap:16px}.journal-thumb{margin-top:34px}}

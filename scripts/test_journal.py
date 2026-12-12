@@ -339,6 +339,23 @@ def assert_all_manifest_issues(
             assert_locale_page(issue, lang, public_root=public_root, journal_root=journal_root)
 
 
+def assert_index_cover_thumbnails(issues: list[dict], public_root: Path = ROOT / "public") -> None:
+    for lang in LANGS:
+        index = (public_root / lang / "journal" / "index.html").read_text(encoding="utf-8")
+        covered = [issue for issue in issues if issue.get("cover")]
+        assert index.count('class="journal-thumb"') == len(covered), f"{lang}: thumbnail count"
+        assert index.count("journal-thumb-empty") == len(issues) - len(covered), f"{lang}: placeholder count"
+        for issue in covered:
+            link = f'<a class="journal-thumb" href="/assets/{issue["cover"]}"'
+            assert index.count(link) == 1, f"{issue['slug']}/{lang}: thumbnail must link to the full-size cover"
+            assert index.find(link) < index.find(f"/journal/{issue['slug']}/"), f"{issue['slug']}/{lang}: thumbnail out of order"
+        # CF-01 covers the journal list only: the home page "latest journal" cards keep their earlier markup.
+        home = (public_root / lang / "index.html").read_text(encoding="utf-8")
+        assert "journal-thumb" not in home and "journal-entry" not in home, f"{lang}: home page must not show journal thumbnails"
+    root_home = (public_root / "index.html").read_text(encoding="utf-8")
+    assert "journal-thumb" not in root_home and "journal-entry" not in root_home, "root home page must not show journal thumbnails"
+
+
 class JournalTests(unittest.TestCase):
     def test_image_oracle_retains_exact_source_and_alternative_text(self) -> None:
         body = "Synthetic image control.\n\n![Synthetic diagram](/assets/synthetic-diagram.jpg)\n\nConceptual illustration only.\n"
@@ -472,6 +489,11 @@ class JournalTests(unittest.TestCase):
             self.assertEqual(rebuilt_content, changed_content, "Unchanged inputs changed catalog bytes")
             self.assertEqual(rebuilt_hash, changed_hash)
             self.assertEqual((site / "publication-manifest.json").read_bytes(), source_manifest)
+
+    def test_journal_index_cover_thumbnails(self) -> None:
+        # CF-01: an issue with a cover shows a thumbnail linking to the full-size cover
+        # on every locale index; an issue without a cover shows only an empty placeholder.
+        assert_index_cover_thumbnails(load_manifest()["issues"])
 
     def test_rendered_locale_pages_for_every_issue(self) -> None:
         assert_all_manifest_issues()
