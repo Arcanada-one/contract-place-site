@@ -565,6 +565,26 @@
           "sha256": "213c3d830938b3d5a93c12a488bac2fcdcffa633a56916cf15931c71f8bdf30c"
         }
       }
+    },
+    {
+      "slug": "skill-adherence-reward-diagnostic-2026-12-12",
+      "date": "2026-12-12",
+      "folder": "2026-12-12-skill-adherence-reward-diagnostic",
+      "cover": "skill-adherence-reward-diagnostic-2026-12-12.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "b8c5493f6c3099cf3eee631f21fab09f37a82e4400accf8d7090f3b2fee99326"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "463cfabdd1caf7b0f0e51a6d7be8c4ff5b02a7333b00400f5b43c5fa234c3b32"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "c80658e03804d082024ea6999271d3fce11a2e0f8205e101821d167758c37a1e"
+        }
+      }
     }
   ]
 }
