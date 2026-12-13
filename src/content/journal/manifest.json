@@ -585,6 +585,26 @@
           "sha256": "c80658e03804d082024ea6999271d3fce11a2e0f8205e101821d167758c37a1e"
         }
       }
+    },
+    {
+      "slug": "agents-are-systems-repeated-runs-2026-12-13",
+      "date": "2026-12-13",
+      "folder": "2026-12-13-agents-are-systems-repeated-runs",
+      "cover": "agents-are-systems-repeated-runs-2026-12-13.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "a4a0ff9fd6aa53743a12cc6decc40159d0ec7d126a2df4c812b8d85ef9f92afe"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "cb7a2d27cae60cbf5a393c304f570db39bbd6456790c5c22b5635c9a2872674a"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "38d2473fb1e3046557f438e7f692ddec7f4375d228dde9bd082bb744cfc34b33"
+        }
+      }
     }
   ]
 }
