@@ -14,7 +14,7 @@ const renditionSource=fs.existsSync(path.join(root,'renditions.js'))?fs.readFile
 // Indexing decision per route. Everything not listed here is canonical, in the sitemap and indexable.
 // noindex: pages that duplicate a paper/article under another URL (aliases) or are design-brief references, not project content.
 const LAB_ROUTES=new Set(['lab/knowledge-journey']);
-const EN_ONLY=new Set(['support']);
+const EN_ONLY=new Set(['support','engineering/knowledge-supply']);
 const NOINDEX=new Set([...LAB_ROUTES,'wiki/knowledge-contract','wiki/provenance','wiki/versioned-knowledge','journal/building-a-place','docs/model','references','research/anthropic','research/deepmind','research/hugging-face','research/mcp','research/stripe','research/supabase']);
 // Fallback-indexing rule for the localized pages of a work (K8, docs/versioned-renditions.md section 5). ONE switch. It applies to
 // builds that compiled renditions (a sidecar exists). Whether it also applies to a build without renditions, where every
@@ -100,7 +100,7 @@ for(const issue of data.journal_issues||[]){
 }
 if(data.programme)routes.push('programme');
 if(data.coordinated_work)routes.push('roadmap/coordinated-work');
-routes.push('about','references','support');
+routes.push('about','references','support','engineering/knowledge-supply');
 const uniqueRoutes=[...new Set(routes)];
 const sitemapEntries=[{url:ORIGIN+'/'}];
 for(const lang of LANGS)for(const route of uniqueRoutes){const dir=path.join(root,lang,route);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),generate(`/${lang}/${route}`,lang));

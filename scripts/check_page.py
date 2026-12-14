@@ -111,7 +111,7 @@ def check_jsonld(page: str) -> None:
 NOINDEX_ROUTES = ("wiki/knowledge-contract", "wiki/provenance", "wiki/versioned-knowledge", "journal/building-a-place", "docs/model", "references",
                   "research/anthropic", "research/deepmind", "research/hugging-face", "research/mcp", "research/stripe", "research/supabase")
 # English-only pages: /en/ is indexed; /ru/ and /zh-Hans/ show the English text with a notice and stay noindex.
-EN_ONLY_ROUTES = {"support"}
+EN_ONLY_ROUTES = {"support", "engineering/knowledge-supply"}
 
 
 def url_target(root: Path, url: str) -> Path:
