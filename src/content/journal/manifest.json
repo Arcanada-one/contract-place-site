@@ -605,6 +605,26 @@
           "sha256": "38d2473fb1e3046557f438e7f692ddec7f4375d228dde9bd082bb744cfc34b33"
         }
       }
+    },
+    {
+      "slug": "subtext-stage-scoped-knowledge-for-data-agents-2026-12-15",
+      "date": "2026-12-15",
+      "folder": "2026-12-15-subtext-stage-scoped-knowledge-for-data-agents",
+      "cover": "subtext-stage-scoped-knowledge-for-data-agents-2026-12-15.webp",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "730ec9c6aacf05eff2dcde81421fd4bd546b600daacca4c67cccf81329964a43"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "d52ad63d57f2f575ccea127f2864cec29f4817387a860f8531dd27d4f7b4a8da"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "a5929556fddf5c49920eca7bd5e79837a5d3c114e359826c72c0058605139dec"
+        }
+      }
     }
   ]
 }
