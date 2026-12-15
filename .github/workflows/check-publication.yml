@@ -2,18 +2,16 @@ name: Check publication
 
 on:
   workflow_call:
-    inputs:
-      deploy-runner:
-        description: Use the sites runner for a deployment of main.
-        type: boolean
-        default: false
 
 permissions:
   contents: read
 
 jobs:
   publication:
-    runs-on: ${{ fromJSON(inputs.deploy-runner && github.ref == 'refs/heads/main' && '["self-hosted","linux","arcana-www","sites"]' || '["self-hosted","Linux","X64","arcana-ci-general-host"]') }}
+    # Validation never runs on the single production sites runner: it took 21 min there
+    # (deploy 49644766709) against 9 min here and queued other sites' deploys.
+    runs-on: [self-hosted, Linux, X64, arcana-ci-general-host]
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

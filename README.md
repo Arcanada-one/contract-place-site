@@ -99,7 +99,7 @@ The API restricts browser access to the production origin, so local preview is n
 
 The reusable `check-publication` workflow checks out the exact source, compiles it, rebuilds the localized site, runs integrity, CSP, licensing markup, SEO, links, renderer and search checks, and verifies that generated catalogue, provenance and `public/` match committed files. It serves representative pages and assets locally and checks a missing page returns 404.
 
-Regular CI preserves upstream REUSE, framework security and network-exposure jobs. Manual deployment requires publication validation before invoking the pinned shared workflow and publishes only `public/`.
+Regular CI preserves upstream REUSE, framework security and network-exposure jobs, and runs `check-publication` for pull requests. A push to `main` runs `check-publication` once, inside Deploy, on the non-production `arcana-ci-general-host` runner (30-minute limit); only the publish and served-page readback jobs use the production sites runner. Deployment publishes only `public/`.
 
 The pinned knowledge commit must first exist in the public knowledge repository. After the authorized source contribution is merged, use its actual SHA, rebuild, commit and run CI. Local review snapshots do not substitute for the contributor's DCO attestation.
 
