@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   publication:
-    runs-on: ${{ fromJSON(inputs.deploy-runner && github.ref == 'refs/heads/main' && '["self-hosted","linux","arcana-www","sites"]' || '["self-hosted","Linux","X64","ci-general"]') }}
+    runs-on: ${{ fromJSON(inputs.deploy-runner && github.ref == 'refs/heads/main' && '["self-hosted","linux","arcana-www","sites"]' || '["self-hosted","Linux","X64","arcana-ci-general-host"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
