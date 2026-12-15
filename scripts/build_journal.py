@@ -23,6 +23,8 @@ from build_publication import csp_table_classes
 ROOT = Path(__file__).resolve().parents[1]
 JOURNAL_ROOT = ROOT / "src" / "content" / "journal"
 MANIFEST_PATH = JOURNAL_ROOT / "manifest.json"
+# A cover smaller than this is a blank placeholder frame, not an illustration (P0 mobile, 2026-12-15).
+MIN_COVER_BYTES = 2048
 LANGS = ("en", "ru", "zh-Hans")
 PANDOC_VERSION = "3.1.3"
 FRONT_MATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n(.*)\Z", re.S)
@@ -135,6 +137,8 @@ def compile_journal(site: Path | None = None) -> list[dict]:
             cover = entry["cover"]
             if cover != f"{slug}.webp" or not (source / "site" / "assets" / cover).is_file():
                 raise ValueError(f"Missing or invalid cover for journal issue {slug}")
+            if (source / "site" / "assets" / cover).stat().st_size < MIN_COVER_BYTES:
+                raise ValueError(f"Placeholder cover for journal issue {slug}: under {MIN_COVER_BYTES} bytes; omit the cover instead")
             cover_html = f'<figure><img src="/assets/{cover}" alt="" width="1280" height="720"></figure>\n'
         compiled_langs: dict[str, dict] = {}
         for lang in LANGS:

@@ -344,7 +344,9 @@ def assert_index_cover_thumbnails(issues: list[dict], public_root: Path = ROOT /
         index = (public_root / lang / "journal" / "index.html").read_text(encoding="utf-8")
         covered = [issue for issue in issues if issue.get("cover")]
         assert index.count('class="journal-thumb"') == len(covered), f"{lang}: thumbnail count"
-        assert index.count("journal-thumb-empty") == len(issues) - len(covered), f"{lang}: placeholder count"
+        # P0 mobile (2026-12-15): an issue without a cover renders no thumbnail box at all.
+        assert "journal-thumb-empty" not in index, f"{lang}: no empty cover placeholder may render"
+        assert index.count('class="journal-entry journal-entry-plain"') == len(issues) - len(covered), f"{lang}: plain entry count"
         for issue in covered:
             link = f'<a class="journal-thumb" href="/assets/{issue["cover"]}"'
             assert index.count(link) == 1, f"{issue['slug']}/{lang}: thumbnail must link to the full-size cover"
@@ -492,8 +494,46 @@ class JournalTests(unittest.TestCase):
 
     def test_journal_index_cover_thumbnails(self) -> None:
         # CF-01: an issue with a cover shows a thumbnail linking to the full-size cover
-        # on every locale index; an issue without a cover shows only an empty placeholder.
+        # on every locale index; an issue without a cover shows no thumbnail box.
         assert_index_cover_thumbnails(load_manifest()["issues"])
+
+    def test_every_manifest_cover_is_a_real_image(self) -> None:
+        from build_journal import MIN_COVER_BYTES
+
+        for issue in load_manifest()["issues"]:
+            if "cover" in issue:
+                size = (ROOT / "src/site/assets" / issue["cover"]).stat().st_size
+                self.assertGreaterEqual(size, MIN_COVER_BYTES, issue["slug"])
+
+    def test_placeholder_cover_is_refused(self) -> None:
+        from build_journal import MIN_COVER_BYTES, compile_journal
+
+        for size, refused in ((86, True), (MIN_COVER_BYTES, False)):
+            with self.subTest(size=size), tempfile.TemporaryDirectory() as directory:
+                site = Path(directory)
+                journal = site / "src/content/journal"
+                folder = journal / "2026-11-16-cover-fixture"
+                folder.mkdir(parents=True)
+                (site / "src/site/assets").mkdir(parents=True)
+                (site / "src/site/assets/cover-fixture.webp").write_bytes(b"\0" * size)
+                languages = {}
+                for lang in LANGS:
+                    path = folder / f"{lang}.md"
+                    path.write_text(
+                        "---\nsite: contract.place\nsection: journal\nslug: cover-fixture\ndate: 2026-11-16\n"
+                        f"lang: {lang}\ntitle: Cover fixture {lang}\nexcerpt: Cover {lang}\n---\n\nBody.\n",
+                        encoding="utf-8")
+                    languages[lang] = {"file": path.name, "sha256": digest(path)}
+                manifest = {"schema_version": 1, "issues": [{
+                    "slug": "cover-fixture", "date": "2026-11-16", "folder": folder.name,
+                    "cover": "cover-fixture.webp", "languages": languages,
+                }]}
+                (journal / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+                if refused:
+                    with self.assertRaisesRegex(ValueError, "Placeholder cover"):
+                        compile_journal(site)
+                else:
+                    self.assertEqual(compile_journal(site)[0]["cover"], "cover-fixture.webp")
 
     def test_rendered_locale_pages_for_every_issue(self) -> None:
         assert_all_manifest_issues()

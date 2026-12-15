@@ -199,15 +199,6 @@ html[data-theme=dark] {--reader-link:#83dce3;--reader-hover:#b5f4f6;--reader-vis
  .header-inner .utilities{gap:.125rem}
  .header-inner{gap:.5rem}
 }
-@media(max-width:359px) {
- .header-inner{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,44px);height:auto;gap:0 .25rem;padding-block:.25rem}
- .header-inner .utilities{display:contents}
- .header-inner .brand-v2{grid-column:1;grid-row:1}
- .header-inner .search-trigger{grid-column:2;grid-row:1}
- .header-inner .theme-btn{grid-column:3;grid-row:1}
- .header-inner .mobile-menu{grid-column:4;grid-row:1}
- .header-inner .locale-flags{grid-column:1/-1;grid-row:2;justify-self:end}
-}
 @media(forced-colors:active) {.locale-chip[aria-current=page]{border-color:CanvasText}:is(a,button,input,select,summary):focus-visible{outline-color:Highlight}}
 
 /* Accessible reader label, with source requirement ID preserved in data-requirement-id. */
@@ -224,3 +215,27 @@ html[data-theme=dark] {--reader-link:#83dce3;--reader-hover:#b5f4f6;--reader-vis
 /* Full supplied Journal illustrations retain their aspect ratio. */
 .journal-body figure{margin:32px 0}.journal-body figure img{display:block;max-width:100%;height:auto}.journal-body figcaption{font:13px/1.5 var(--sans);color:var(--muted);margin-top:12px}
 .journal-entry{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;align-items:start;border-top:1px solid var(--line)}.journal-entry>.record{border-top:0}.journal-thumb{display:block;margin-top:30px;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:var(--subtle);border:1px solid var(--line)}.journal-thumb img{display:block;width:100%;height:100%;object-fit:cover}a.journal-thumb:hover{border-color:var(--teal)}@media(max-width:767px){.journal-entry{grid-template-columns:96px minmax(0,1fr);gap:16px}.journal-thumb{margin-top:34px}}
+/* P0 mobile journal and header (Arcana-Design spec e3937449e6 section 2, Muneral 54d40ca3, 2026-12-15).
+   Phones get one column: cover on top only when a real cover exists, full-width headline, no arrow column.
+   The header keeps brand, search, theme and menu; languages stay in the menu drawer. */
+.journal-entry-plain{grid-template-columns:minmax(0,1fr)}
+@media(max-width:767px){
+ .page-head{padding-block:18px 12px;margin-bottom:12px}
+ .page-head .breadcrumb{margin-bottom:12px}
+ .page-head h1{margin-bottom:12px}
+ .page-head .lead{margin-bottom:0}
+ .journal-subscriptions{gap:8px 12px;padding-block:12px;margin-block:0 8px;align-items:center}
+ .journal-subscriptions>span{flex:1 1 100%}
+ .journal-subscriptions a{display:inline-flex;align-items:center;min-height:44px;padding-inline:16px;border:1px solid var(--line);border-radius:999px}
+ .journal-entry{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:20px}
+ .journal-thumb{margin-top:0;width:100%;border-radius:10px}
+ .journal-entry>.record{grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 20px}
+ .journal-entry>.record>.icon{display:none}
+ .journal-entry .record h2{font-size:clamp(1.25rem,5.2vw,1.5rem);line-height:1.25;margin:6px 0 8px}
+ .journal-entry .record p{font-size:.95rem;line-height:1.55;margin-bottom:8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+ .journal-entry .record .metadata{padding-block:10px 0}
+}
+@media(max-width:639px){
+ .header-inner .locale-flags{display:none}
+ .header-inner .utilities{gap:8px}
+}
