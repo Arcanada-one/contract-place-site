@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
+const CHILD_BUFFER=256*1024*1024;
 const root=import.meta.dirname,src=path.join(root,'src'),out=path.join(root,'public');
 const data=JSON.parse(fs.readFileSync(path.join(src,'content/catalog.json'),'utf8'));
 // Daily journal issues live in this repository. Prefer a fresh compile when the compiler is present;
@@ -11,8 +12,11 @@ const data=JSON.parse(fs.readFileSync(path.join(src,'content/catalog.json'),'utf
 const journalScript=path.join(root,'scripts','build_journal.py');
 const journalManifest=path.join(src,'content','journal','manifest.json');
 if(fs.existsSync(journalScript)&&fs.existsSync(journalManifest)){
-  const journalChild=spawnSync('python3',['-B',journalScript],{cwd:root,encoding:'utf8'});
-  if(journalChild.status)throw new Error(journalChild.stderr||journalChild.stdout||'journal compile failed');
+  // Node's default maxBuffer is 1 MiB; past it spawnSync kills the child, sets error ENOBUFS, leaves status null
+  // and returns truncated stdout. The compiled Journal crossed 1 MiB on 2026-12-16, so set the cap and check error.
+  const journalChild=spawnSync('python3',['-B',journalScript],{cwd:root,encoding:'utf8',maxBuffer:CHILD_BUFFER});
+  if(journalChild.error)throw journalChild.error;
+  if(journalChild.status!==0)throw new Error(journalChild.stderr||journalChild.stdout||'journal compile failed');
   data.journal_issues=JSON.parse(journalChild.stdout);
 }else if(!Array.isArray(data.journal_issues)){
   data.journal_issues=[];
@@ -132,7 +136,7 @@ const lines=['# Knowledge Contract Arcana','',
 fs.writeFileSync(path.join(out,'llms.txt'),lines.join('\n'));
 // Reuse the exact compiled Journal entries: research records and legacy pages are not feed entries.
 const feedChild=spawnSync('python3',['-B',path.join(src,'journal_feeds.py'),out],{
-  cwd:root,encoding:'utf8',input:JSON.stringify(data.journal_issues||[])
+  cwd:root,encoding:'utf8',maxBuffer:CHILD_BUFFER,input:JSON.stringify(data.journal_issues||[])
 });
 if(feedChild.error)throw feedChild.error;
 if(feedChild.status!==0)throw new Error(feedChild.stderr||feedChild.stdout||'journal feeds failed');

@@ -183,5 +183,37 @@ class CatalogueStatusLabels(unittest.TestCase):
             case.tearDown()
 
 
+class ChildOutputBuffer(unittest.TestCase):
+    """build.mjs reads child stdout with spawnSync; past maxBuffer Node truncates it silently (2026-12-16)."""
+
+    def setUp(self):
+        self.text = (ROOT / "build.mjs").read_text()
+
+    def cap(self):
+        import re
+        m = re.search(r"const CHILD_BUFFER=(\d+)\*(\d+)\*(\d+);", self.text)
+        self.assertIsNotNone(m, "build.mjs must define CHILD_BUFFER")
+        return int(m.group(1)) * int(m.group(2)) * int(m.group(3))
+
+    def test_every_captured_child_sets_the_cap_and_checks_error(self):
+        import re
+        calls = re.findall(r"const (\w+)=spawnSync\(([^;]*?)\);", self.text, flags=re.S)
+        self.assertGreaterEqual(len(calls), 3)
+        for name, args in calls:
+            if "stdio:'inherit'" in args:
+                continue
+            self.assertIn("maxBuffer:CHILD_BUFFER", args, name)
+            self.assertIn(f"if({name}.error)throw {name}.error;", self.text, name)
+        self.assertGreaterEqual(self.cap(), 64 * 1024 * 1024)
+
+    def test_compiled_journal_has_headroom_under_the_cap(self):
+        import subprocess, sys
+        script = ROOT / "scripts" / "build_journal.py"
+        if not script.exists():
+            raise unittest.SkipTest("no journal compiler")
+        out = subprocess.run([sys.executable, "-B", str(script)], cwd=ROOT, capture_output=True, check=True).stdout
+        self.assertLess(len(out), self.cap() // 4, f"compiled Journal is {len(out)} bytes")
+
+
 if __name__ == "__main__":
     unittest.main()
