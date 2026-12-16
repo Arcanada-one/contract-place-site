@@ -610,6 +610,25 @@
           "sha256": "a5929556fddf5c49920eca7bd5e79837a5d3c114e359826c72c0058605139dec"
         }
       }
+    },
+    {
+      "slug": "tap-provable-sop-guards-for-agents-2026-12-16",
+      "date": "2026-12-16",
+      "folder": "2026-12-16-tap-provable-sop-guards-for-agents",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "9e4be77a98b5d805d47366a20e902797f551a31a7e064f09186f58a9ba3ccb87"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "31cb71e2ef0c4e3640cadead3911f5efb5e68b80137fc466d7fcf6bbdeb62215"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "3b39537b80944bb34f9253d9ef3529671f05b5ae46907798d0348558c0044c0e"
+        }
+      }
     }
   ]
 }
