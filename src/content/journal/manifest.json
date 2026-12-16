@@ -629,6 +629,25 @@
           "sha256": "3b39537b80944bb34f9253d9ef3529671f05b5ae46907798d0348558c0044c0e"
         }
       }
+    },
+    {
+      "slug": "kc-verifiable-proofs-and-agent-integration-2026-12-16",
+      "date": "2026-12-16",
+      "folder": "2026-12-16-kc-verifiable-proofs-and-agent-integration",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "0353c0bb472de1f35514c8175ba435475c12bb0294d11d0b8c0c2467f61237ff"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "4108418fd043cf19b5181d0b4602e0faffca6525f50cd1cc8bcd4bb49035fbc5"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "ebfccdcd2db3546a52f1568a7672e3463a02fa077d2ef1a88d57c2e0980c2226"
+        }
+      }
     }
   ]
 }
