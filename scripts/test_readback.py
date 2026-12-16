@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Pavel Valentov and Knowledge Contract Arcana contributors
 # SPDX-License-Identifier: Apache-2.0
-"""Offline tests for readback_served.py against a local http.server fixture."""
+"""Offline tests for readback_served.py against a local http.server fixture.
+
+The fixture opens no TCP listener. The public CI runner drops every loopback
+connection of its job user (nftables ci_public_egress, 127.0.0.0/8), so a
+listener on 127.0.0.1 times out there. Instead, http.client connections to the
+fixture's origin are carried over socket.socketpair(): the real http.server
+handler and the real urllib opener of readback_served.py talk HTTP to each
+other, only the transport is a local socket pair.
+"""
 from __future__ import annotations
 
+import http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import socket
 import importlib.util
 import os
 from pathlib import Path
@@ -66,12 +76,33 @@ class Fixture:
                 self.end_headers()
                 self.wfile.write(body)
 
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-        self.url = f"http://127.0.0.1:{self.server.server_port}"
-        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler, bind_and_activate=False)
+        self.server.daemon_threads = True
+        self.host, self.port = "127.0.0.1", Fixture.next_port()
+        self.url = f"http://{self.host}:{self.port}"
+        self.connections = 0
+        self.real_connect = http.client.HTTPConnection.connect
+
+        def connect(conn):
+            if (conn.host, conn.port) != (outer.host, outer.port):
+                return outer.real_connect(conn)
+            client, server_side = socket.socketpair()
+            client.settimeout(conn.timeout)
+            outer.connections += 1
+            outer.server.process_request(server_side, (outer.host, 0))
+            conn.sock = client
+
+        http.client.HTTPConnection.connect = connect
+
+    _port = 40000
+
+    @classmethod
+    def next_port(cls):
+        cls._port += 1
+        return cls._port
 
     def close(self):
-        self.server.shutdown()
+        http.client.HTTPConnection.connect = self.real_connect
         self.server.server_close()
 
 
@@ -94,6 +125,7 @@ class ReadbackTests(unittest.TestCase):
         code = rb.run(self.pub, self.fx.url, rb.default_routes(self.pub), "t1", attempts, 7.0, timeout,
                       sleep=sleeps.append, out=self.lines.append)
         self.sleeps = sleeps
+        self.assertGreater(self.fx.connections, 0, "requests must reach the fixture transport")
         return code
 
     def serve(self, fn_root, fn_x=None):
