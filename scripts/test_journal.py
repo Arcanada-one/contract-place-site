@@ -572,6 +572,13 @@ class JournalTests(unittest.TestCase):
             "too long": {"image_alt": {**good, "en": "a" * (MAX_ALT_CHARS + 1)}},
             "outer space": {"image_alt": {**good, "en": " Three tracks"}},
             "two lines": {"image_alt": {**good, "en": "Three\ntracks"}},
+            # DEVIL mbx:14969: every control or line/paragraph separator breaks "one line", not only LF.
+            "carriage return": {"image_alt": {**good, "en": "Three\rtracks"}},
+            "line separator": {"image_alt": {**good, "ru": "Три\u2028линии"}},
+            "paragraph separator": {"image_alt": {**good, "ru": "Три\u2029линии"}},
+            "next line": {"image_alt": {**good, "en": "Three\u0085tracks"}},
+            "tab": {"image_alt": {**good, "en": "Three\ttracks"}},
+            "nul": {"image_alt": {**good, "zh-Hans": "三\x00条"}},
             "not text": {"image_alt": {**good, "en": 7}},
         }
         for label, extra in refused.items():

@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import unicodedata
 
 from build_publication import csp_table_classes
 
@@ -27,6 +28,11 @@ MANIFEST_PATH = JOURNAL_ROOT / "manifest.json"
 MIN_COVER_BYTES = 2048
 # CF-03 / CF-11 v1.1 (2026-12-17): a cover carries per-language alt text of 1..125 Unicode code points.
 MAX_ALT_CHARS = 125
+
+
+def _one_line(text: str) -> bool:
+    """True when text holds no control character (Cc: LF, CR, TAB, NUL, NEL...) and no line or paragraph separator."""
+    return not any(unicodedata.category(char) in ("Cc", "Zl", "Zp") for char in text)
 LANGS = ("en", "ru", "zh-Hans")
 PANDOC_VERSION = "3.1.3"
 FRONT_MATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n(.*)\Z", re.S)
@@ -148,7 +154,7 @@ def compile_journal(site: Path | None = None) -> list[dict]:
                 raise ValueError(f"Cover of journal issue {slug} needs image_alt for exactly en, ru and zh-Hans")
             for lang in LANGS:
                 alt = alts[lang]
-                if not isinstance(alt, str) or alt != alt.strip() or not 1 <= len(alt) <= MAX_ALT_CHARS or "\n" in alt:
+                if not isinstance(alt, str) or alt != alt.strip() or not 1 <= len(alt) <= MAX_ALT_CHARS or not _one_line(alt):
                     raise ValueError(f"Invalid image_alt {lang} for journal issue {slug}: 1..{MAX_ALT_CHARS} characters, one line, no outer spaces")
                 cover_alt[lang] = alt
         compiled_langs: dict[str, dict] = {}
