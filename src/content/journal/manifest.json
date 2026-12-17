@@ -648,6 +648,25 @@
           "sha256": "ebfccdcd2db3546a52f1568a7672e3463a02fa077d2ef1a88d57c2e0980c2226"
         }
       }
+    },
+    {
+      "slug": "mcp-and-a2a-one-workflow-experience-report-2026-12-17",
+      "date": "2026-12-17",
+      "folder": "2026-12-17-mcp-and-a2a-one-workflow-experience-report",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "789e3ba75d752d6a6887c0f42c5ec47b03d842f9196663e5d8d9c61175e7355c"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "d949137ff9d6e59e8241142aff4de7b0dd0fd8ab6a3d7eb0b8b74b1bdf9c3cf6"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "9a0757194e1e38a74696a86de04923245c135d4128a7870695deb3715da64cc8"
+        }
+      }
     }
   ]
 }
