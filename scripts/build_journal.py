@@ -25,6 +25,8 @@ JOURNAL_ROOT = ROOT / "src" / "content" / "journal"
 MANIFEST_PATH = JOURNAL_ROOT / "manifest.json"
 # A cover smaller than this is a blank placeholder frame, not an illustration (P0 mobile, 2026-12-15).
 MIN_COVER_BYTES = 2048
+# CF-03 / CF-11 v1.1 (2026-12-17): a cover carries per-language alt text of 1..125 Unicode code points.
+MAX_ALT_CHARS = 125
 LANGS = ("en", "ru", "zh-Hans")
 PANDOC_VERSION = "3.1.3"
 FRONT_MATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n(.*)\Z", re.S)
@@ -132,14 +134,23 @@ def compile_journal(site: Path | None = None) -> list[dict]:
         languages = entry.get("languages") or {}
         if set(languages) != set(LANGS):
             raise ValueError(f"Journal issue {slug} must declare en, ru and zh-Hans")
-        cover_html = ""
+        cover_alt: dict[str, str] = {}
+        if "image_alt" in entry and "cover" not in entry:
+            raise ValueError(f"Journal issue {slug} has image_alt but no cover")
         if "cover" in entry:
             cover = entry["cover"]
             if cover != f"{slug}.webp" or not (source / "site" / "assets" / cover).is_file():
                 raise ValueError(f"Missing or invalid cover for journal issue {slug}")
             if (source / "site" / "assets" / cover).stat().st_size < MIN_COVER_BYTES:
                 raise ValueError(f"Placeholder cover for journal issue {slug}: under {MIN_COVER_BYTES} bytes; omit the cover instead")
-            cover_html = f'<figure><img src="/assets/{cover}" alt="" width="1280" height="720"></figure>\n'
+            alts = entry.get("image_alt")
+            if not isinstance(alts, dict) or set(alts) != set(LANGS):
+                raise ValueError(f"Cover of journal issue {slug} needs image_alt for exactly en, ru and zh-Hans")
+            for lang in LANGS:
+                alt = alts[lang]
+                if not isinstance(alt, str) or alt != alt.strip() or not 1 <= len(alt) <= MAX_ALT_CHARS or "\n" in alt:
+                    raise ValueError(f"Invalid image_alt {lang} for journal issue {slug}: 1..{MAX_ALT_CHARS} characters, one line, no outer spaces")
+                cover_alt[lang] = alt
         compiled_langs: dict[str, dict] = {}
         for lang in LANGS:
             info = languages[lang]
@@ -167,7 +178,9 @@ def compile_journal(site: Path | None = None) -> list[dict]:
                 "sha256": actual,
                 "title": meta["title"],
                 "excerpt": meta["excerpt"],
-                "html": cover_html + render_body(body),
+                **({"image_alt": cover_alt[lang]} if cover_alt else {}),
+                "html": (f'<figure><img src="/assets/{entry["cover"]}" alt="{escape(cover_alt[lang], quote=True)}" width="1280" height="720"></figure>\n'
+                         if cover_alt else "") + render_body(body),
             }
         issues.append(
             {

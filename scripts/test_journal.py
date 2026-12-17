@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from hashlib import sha256
 from html.parser import HTMLParser
+import html
 import importlib.util
 import json
 import os
@@ -527,6 +528,7 @@ class JournalTests(unittest.TestCase):
                 manifest = {"schema_version": 1, "issues": [{
                     "slug": "cover-fixture", "date": "2026-11-16", "folder": folder.name,
                     "cover": "cover-fixture.webp", "languages": languages,
+                    "image_alt": {lang: f"Cover {lang}" for lang in LANGS},
                 }]}
                 (journal / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
                 if refused:
@@ -534,6 +536,76 @@ class JournalTests(unittest.TestCase):
                         compile_journal(site)
                 else:
                     self.assertEqual(compile_journal(site)[0]["cover"], "cover-fixture.webp")
+
+    def _cover_site(self, directory: str, extra: dict | None, cover: bool = True) -> Path:
+        site = Path(directory)
+        journal = site / "src/content/journal"
+        folder = journal / "2026-11-16-alt-fixture"
+        folder.mkdir(parents=True)
+        (site / "src/site/assets").mkdir(parents=True)
+        (site / "src/site/assets/alt-fixture.webp").write_bytes(b"\1" * 4096)
+        languages = {}
+        for lang in LANGS:
+            path = folder / f"{lang}.md"
+            path.write_text(
+                "---\nsite: contract.place\nsection: journal\nslug: alt-fixture\ndate: 2026-11-16\n"
+                f"lang: {lang}\ntitle: Alt fixture {lang}\nexcerpt: Alt {lang}\n---\n\nBody.\n",
+                encoding="utf-8")
+            languages[lang] = {"file": path.name, "sha256": digest(path)}
+        entry = {"slug": "alt-fixture", "date": "2026-11-16", "folder": folder.name, "languages": languages}
+        if cover:
+            entry["cover"] = "alt-fixture.webp"
+        entry.update(extra or {})
+        (journal / "manifest.json").write_text(json.dumps({"schema_version": 1, "issues": [entry]}), encoding="utf-8")
+        return site
+
+    def test_cover_alt_text_rules(self) -> None:
+        # CF-03 / CF-11 v1.1 (2026-12-17): every cover has en, ru and zh-Hans alt text of 1..125 code points.
+        from build_journal import MAX_ALT_CHARS, compile_journal
+
+        good = {"en": "Three tracks", "ru": "Три линии", "zh-Hans": "三条轨道"}
+        refused = {
+            "no image_alt": {},
+            "missing zh-Hans": {"image_alt": {"en": "a", "ru": "b"}},
+            "extra language": {"image_alt": {**good, "de": "x"}},
+            "empty": {"image_alt": {**good, "ru": ""}},
+            "too long": {"image_alt": {**good, "en": "a" * (MAX_ALT_CHARS + 1)}},
+            "outer space": {"image_alt": {**good, "en": " Three tracks"}},
+            "two lines": {"image_alt": {**good, "en": "Three\ntracks"}},
+            "not text": {"image_alt": {**good, "en": 7}},
+        }
+        for label, extra in refused.items():
+            with self.subTest(label), tempfile.TemporaryDirectory() as directory:
+                with self.assertRaisesRegex(ValueError, "image_alt"):
+                    compile_journal(self._cover_site(directory, extra))
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, "image_alt but no cover"):
+                compile_journal(self._cover_site(directory, {"image_alt": good}, cover=False))
+        # 125 code points in zh-Hans (each one character) is accepted.
+        with tempfile.TemporaryDirectory() as directory:
+            limit = {**good, "zh-Hans": "门" * MAX_ALT_CHARS}
+            issue = compile_journal(self._cover_site(directory, {"image_alt": limit}))[0]
+            self.assertEqual(issue["languages"]["zh-Hans"]["image_alt"], "门" * MAX_ALT_CHARS)
+
+    def test_cover_alt_is_rendered_per_language_and_escaped(self) -> None:
+        from build_journal import compile_journal
+
+        alts = {"en": 'Gate "A" & <b>', "ru": "Ворота", "zh-Hans": "门"}
+        with tempfile.TemporaryDirectory() as directory:
+            issue = compile_journal(self._cover_site(directory, {"image_alt": alts}))[0]
+        self.assertIn('alt="Gate &quot;A&quot; &amp; &lt;b&gt;"', issue["languages"]["en"]["html"])
+        self.assertIn('alt="Ворота"', issue["languages"]["ru"]["html"])
+        self.assertIn('alt="门"', issue["languages"]["zh-Hans"]["html"])
+        self.assertNotIn('alt=""', "".join(page["html"] for page in issue["languages"].values()))
+
+    def test_every_published_cover_page_carries_its_alt(self) -> None:
+        for issue in load_manifest()["issues"]:
+            if "cover" not in issue:
+                continue
+            for lang in LANGS:
+                page = (ROOT / "public" / lang / "journal" / issue["slug"] / "index.html").read_text(encoding="utf-8")
+                want = f'<img src="/assets/{issue["cover"]}" alt="{html.escape(issue["image_alt"][lang], quote=True)}"'
+                self.assertEqual(page.count(want), 1, f"{issue['slug']}/{lang}")
 
     def test_rendered_locale_pages_for_every_issue(self) -> None:
         assert_all_manifest_issues()
