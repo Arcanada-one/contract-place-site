@@ -615,6 +615,12 @@
       "slug": "tap-provable-sop-guards-for-agents-2026-12-16",
       "date": "2026-12-16",
       "folder": "2026-12-16-tap-provable-sop-guards-for-agents",
+      "cover": "tap-provable-sop-guards-for-agents-2026-12-16.webp",
+      "image_alt": {
+        "en": "Three tracks converge into one through a geometric gate.",
+        "ru": "Три линии сходятся в одну внутри геометрических ворот.",
+        "zh-Hans": "三条轨道穿过几何门，汇成一条。"
+      },
       "languages": {
         "en": {
           "file": "en.md",
