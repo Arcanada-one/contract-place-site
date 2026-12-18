@@ -673,6 +673,25 @@
           "sha256": "9a0757194e1e38a74696a86de04923245c135d4128a7870695deb3715da64cc8"
         }
       }
+    },
+    {
+      "slug": "h1-h5-formal-suite-and-single-mcp-hybrid-discovery-2026-12-17",
+      "date": "2026-12-17",
+      "folder": "2026-12-17-h1-h5-formal-suite-and-single-mcp-hybrid-discovery",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "489c3ce8e679fcec85d227ddd65cb82810efa4b4baaf19f028226740ee970185"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "0ed4173f4de414d3d9a5ab8c6387257a6324c759f9cfb08d03e7fb6ede447e88"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "a83d1fae6a925a0eb53423a667577049a05419303bec50fa2703c3b801041dba"
+        }
+      }
     }
   ]
 }
