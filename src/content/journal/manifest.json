@@ -692,6 +692,25 @@
           "sha256": "a83d1fae6a925a0eb53423a667577049a05419303bec50fa2703c3b801041dba"
         }
       }
+    },
+    {
+      "slug": "occurrence-contract-and-storage-audit-for-agent-memory-2026-12-18",
+      "date": "2026-12-18",
+      "folder": "2026-12-18-occurrence-contract-and-storage-audit-for-agent-memory",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "f3e41ae6b1e3e8922e249474d6bb35b35baee4dad56984279c744dcc40d16e5d"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "79455f54ed629d90949490dba105535d499c84f335ae98cd32b575334e4fb613"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "3a508a3f85a3e2d87767c624b1b3159aea715c5649a6759f39f749e924f8af9d"
+        }
+      }
     }
   ]
 }
