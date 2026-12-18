@@ -42,7 +42,7 @@ html[data-theme=dark] .hero-art-bg{background-image:linear-gradient(90deg,#111c2
 .reader-contents .toc-level-3{padding-left:14px;font-size:14px}
 .publication-record .article-aside [aria-current=page]{color:var(--teal);font-weight:600}
 .source-body{min-width:0}
-.source-body table{display:block;max-width:100%;overflow-x:auto;margin-block:24px}
+.source-body table,.journal-body table{display:block;max-width:100%;overflow-x:auto;margin-block:24px}
 .source-body th,.source-body td{min-width:115px}
 .source-body pre{overflow-x:auto;max-width:100%;white-space:pre;color:var(--ink)}
 .source-body math[display=block]{display:block;max-width:100%;overflow-x:auto;margin-block:22px;padding-block:6px}
