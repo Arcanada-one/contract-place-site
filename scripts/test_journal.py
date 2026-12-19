@@ -103,8 +103,27 @@ def split_markdown(path: Path) -> tuple[dict[str, str], str]:
     meta = {}
     for line in match.group(1).splitlines():
         key, value = line.split(":", 1)
-        meta[key.strip()] = value.strip().strip('"')
+        meta[key.strip()] = yaml_scalar(value)
     return meta, match.group(2)
+
+
+def yaml_scalar(value: str) -> str:
+    """Independent decoder: a double-quoted front-matter value may carry only \\" and \\\\ escapes."""
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] == '"':
+        out, rest = [], value[1:-1]
+        while "\\" in rest:
+            head, rest = rest.split("\\", 1)
+            assert rest[:1] in ('"', "\\"), f"unsupported escape in {value!r}"
+            out += [head, rest[0]]
+            rest = rest[1:]
+        return "".join(out) + rest
+    return value.strip('"')
+
+
+def attribute_text(value: str) -> str:
+    """The escaping src/prerender.mjs applies to the meta description."""
+    return value.replace("&", "&amp;").replace('"', "&quot;")
 
 
 @lru_cache(maxsize=128)
@@ -299,7 +318,8 @@ def assert_locale_page(
     meta, body = split_markdown(journal_root / folder / f"{lang}.md")
     assert f'<html lang="{lang}">' in page, f"{label}: html lang mismatch"
     assert f"<title>{meta['title']} — contract.place</title>" in page, f"{label}: title mismatch"
-    assert f'content="{meta["excerpt"]}"' in page, f"{label}: excerpt mismatch"
+    assert f'content="{attribute_text(meta["excerpt"])}"' in page, f"{label}: excerpt mismatch"
+    assert "\\&quot;" not in page, f"{label}: escaped quote leaked into the page"
     assert 'name="robots" content="noindex' not in page, f"{label}: page must be indexable"
     assert f'datetime="{date}"' in page, f"{label}: date mismatch"
     rendered = html_text(page)
@@ -505,6 +525,40 @@ class JournalTests(unittest.TestCase):
             if "cover" in issue:
                 size = (ROOT / "src/site/assets" / issue["cover"]).stat().st_size
                 self.assertGreaterEqual(size, MIN_COVER_BYTES, issue["slug"])
+
+    def test_escaped_quotes_in_front_matter_are_decoded(self) -> None:
+        from build_journal import compile_journal
+
+        with tempfile.TemporaryDirectory() as directory:
+            site = Path(directory)
+            journal = site / "src/content/journal"
+            folder = journal / "2026-12-19-quote-fixture"
+            folder.mkdir(parents=True)
+            (site / "src/site/assets").mkdir(parents=True)
+            languages = {}
+            for lang in LANGS:
+                path = folder / f"{lang}.md"
+                path.write_text(
+                    "---\nsite: contract.place\nsection: journal\nslug: quote-fixture\ndate: 2026-12-19\n"
+                    f'lang: {lang}\ntitle: "Say \\"my brother\\" {lang}"\n'
+                    f'excerpt: "Once as \\"my brother\\" and a \\\\ {lang}"\n---\n\nBody.\n',
+                    encoding="utf-8")
+                languages[lang] = {"file": path.name, "sha256": digest(path)}
+            manifest = {"schema_version": 1, "issues": [{
+                "slug": "quote-fixture", "date": "2026-12-19", "folder": folder.name, "languages": languages}]}
+            (journal / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            views = compile_journal(site)[0]
+            text = json.dumps(views, ensure_ascii=False)
+            self.assertIn('Say \\"my brother\\" en', text)
+            self.assertIn('Once as \\"my brother\\" and a \\\\ en', text)
+            self.assertNotIn('\\\\\\"', text)
+            self.assertEqual(split_markdown(folder / "en.md")[0]["excerpt"], 'Once as "my brother" and a \\ en')
+            bad = folder / "en.md"
+            bad.write_text(bad.read_text(encoding="utf-8").replace("a \\\\ en", "a \\n en"), encoding="utf-8")
+            languages["en"]["sha256"] = digest(bad)
+            (journal / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unsupported front-matter escape"):
+                compile_journal(site)
 
     def test_placeholder_cover_is_refused(self) -> None:
         from build_journal import MIN_COVER_BYTES, compile_journal

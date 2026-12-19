@@ -52,6 +52,18 @@ def require_pandoc() -> None:
         raise ValueError(f"Expected Pandoc {PANDOC_VERSION}, found {version}")
 
 
+def front_matter_scalar(value: str) -> str:
+    """Decode one front-matter value; a double-quoted YAML scalar may escape only \\" and \\\\."""
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] == '"':
+        def decode(match: re.Match[str]) -> str:
+            if match.group(1) not in '"\\':
+                raise ValueError(f"Unsupported front-matter escape: \\{match.group(1)}")
+            return match.group(1)
+        return re.sub(r"\\(.)", decode, value[1:-1])
+    return value.strip('"')
+
+
 def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
     match = FRONT_MATTER.match(text)
     if not match:
@@ -63,7 +75,7 @@ def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
         if ":" not in line:
             raise ValueError(f"Invalid front-matter line: {line}")
         key, value = line.split(":", 1)
-        meta[key.strip()] = value.strip().strip('"')
+        meta[key.strip()] = front_matter_scalar(value)
     return meta, match.group(2).lstrip("\n")
 
 
