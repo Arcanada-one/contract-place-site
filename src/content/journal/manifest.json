@@ -711,6 +711,25 @@
           "sha256": "3a508a3f85a3e2d87767c624b1b3159aea715c5649a6759f39f749e924f8af9d"
         }
       }
+    },
+    {
+      "slug": "false-merges-of-speaker-relative-reference-in-agent-memory-2026-12-19",
+      "date": "2026-12-19",
+      "folder": "2026-12-19-false-merges-of-speaker-relative-reference-in-agent-memory",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "680bb7e8603bce6fcb6fbbbb04131a8962dece1ed9ce05e5dded6af396bcce68"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "f139e27bc275e247f8f5627745d94b818c5d6d25a2469cb959cc622c55e78c2e"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "33e3afc637952404ca5d8de2ba3e82d1c2837911937e4185d699febc1f41a614"
+        }
+      }
     }
   ]
 }
