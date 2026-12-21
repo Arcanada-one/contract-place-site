@@ -730,6 +730,25 @@
           "sha256": "33e3afc637952404ca5d8de2ba3e82d1c2837911937e4185d699febc1f41a614"
         }
       }
+    },
+    {
+      "slug": "executable-contracts-and-version-selection-2026-12-21",
+      "date": "2026-12-21",
+      "folder": "2026-12-21-executable-contracts-and-version-selection",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "59fda9bc556eb71b7fc22851b6db46cac6513d9e5309187988842ac6312902b2"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "9aa66825bf6e7a7b00bcaa5f64a87e45ec42da86be23805494b37bc597050558"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "a9b0d858ffb632a589306c0f7f3a5620ea0865926b6cbbc3c240f07811129298"
+        }
+      }
     }
   ]
 }
