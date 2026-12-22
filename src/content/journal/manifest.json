@@ -749,6 +749,25 @@
           "sha256": "a9b0d858ffb632a589306c0f7f3a5620ea0865926b6cbbc3c240f07811129298"
         }
       }
+    },
+    {
+      "slug": "decision-certificates-without-a-shared-snapshot-2026-12-22",
+      "date": "2026-12-22",
+      "folder": "2026-12-22-decision-certificates-without-a-shared-snapshot",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "45b424bad773471dc862e99e2a7572e57a061e8544c19fb760a09f4a1ddca9a7"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "8bf976cd763eaa65d5779cd5459aaab4c61f37862240eabed6fe69f11e08a770"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "ea0915eae6249dae6644e253760936345bb387c4a8b1dc2d4a4d6254e56de612"
+        }
+      }
     }
   ]
 }
