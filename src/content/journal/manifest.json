@@ -732,6 +732,25 @@
       }
     },
     {
+      "slug": "claimed-fixed-merged-but-verified-2026-12-20",
+      "date": "2026-12-20",
+      "folder": "2026-12-20-claimed-fixed-merged-but-verified",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "8ddd7857900a7536be1e4f74abe04ff0eac261b2f58221405e6935ac4792efc6"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "b7056b35c391617765e81bd3786a59a9562bba9303005595a4dc413ff1f17e2e"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "88d306ea61580641761f95e7e7ecedeeb56cef065e6fa8053da112c13340bb6c"
+        }
+      }
+    },
+    {
       "slug": "executable-contracts-and-version-selection-2026-12-21",
       "date": "2026-12-21",
       "folder": "2026-12-21-executable-contracts-and-version-selection",
@@ -742,7 +761,7 @@
         },
         "ru": {
           "file": "ru.md",
-          "sha256": "9aa66825bf6e7a7b00bcaa5f64a87e45ec42da86be23805494b37bc597050558"
+          "sha256": "b9acf68c398ae0904b32644bf941cbab12bee5a04bf7a231f135077a879618a3"
         },
         "zh-Hans": {
           "file": "zh-Hans.md",
@@ -761,7 +780,7 @@
         },
         "ru": {
           "file": "ru.md",
-          "sha256": "8bf976cd763eaa65d5779cd5459aaab4c61f37862240eabed6fe69f11e08a770"
+          "sha256": "f31c2ddafa5d2a8f7f4b3a7c240e77c6bc0c0958a57aee891478ce75dc27d6f2"
         },
         "zh-Hans": {
           "file": "zh-Hans.md",
