@@ -16,7 +16,7 @@ Complete English documents with an English, Russian and Chinese interface. The C
 - Full-document search: https://contract.place/en/search/#document-search
 - Manifest: https://contract.place/publication.json
 - Repository: https://github.com/Arcanada-one/knowledge-contract
-- Arcanada ecosystem: https://arcanada.ai
+- Arcanada Laboratory: https://arcanada.ai
 
 ## Publication documents
 
