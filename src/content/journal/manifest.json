@@ -787,6 +787,25 @@
           "sha256": "ea0915eae6249dae6644e253760936345bb387c4a8b1dc2d4a4d6254e56de612"
         }
       }
+    },
+    {
+      "slug": "when-refusing-every-refund-passes-2026-12-24",
+      "date": "2026-12-24",
+      "folder": "2026-12-24-when-refusing-every-refund-passes",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "dc4726c8e8c6060d85c51b5867b145fa512d43009f75f682ba6b74af57b99d4f"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "fe190488af7b00e912d5f81fbdc561212910bc8879ee86c9afd23edcff0eb682"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "34f7727524653977fb0f42fa4b91526339c7198a59e17b3a0eac8abb0d1f7910"
+        }
+      }
     }
   ]
 }
