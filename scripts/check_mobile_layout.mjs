@@ -26,7 +26,7 @@ for(const [w,h] of sizes) for(const theme of ['light','dark']) for(const p of pa
     const empty=[...document.querySelectorAll('.journal-thumb-empty')].length, thumbs=[...document.querySelectorAll('.journal-thumb')].filter(vis).length;
     const first=document.querySelector('.journal-entry');
     return {sw:document.documentElement.scrollWidth,ctl,over,h2,empty,thumbs,firstTop:first?Math.round(first.getBoundingClientRect().top):null}},w);
-  const ok=m.sw<=w&&m.over.length===0&&m.empty===0&&m.ctl.every(c=>c.c==='brand'||(c.w>=44&&c.h>=44))&&(w>=640||m.ctl.length<=5)&&(w>=640||m.h2.length===0||Math.min(...m.h2)>=w-60);
+  const ok=m.sw<=w&&m.over.length===0&&m.empty===0&&m.ctl.every(c=>c.w>=44&&c.h>=44)&&(w>=640||m.ctl.length<=5)&&(w>=640||m.h2.length===0||Math.min(...m.h2)>=w-60);
   if(!ok)fail++;res.push({ok,w,theme,p,sw:m.sw,n:m.ctl.length,ctl:m.ctl.map(c=>c.c+'@'+c.x+'/'+c.w+'x'+c.h).join(' '),over:m.over,h2:m.h2,thumbs:m.thumbs,firstTop:m.firstTop});
   await pg.screenshot({path:`${out}/${w}-${theme}-${p.replace(/\//g,'_')}.png`});
   if(w<640&&theme==='light'&&p.endsWith('/journal/')){await pg.click('.mobile-menu');await pg.waitForTimeout(250);const loc=pg.locator('.drawer-settings a[data-locale]:visible, .drawer-settings [hreflang]:visible');res.push({drawer_locales:await loc.count(),w,p})}
