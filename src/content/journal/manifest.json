@@ -789,6 +789,31 @@
       }
     },
     {
+      "slug": "verified-is-not-confirmed-gpu-kernel-proofs-2026-12-23",
+      "date": "2026-12-23",
+      "folder": "2026-12-23-verified-is-not-confirmed-gpu-kernel-proofs",
+      "cover": "verified-is-not-confirmed-gpu-kernel-proofs-2026-12-23.webp",
+      "image_alt": {
+        "en": "Abstract dark diagram linking a hexagonal proof lattice through a gate to a runtime grid with a boundary bar.",
+        "ru": "Абстрактная тёмная схема: шестиугольная решётка доказательства ведёт через шлюз к сетке выполнения с границей стека.",
+        "zh-Hans": "深色抽象图示：六边形证明网格经校验门连接至带边界条的运行时网格。"
+      },
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "5bc81f331419f77e067776fee4ecfb09152f33016b1bcc69cf7930a9f9762c3f"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "73323c29bb0dd9f7419ad324fe07b1b79a6f2118f87fe6a36ab84c8d54063a30"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "e04c0ae3602d5c51f4123e65f7ab6ed377b93475da3a40bac2fb3a58353424c2"
+        }
+      }
+    },
+    {
       "slug": "when-refusing-every-refund-passes-2026-12-24",
       "date": "2026-12-24",
       "folder": "2026-12-24-when-refusing-every-refund-passes",
