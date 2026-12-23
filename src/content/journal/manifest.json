@@ -795,15 +795,15 @@
       "languages": {
         "en": {
           "file": "en.md",
-          "sha256": "dc4726c8e8c6060d85c51b5867b145fa512d43009f75f682ba6b74af57b99d4f"
+          "sha256": "a5917ed08df049701fcd26dbcc3a3d0a6781f6033ddfb5631ff478c91a814c29"
         },
         "ru": {
           "file": "ru.md",
-          "sha256": "fe190488af7b00e912d5f81fbdc561212910bc8879ee86c9afd23edcff0eb682"
+          "sha256": "0e8a6bf5a80635e40e007e1bad2b081c293188b39e8fbe8f299e314b77d903b8"
         },
         "zh-Hans": {
           "file": "zh-Hans.md",
-          "sha256": "34f7727524653977fb0f42fa4b91526339c7198a59e17b3a0eac8abb0d1f7910"
+          "sha256": "eadf567467d0918aa37506df0637d438c3d0ae6396a665c137a039bcb8e2d0d2"
         }
       }
     }
