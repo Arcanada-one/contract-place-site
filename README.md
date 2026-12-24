@@ -119,6 +119,12 @@ After deployment, read the served homepage, a paper, a specification, a study an
 
 This repository is a component of Knowledge Contract Arcana. Its canon and reporting contract: [PROJECT-CANON.md](PROJECT-CANON.md). Latest self-report: [reports/SELF-REPORT.md](reports/SELF-REPORT.md).
 
+## About
+
+Knowledge Contract Arcana is a project of the Laboratory of Autonomous Systems and Technologies (LAST), Arcanada: <https://arcanada.ai/en/>. Contact: mail@arcanada.ai.
+
+Status: Building, as shown on the [project page](https://arcanada.ai/en/ecosystem/contract-place).
+
 ## Licensing and contributions
 
 Text and original editorial illustrations use [CC BY 4.0](LICENSE), except assets with an explicit permission notice. The supplied Coordinated Work illustration has [specific three-announcement permission](src/site/assets/coordinated-work-2026-11-18-permission.txt), not a general CC BY grant; site code uses [Apache-2.0](LICENSE-CODE). Local fonts use SIL OFL 1.1 and retain their notices. Preserve [NOTICE](NOTICE), source credits and `REUSE.toml`. Credit Pavel Valentov, Knowledge Contract Arcana and https://contract.place. Names and logos are not licensed by the text/code licences; attribution does not imply endorsement.
