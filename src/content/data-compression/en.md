@@ -6,7 +6,7 @@ Compression makes data smaller. There are two kinds, and they promise different 
 
 **Lossy compression** gives back something close to the original. It is used for photographs, sound and video. Here "how small" means nothing without "how close", so every size must stand beside a measure of quality.
 
-No lossless method can make every file smaller. There are fewer short files than long ones, so a method that makes some files shorter must make others longer. A useful method fits the data that people really have.
+No lossless method can make every file smaller. There are fewer short files than long ones, so a lossless method that makes some files shorter must make others longer. A useful method fits the data that people really have.
 
 This section studies both kinds: what can be proved, what must be measured, and how to compare methods fairly.
 

@@ -5,17 +5,17 @@
     {
       "language": "en",
       "file": "en.md",
-      "sha256": "0061d9db9b9008cf9821ae7c253d6eee7d7fdde6db45e1f97471770eacc1cda5"
+      "sha256": "bed74304da80df87fb4fb3cc74a34976046b1b65dea30ba2a43bf94f79e26330"
     },
     {
       "language": "ru",
       "file": "ru.md",
-      "sha256": "21278e3777f21e723bb2101c99ed241c40dd0cc41dd95078ea91cb4e8da0368d"
+      "sha256": "54af5598d02c719dded32c3120d10f943ce982e32983fc41ed285e50cac38083"
     },
     {
       "language": "zh-Hans",
       "file": "zh-Hans.md",
-      "sha256": "80d6fb542bae869c65ce1decc73e8d6e6c32d7d94fefe34db9e62cef513d1c3d"
+      "sha256": "e503f4ad054ba55aefeb30f0c7fe3efb6e9412c215fb8e9e98df7517271a4a47"
     }
   ]
 }
