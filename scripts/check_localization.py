@@ -697,6 +697,14 @@ class Audit:
 
 def section_matches(served_data: dict, site: Path) -> bool:
     """build.mjs compiles the Data Compression section from its own files, outside the catalogue."""
+    counting = site / "src/content/counting-argument"
+    if not (counting / "manifest.json").exists():
+        if "counting_argument" in served_data:
+            return False
+    else:
+        from build_counting_argument import compile_counting
+        if served_data.get("counting_argument") != compile_counting(counting):
+            return False
     folder = site / "src/content/data-compression"
     if not (folder / "manifest.json").exists():
         return "data_compression" not in served_data
@@ -712,7 +720,7 @@ def run_audit(public: Path, site: Path, source: Path, roadmap_source: Path, base
     # build.mjs adds the route compatibility map and the Data Compression section; all compiled content
     # fields must survive unchanged into the publicly served data.
     audit.require({key: served_data.get(key) for key in catalog} == catalog
-                  and set(served_data) - set(catalog) <= {"reader_aliases", "data_compression"}
+                  and set(served_data) - set(catalog) <= {"reader_aliases", "data_compression", "counting_argument"}
                   and section_matches(served_data, site),
                   "CATALOGUE_OUTPUT", "content.js", "served catalogue differs from compiled source catalogue")
     for name, root, filename, actual in (

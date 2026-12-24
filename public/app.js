@@ -97,9 +97,13 @@ window.addEventListener('popstate',()=>{closeDialogs();render()});
 const corpus=window.CP_CONTENT;
 // Section names come from the label table of each supplied language file.
 if(corpus.data_compression){const pages=corpus.data_compression.pages,of=key=>langs.map(l=>pages[l].labels[key]);Object.assign(words,{dataCompression:of('Title'),dataCompressionDesc:of('Page description')});}
+function countingArgumentPage(){
+const page=corpus.counting_argument.pages[locale],section=corpus.data_compression.pages[locale];
+return `<div class="container reading data-compression-page"><div class="page-head"><nav class="breadcrumb" aria-label="${t('breadcrumb')}">${link('',t('home'),'','')}<span>/</span>${link('data-compression',esc(section.title),'','')}<span>/</span><span>${esc(page.title)}</span></nav><h1>${esc(page.title)}</h1></div>${page.html}</div>`;
+}
 function dataCompressionPage(){
 const page=corpus.data_compression.pages[locale];
-const parts=page.parts.map(part=>`<section aria-labelledby="${part.id}"><h2 id="${part.id}">${esc(part.title)}</h2>${part.html}</section>`).join('');
+const parts=page.parts.map(part=>`<section aria-labelledby="${part.id}"><h2 id="${part.id}">${esc(part.title)}</h2>${part.html}${part.id==='proofs'&&corpus.counting_argument?`<p>${link('data-compression/counting-argument',esc(corpus.counting_argument.pages[locale].title),'','')}</p>`:''}</section>`).join('');
 const toc=page.parts.map(part=>`<a href="#${part.id}">${esc(part.title)}</a>`).join(' · ');
 return `<div class="container reading data-compression-page"><div class="page-head"><nav class="breadcrumb" aria-label="${t('breadcrumb')}">${link('',t('home'),'','')}<span>/</span><span>${esc(page.title)}</span></nav><h1>${esc(page.title)}</h1><p class="data-compression-parts">${toc}</p></div>${parts}</div>`;
 }
@@ -517,6 +521,7 @@ return `<div class="container">${pageHead(t('repository'),t('repositoryIntro'))}
 }
 function searchItems(q){
  const items=[...corpus.records.map(r=>({title:recordTitle(r),lang:recordTitleLanguage(r),desc:recordSummary(r)+' '+r.title+' '+r.summary+' '+r.id,type:recordLabel(r),badge:statusBadge(r),path:recordPath(r)})),...corpus.articles.map(articleView).map(a=>({title:a.title,desc:a.description,type:t('journal'),path:'journal/'+a.id})),...(corpus.journal_issues||[]).map(j=>({title:j.languages[locale].title,desc:j.languages[locale].excerpt,type:t('journal'),path:j.route})),{title:t('availability'),desc:t('integrationDesc'),type:t('docs'),path:'docs/availability'},...(corpus.programme?[{title:t('programme'),desc:t('programmeDesc'),type:t('programme'),path:'programme'}]:[]),{title:t('roadmap'),desc:t('roadmapDesc'),type:t('roadmap'),path:'roadmap'},...(corpus.data_compression?[{title:t('dataCompression'),desc:t('dataCompressionDesc')+' '+corpus.data_compression.pages[locale].parts.map(part=>part.html.replace(/<[^>]*>/g,' ')).join(' '),type:t('dataCompression'),path:'data-compression'}]:[])];
+ if(corpus.counting_argument){const c=corpus.counting_argument.pages[locale];items.push({title:c.title,desc:c.description,type:t('dataCompression'),path:'data-compression/counting-argument'});}
  if(corpus.coordinated_work)items.push({title:t('coordinatedWork'),desc:t('coordinatedWorkDesc'),type:t('roadmap'),path:'roadmap/coordinated-work'});
  return items.filter(x=>normalize(x.title+' '+x.desc+' '+x.type).includes(normalize(q)));
 }
@@ -668,6 +673,7 @@ else if(path==='appendices'){html=publicationList(['appendix'],'appendices','app
 else if(path==='books'){html=books();title=t('books')}
 else if(path==='repository'){html=repository();title=t('repository')}
 else if(path==='data-compression'&&corpus.data_compression){html=dataCompressionPage();title=t('dataCompression');description=t('dataCompressionDesc')}
+else if(path==='data-compression/counting-argument'&&corpus.counting_argument){const c=corpus.counting_argument.pages[locale];html=countingArgumentPage();title=c.title;description=c.description}
 else if(path==='programme'){html=programmePage();title=corpus.programme.pages[locale].title;description=t('programmeDesc')}
 else if(path==='roadmap'){html=roadmapPage();title=t('roadmap');description=t('roadmapDesc')}
 else if(path==='roadmap/coordinated-work'&&corpus.coordinated_work){html=coordinatedWorkPage();title=t('coordinatedWork');description=t('coordinatedWorkDesc')}

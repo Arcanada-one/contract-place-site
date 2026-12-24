@@ -96,6 +96,7 @@
   <url><loc>https://contract.place/en/programme/</loc></url>
   <url><loc>https://contract.place/en/roadmap/coordinated-work/</loc></url>
   <url><loc>https://contract.place/en/data-compression/</loc></url>
+  <url><loc>https://contract.place/en/data-compression/counting-argument/</loc></url>
   <url><loc>https://contract.place/en/about/</loc></url>
   <url><loc>https://contract.place/en/support/</loc></url>
   <url><loc>https://contract.place/en/engineering/knowledge-supply/</loc></url>
@@ -167,6 +168,7 @@
   <url><loc>https://contract.place/ru/programme/</loc></url>
   <url><loc>https://contract.place/ru/roadmap/coordinated-work/</loc></url>
   <url><loc>https://contract.place/ru/data-compression/</loc></url>
+  <url><loc>https://contract.place/ru/data-compression/counting-argument/</loc></url>
   <url><loc>https://contract.place/ru/about/</loc></url>
   <url><loc>https://contract.place/zh-Hans/</loc></url>
   <url><loc>https://contract.place/zh-Hans/science/</loc></url>
@@ -236,5 +238,6 @@
   <url><loc>https://contract.place/zh-Hans/programme/</loc></url>
   <url><loc>https://contract.place/zh-Hans/roadmap/coordinated-work/</loc></url>
   <url><loc>https://contract.place/zh-Hans/data-compression/</loc></url>
+  <url><loc>https://contract.place/zh-Hans/data-compression/counting-argument/</loc></url>
   <url><loc>https://contract.place/zh-Hans/about/</loc></url>
 </urlset>

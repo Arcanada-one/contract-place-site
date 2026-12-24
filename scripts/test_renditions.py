@@ -1584,6 +1584,7 @@ class PrerenderedSite(unittest.TestCase):
                 # The committed pages carry the Data Compression section, so this build needs its compiler too.
                 (site / "scripts").mkdir()
                 shutil.copy(ROOT / "scripts/build_data_compression.py", site / "scripts/build_data_compression.py")
+                shutil.copy(ROOT / "scripts/build_counting_argument.py", site / "scripts/build_counting_argument.py")
                 # This switch is defined for a build without a sidecar; strip committed first-admission
                 # renditions so the no-sidecar baseline remains observable.
                 catalog_path = site / "src/content/catalog.json"

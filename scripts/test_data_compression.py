@@ -8,6 +8,7 @@ import shutil
 import tempfile
 import unittest
 
+from build_counting_argument import compile_counting
 from build_data_compression import FOLDER, PARTS, compile_section
 from check_localization import section_matches
 
@@ -37,11 +38,11 @@ class DataCompression(unittest.TestCase):
 
     def test_localization_audit_binds_the_served_section(self):
         section = compile_section()
-        self.assertTrue(section_matches({"data_compression": section}, ROOT))
+        self.assertTrue(section_matches({"data_compression": section, "counting_argument": compile_counting()}, ROOT))
         self.assertFalse(section_matches({}, ROOT))
         changed = json.loads(json.dumps(section))
         changed["pages"]["ru"]["parts"][0]["html"] += "<p>x</p>"
-        self.assertFalse(section_matches({"data_compression": changed}, ROOT))
+        self.assertFalse(section_matches({"data_compression": changed, "counting_argument": compile_counting()}, ROOT))
 
     def test_changed_source_is_refused(self):
         folder = Path(tempfile.mkdtemp())

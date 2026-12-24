@@ -29,6 +29,14 @@ if(fs.existsSync(sectionScript)&&fs.existsSync(path.join(src,'content','data-com
   if(sectionChild.status!==0)throw new Error(sectionChild.stderr||sectionChild.stdout||'data compression compile failed');
   data.data_compression=JSON.parse(sectionChild.stdout);
 }
+// The page of the counting argument is compiled from its own files in the same way.
+const countingScript=path.join(root,'scripts','build_counting_argument.py');
+if(fs.existsSync(countingScript)&&fs.existsSync(path.join(src,'content','counting-argument','manifest.json'))){
+  const countingChild=spawnSync('python3',['-B',countingScript],{cwd:root,encoding:'utf8',maxBuffer:CHILD_BUFFER});
+  if(countingChild.error)throw countingChild.error;
+  if(countingChild.status!==0)throw new Error(countingChild.stderr||countingChild.stdout||'counting argument compile failed');
+  data.counting_argument=JSON.parse(countingChild.stdout);
+}
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'publication-manifest.json'),'utf8'));
 for(const key of ['schema_version','repository','commit','edition','catalog'])
   if(data.publication?.[key]!==manifest[key])throw new Error('Compiled publication pin mismatch: '+key);
@@ -130,6 +138,7 @@ const lines=['# Knowledge Contract Arcana','',
 '- Appendices: '+base+'/en/appendices/',
 '- Journal: '+base+'/en/journal/',
 ...(data.data_compression?['- Data Compression: '+base+'/en/data-compression/ ; '+base+'/ru/data-compression/ ; '+base+'/zh-Hans/data-compression/']:[]),
+...(data.counting_argument?['- The counting argument: '+base+'/en/data-compression/counting-argument/ ; '+base+'/ru/data-compression/counting-argument/ ; '+base+'/zh-Hans/data-compression/counting-argument/']:[]),
 '- Full-document search: '+base+'/en/search/#document-search',
 '- Manifest: '+base+'/publication.json',
 '- Repository: https://github.com/Arcanada-one/knowledge-contract',
