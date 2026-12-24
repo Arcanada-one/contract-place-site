@@ -1581,6 +1581,9 @@ class PrerenderedSite(unittest.TestCase):
                 shutil.copytree(ROOT / "src", site / "src", ignore=shutil.ignore_patterns("node_modules"))
                 for name in ("build.mjs", "roadmap-manifest.json", "publication-manifest.json", "coordinated-work-manifest.json"):
                     shutil.copy(ROOT / name, site / name)
+                # The committed pages carry the Data Compression section, so this build needs its compiler too.
+                (site / "scripts").mkdir()
+                shutil.copy(ROOT / "scripts/build_data_compression.py", site / "scripts/build_data_compression.py")
                 # This switch is defined for a build without a sidecar; strip committed first-admission
                 # renditions so the no-sidecar baseline remains observable.
                 catalog_path = site / "src/content/catalog.json"
