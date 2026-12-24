@@ -100,6 +100,7 @@ for(const issue of data.journal_issues||[]){
 }
 if(data.programme)routes.push('programme');
 if(data.coordinated_work)routes.push('roadmap/coordinated-work');
+if(data.data_compression)routes.push('data-compression');
 routes.push('about','references','support','engineering/knowledge-supply');
 const uniqueRoutes=[...new Set(routes)];
 const sitemapEntries=[{url:ORIGIN+'/'}];

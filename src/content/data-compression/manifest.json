@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "route": "data-compression",
+  "files": [
+    {
+      "language": "en",
+      "file": "en.md",
+      "sha256": "0061d9db9b9008cf9821ae7c253d6eee7d7fdde6db45e1f97471770eacc1cda5"
+    },
+    {
+      "language": "ru",
+      "file": "ru.md",
+      "sha256": "21278e3777f21e723bb2101c99ed241c40dd0cc41dd95078ea91cb4e8da0368d"
+    },
+    {
+      "language": "zh-Hans",
+      "file": "zh-Hans.md",
+      "sha256": "80d6fb542bae869c65ce1decc73e8d6e6c32d7d94fefe34db9e62cef513d1c3d"
+    }
+  ]
+}

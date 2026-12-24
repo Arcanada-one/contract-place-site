@@ -102,6 +102,8 @@ def ast(text: str) -> dict:
 
 
 def canonical_link(target: str, origin: str) -> str:
+    # The benchmark page of cubrim.com has one address per language; a translation links its own.
+    target = re.sub(r"^https://cubrim\.com/(?:ru|zh)/evolution/benchmark$", "https://cubrim.com/en/evolution/benchmark", target)
     parts = urlsplit(target)
     if parts.scheme or target.startswith("//"):
         return target

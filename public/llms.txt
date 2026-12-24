@@ -13,6 +13,7 @@ Complete English documents with an English, Russian and Chinese interface. The C
 - Glossary and bibliography: https://contract.place/en/reference/
 - Appendices: https://contract.place/en/appendices/
 - Journal: https://contract.place/en/journal/
+- Data Compression: https://contract.place/en/data-compression/ ; https://contract.place/ru/data-compression/ ; https://contract.place/zh-Hans/data-compression/
 - Full-document search: https://contract.place/en/search/#document-search
 - Manifest: https://contract.place/publication.json
 - Repository: https://github.com/Arcanada-one/knowledge-contract

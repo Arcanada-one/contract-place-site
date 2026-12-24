@@ -248,3 +248,4 @@ html[data-theme=dark] {--reader-link:#83dce3;--reader-hover:#b5f4f6;--reader-vis
 /* The home link is at least 44x44 px at every width; the symbol and the wordmark keep their size. */
 .brand-v2{min-height:44px}
 @media(max-width:639px){.header-inner .brand-v2{min-width:44px}}
+.data-compression-page section{margin-block:2.5rem}.data-compression-page .table-scroll{overflow-x:auto}

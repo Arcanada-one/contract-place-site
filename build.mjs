@@ -21,6 +21,14 @@ if(fs.existsSync(journalScript)&&fs.existsSync(journalManifest)){
 }else if(!Array.isArray(data.journal_issues)){
   data.journal_issues=[];
 }
+// The Data Compression section is compiled from its own three files, like the Journal.
+const sectionScript=path.join(root,'scripts','build_data_compression.py');
+if(fs.existsSync(sectionScript)&&fs.existsSync(path.join(src,'content','data-compression','manifest.json'))){
+  const sectionChild=spawnSync('python3',['-B',sectionScript],{cwd:root,encoding:'utf8',maxBuffer:CHILD_BUFFER});
+  if(sectionChild.error)throw sectionChild.error;
+  if(sectionChild.status!==0)throw new Error(sectionChild.stderr||sectionChild.stdout||'data compression compile failed');
+  data.data_compression=JSON.parse(sectionChild.stdout);
+}
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'publication-manifest.json'),'utf8'));
 for(const key of ['schema_version','repository','commit','edition','catalog'])
   if(data.publication?.[key]!==manifest[key])throw new Error('Compiled publication pin mismatch: '+key);
@@ -121,6 +129,7 @@ const lines=['# Knowledge Contract Arcana','',
 '- Glossary and bibliography: '+base+'/en/reference/',
 '- Appendices: '+base+'/en/appendices/',
 '- Journal: '+base+'/en/journal/',
+...(data.data_compression?['- Data Compression: '+base+'/en/data-compression/ ; '+base+'/ru/data-compression/ ; '+base+'/zh-Hans/data-compression/']:[]),
 '- Full-document search: '+base+'/en/search/#document-search',
 '- Manifest: '+base+'/publication.json',
 '- Repository: https://github.com/Arcanada-one/knowledge-contract',
