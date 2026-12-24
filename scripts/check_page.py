@@ -93,8 +93,32 @@ def check_footer(page: str, where: str) -> None:
               "ru": "Атрибуция: Knowledge Contract Arcana,",
               "zh-Hans": "署名: Knowledge Contract Arcana,"}[language.group(1)]
     assert credit in text and "https://contract.place" in text, where + ": localized footer credit text missing"
-    for url in (CC_DEED, APACHE, ATTR, "https://arcanada.ai"):
+    for url in (CC_DEED, APACHE, ATTR, "mailto:mail@arcanada.ai"):
         assert 'href="' + url + '"' in f, where + ": footer link missing: " + url
+
+
+LAB_LINE = {
+    "en": ("https://arcanada.ai/en/", "Knowledge Contract Arcana is a project of the Laboratory of Autonomous Systems and Technologies (LAST)."),
+    "ru": ("https://arcanada.ai/ru/", "Knowledge Contract Arcana — проект Лаборатории Автономных Систем и Технологий (LAST)."),
+    "zh-Hans": ("https://arcanada.ai/en/", "Knowledge Contract Arcana 是自主系统与技术实验室（LAST）的项目。"),
+}
+OPERATOR_LINE = {
+    "en": "Operator: Pavel Valentov, an individual; the company is not yet incorporated (registration pending)",
+    "ru": "Оператор: Павел Валентов, физическое лицо; компания ещё не зарегистрирована (регистрация в процессе)",
+    "zh-Hans": "运营者：Pavel Valentov（个人）；公司尚未注册（注册办理中）",
+}
+
+
+def check_identity(root: Path) -> None:
+    """Who runs the site, whose project it is and how to write stay on the page."""
+    for lang, (href, line) in LAB_LINE.items():
+        for route in ("", "about/"):
+            where = lang + "/" + route
+            page = (root / lang / route / "index.html").read_text(encoding="utf-8")
+            footer = page[page.index('<footer id="footer">'):]
+            assert re.search('<a href="' + re.escape(href) + '"[^>]*>' + re.escape(line) + "</a>", footer), where + ": laboratory line missing"
+            assert 'href="mailto:mail@arcanada.ai"' in footer, where + ": contact missing"
+        assert OPERATOR_LINE[lang] in (root / lang / "about" / "index.html").read_text(encoding="utf-8"), lang + ": operator line missing"
 
 
 def check_jsonld(page: str) -> None:
@@ -209,6 +233,7 @@ def check_laboratory(root: Path) -> None:
 
 def check_site(root: Path) -> None:
     check_laboratory(root)
+    check_identity(root)
     pages = ["index.html"] + ["%s/index.html" % l for l in LOCALES] + ["en/research/index.html", "en/science/controlled-knowledge-reuse/index.html", "en/search/index.html", "en/about/index.html"]
     for rel in pages:
         page = read(root, rel)
