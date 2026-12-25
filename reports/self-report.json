@@ -2,8 +2,8 @@
   "schema": "ProjectSelfReport/v1",
   "project": "contract-place-site",
   "canon_revision": "r2",
-  "generated_at": "2026-12-06T02:44:33Z",
-  "commit": "f151ccb6cc0b3dca3e6b78163d88583be4b7f89e",
+  "generated_at": "2026-12-25T15:13:10Z",
+  "commit": "82d4e85f58981b359a71bed4d817b378a0e04541",
   "status": "active",
   "autonomy": {
     "target_level": "inherited from the parent canon",
@@ -21,31 +21,31 @@
       "value": 1,
       "verdict": "MEASURED",
       "source": "GitHub Actions runs on main",
-      "measured_at": "2026-12-06T02:44:33Z",
+      "measured_at": "2026-12-25T15:13:10Z",
       "target": "1",
-      "note": "CI and Deploy success at f151ccb6"
+      "note": "CI (51689626422) and Deploy (51689626396) success at 82d4e85f"
     },
     {
       "id": "deployment_frequency",
       "group": "delivery",
       "unit": "count/week",
-      "value": 6,
+      "value": 12,
       "verdict": "MEASURED",
       "source": "GitHub Actions Deploy workflow",
-      "measured_at": "2026-12-06T02:44:33Z",
+      "measured_at": "2026-12-25T15:13:10Z",
       "target": "NOT_DECIDED (KC-SWE)",
-      "note": "6 success, 2 failure, 1 cancelled in the window"
+      "note": "12 success, 3 failure, 0 cancelled in the 7-day window (>= 2026-12-18T15:13:10Z)"
     },
     {
       "id": "change_failure_rate",
       "group": "delivery",
       "unit": "%",
-      "value": 25,
+      "value": 20,
       "verdict": "MEASURED",
       "source": "GitHub Actions Deploy workflow",
-      "measured_at": "2026-12-06T02:44:33Z",
+      "measured_at": "2026-12-25T15:13:10Z",
       "target": "NOT_DECIDED (KC-SWE)",
-      "note": "2 of 8 completed; cancelled run excluded"
+      "note": "3 of 15 completed; 0 cancelled"
     },
     {
       "id": "availability_probe",
@@ -54,7 +54,7 @@
       "value": 200,
       "verdict": "MEASURED",
       "source": "one curl probe",
-      "measured_at": "2026-12-06T02:44:33Z",
+      "measured_at": "2026-12-25T15:13:10Z",
       "target": "200",
       "note": "single probe, not an uptime series"
     },
@@ -65,7 +65,7 @@
       "value": 0,
       "verdict": "MEASURED",
       "source": "GitHub API",
-      "measured_at": "2026-12-06T02:44:33Z",
+      "measured_at": "2026-12-25T15:13:10Z",
       "target": "0"
     },
     {
@@ -75,7 +75,7 @@
       "value": 0,
       "verdict": "MEASURED",
       "source": "GitHub API",
-      "measured_at": "2026-12-06T02:44:33Z",
+      "measured_at": "2026-12-25T15:13:10Z",
       "target": "0"
     },
     {
