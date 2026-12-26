@@ -98,7 +98,7 @@
       const originals = [['independence_basis', 'independence', v.reviewer.independence_basis], ['method', 'method', v.method], ['limitations', 'limits', v.limitations]];
       lines.push('<details class="rendition-review-original" data-review-original="true" lang="en"><summary lang="' + locale + '">' + esc(t('originalReviewText')) + '</summary><dl class="rendition-pins">' + originals.map(([field, label, text]) => '<dt>' + esc(LABELS[label].en) + '</dt><dd data-review-original-field="' + field + '" lang="en">' + esc(text) + '</dd>').join('') + '</dl></details>');
     }
-    lines.push('<p><a href="' + esc(record.route) + '" hreflang="en" lang="en">' + esc(LABELS.sourceText[locale]) + '</a></p>');
+    lines.push('<p><a href="' + esc(record.route) + '" hreflang="en" lang="' + locale + '">' + esc(LABELS.sourceText[locale]) + '</a></p>');
     // C4: machine-readable pins and review with full digests (served-page bytes alone).
     const facts = {
       relation: 'rendition_of',

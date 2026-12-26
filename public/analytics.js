@@ -53,6 +53,7 @@ function createAnalytics(target){
     const box=doc.createElement('div');
     box.className='consent-banner';
     box.setAttribute('role','dialog');
+    box.setAttribute('aria-modal','false');
     box.setAttribute('aria-labelledby','consent-banner-title');
     const inner=doc.createElement('div');
     inner.className='consent-banner-inner';

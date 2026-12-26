@@ -1,8 +1,23 @@
-.rendition-state{margin:18px 0 0;padding:12px 16px;border-inline-start:4px solid var(--teal);background:var(--teal-soft);color:var(--ink);font-size:16px;max-width:850px}
-.rendition-state[data-state="stale"],.rendition-state[data-state="missing"]{border-inline-start-color:var(--secondary);background:var(--subtle)}
+.rendition-state{margin:16px 0 0;padding:14px 16px;border:1px solid var(--k8-rev-bd);border-inline-start:4px solid var(--k8-rev-bd);border-radius:6px;background:var(--k8-rev-bg);color:var(--ink);font-size:15px;line-height:1.55;max-width:850px}
+.rendition-state .rendition-state-label strong{color:var(--k8-rev-fg)}
+.rendition-state[data-state="partially-reviewed"]{border-color:var(--k8-part-bd);background:var(--k8-part-bg)}
+.rendition-state[data-state="partially-reviewed"] .rendition-state-label strong{color:var(--k8-part-fg)}
+.rendition-state[data-state="unreviewed"]{border-color:var(--k8-unrev-bd);background:var(--k8-unrev-bg)}
+.rendition-state[data-state="unreviewed"] .rendition-state-label strong{color:var(--k8-unrev-fg)}
+.rendition-state[data-state="stale"]{border-color:var(--k8-stale-bd);background:var(--k8-stale-bg)}
+.rendition-state[data-state="stale"] .rendition-state-label strong{color:var(--k8-stale-fg)}
+.rendition-state[data-state="missing"]{border-color:var(--k8-miss-bd);background:var(--k8-miss-bg)}
+.rendition-state[data-state="missing"] .rendition-state-label strong{color:var(--k8-miss-fg)}
 .rendition-state p{margin:0 0 8px}
-.rendition-pins{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:8px 0;font-size:14px;color:var(--secondary)}
+.rendition-pins{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:8px 0;font-size:14px;color:var(--secondary-tinted,var(--secondary))}
 .rendition-pins dt{font-weight:600}
 .rendition-pins dd{margin:0;overflow-wrap:anywhere}
+.rendition-review-original summary{display:inline-flex;align-items:center;min-height:44px;padding-block:6px;cursor:pointer;font-weight:600}
 .source-anchor{display:block;height:0}
 a[data-fallback="en"]::after{content:" [en]";font-size:.85em;color:var(--secondary)}
+@media(max-width:640px){
+ .rendition-state{padding:12px;font-size:14px}
+ .rendition-pins{grid-template-columns:minmax(0,1fr);gap:2px}
+ .rendition-pins dt{margin-top:8px;color:var(--ink)}
+ .rendition-pins dd{margin-bottom:4px;overflow-wrap:anywhere;word-break:break-word}
+}

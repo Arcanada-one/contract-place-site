@@ -296,6 +296,8 @@ class Audit:
         # Actual compiled→DOM comparison still requires the badge unchanged.
         if ignore_status_badges:
             compiled_html = re.sub(r' <span class="status-badge">[^<>]*</span>', "", compiled_html)
+        if journal:
+            compiled_html = re.sub(r'\A<figure class="journal-cover-figure">[\s\S]*?</figure>\s*', "", compiled_html)
         actual = normalized(Document(compiled_html).root.text())
         self.require(bool(expected) and expected == actual, "SOURCE_BODY", where,
                      "compiled text differs from source Markdown (excluding first H1 and added status badges)")

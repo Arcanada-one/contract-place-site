@@ -37,6 +37,33 @@ LANGS = ("en", "ru", "zh-Hans")
 PANDOC_VERSION = "3.1.3"
 FRONT_MATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n(.*)\Z", re.S)
 ANCHOR_TAG = re.compile(r"<a\s+([^>]*?)>(.*?)</a>", re.I | re.S)
+TABLE_BLOCK = re.compile(r"<table\b[^>]*>[\s\S]*?</table>", re.I)
+PRE_OPEN = re.compile(r"<pre(\s[^>]*)?>", re.I)
+OPEN_COVER = {
+    "en": "Open full-size cover",
+    "ru": "Открыть обложку в полном размере",
+    "zh-Hans": "查看封面原图",
+}
+FULL_SIZE = {
+    "en": "Full size",
+    "ru": "Полный размер",
+    "zh-Hans": "查看原图",
+}
+COVER_NOTE = {
+    "en": "Editorial illustration; not an experimental result.",
+    "ru": "Редакционная иллюстрация; не результат эксперимента.",
+    "zh-Hans": "编辑插图，并非实验结果。",
+}
+TABLE_REGION = {
+    "en": "Scrollable data table",
+    "ru": "Прокручиваемая таблица данных",
+    "zh-Hans": "可滚动数据表",
+}
+CODE_REGION = {
+    "en": "Scrollable code block",
+    "ru": "Прокручиваемый блок кода",
+    "zh-Hans": "可滚动代码块",
+}
 
 
 def run(command: list[str], text: str | None = None) -> str:
@@ -108,7 +135,48 @@ def decorate_inline_links(html: str) -> str:
     return ANCHOR_TAG.sub(replace, html)
 
 
-def render_body(body: str) -> str:
+def decorate_scrollable_blocks(html: str, lang: str = "en") -> str:
+    """Wrap rendered tables and annotate code blocks as keyboard-scrollable regions (H-61)."""
+    table_label = escape(TABLE_REGION.get(lang, TABLE_REGION["en"]), quote=True)
+    code_label = escape(CODE_REGION.get(lang, CODE_REGION["en"]), quote=True)
+
+    def wrap_table(match: re.Match[str]) -> str:
+        return (
+            f'<div class="table-scroll" role="region" tabindex="0" aria-label="{table_label}">'
+            f"{match.group(0)}</div>"
+        )
+
+    def annotate_pre(match: re.Match[str]) -> str:
+        attrs = match.group(1) or ""
+        if re.search(r"\btabindex\s*=", attrs, re.I):
+            return match.group(0)
+        return f'<pre{attrs} tabindex="0" role="region" aria-label="{code_label}">'
+
+    return PRE_OPEN.sub(annotate_pre, TABLE_BLOCK.sub(wrap_table, html))
+
+
+def render_cover_figure(cover: str, alt: str, title: str, lang: str) -> str:
+    alt_esc = escape(alt, quote=True)
+    title_esc = escape(title, quote=True)
+    note_esc = escape(COVER_NOTE[lang], quote=True)
+    open_esc = escape(f"{OPEN_COVER[lang]}: {alt}", quote=True)
+    full_esc = escape(FULL_SIZE[lang], quote=False)
+    return (
+        f'<figure class="journal-cover-figure">'
+        f'<a class="journal-cover-trigger" href="/assets/{cover}" target="_blank" rel="noopener"'
+        f' data-lightbox-trigger data-lightbox-src="/assets/{cover}"'
+        f' data-lightbox-alt="{alt_esc}" data-lightbox-title="{title_esc}"'
+        f' data-lightbox-credit="{note_esc}" data-lightbox-dims="1280×720 px"'
+        f' aria-label="{open_esc}">'
+        f'<img src="/assets/{cover}" alt="{alt_esc}" width="1280" height="720">'
+        f'<span class="cover-expand-badge" aria-hidden="true">{full_esc}</span>'
+        f'</a>'
+        f'<figcaption>{escape(alt, quote=False)} · {escape(COVER_NOTE[lang], quote=False)}</figcaption>'
+        f'</figure>\n'
+    )
+
+
+def render_body(body: str, lang: str = "en") -> str:
     # Match the publication renderer: GFM identifiers and bare URLs become ordinary links.
     html = run(
         [
@@ -124,7 +192,7 @@ def render_body(body: str) -> str:
     ).strip()
     # Use the canonical renderer's local table classes before publishing or
     # syndicating the same HTML. Importing the helper does not run a build.
-    return decorate_inline_links(csp_table_classes(html))
+    return decorate_scrollable_blocks(decorate_inline_links(csp_table_classes(html)), lang)
 
 
 def compile_journal(site: Path | None = None) -> list[dict]:
@@ -197,8 +265,8 @@ def compile_journal(site: Path | None = None) -> list[dict]:
                 "title": meta["title"],
                 "excerpt": meta["excerpt"],
                 **({"image_alt": cover_alt[lang]} if cover_alt else {}),
-                "html": (f'<figure><img src="/assets/{entry["cover"]}" alt="{escape(cover_alt[lang], quote=True)}" width="1280" height="720"></figure>\n'
-                         if cover_alt else "") + render_body(body),
+                "html": (render_cover_figure(entry["cover"], cover_alt[lang], meta["title"], lang)
+                         if cover_alt else "") + render_body(body, lang),
             }
         issues.append(
             {
