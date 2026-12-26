@@ -215,5 +215,24 @@ class ChildOutputBuffer(unittest.TestCase):
         self.assertLess(len(out), self.cap() // 4, f"compiled Journal is {len(out)} bytes")
 
 
+class InlineMathStylesheet(unittest.TestCase):
+    """Inline MathML must sit inline without its own scroll box while wide formulas stay bounded."""
+
+    def test_inline_math_is_not_inline_block_scroll_box_and_body_bounds_overflow(self):
+        import re
+        for rel in ("src/site/style.css", "public/style.css"):
+            css = (ROOT / rel).read_text(encoding="utf-8")
+            with self.subTest(stylesheet=rel):
+                # Must not force inline math into an inline-block scroll container.
+                inline_rules = re.findall(r"\.source-body\s+math:not\(\[display=block\]\)\s*\{([^}]*)\}", css)
+                for body in inline_rules:
+                    self.assertNotIn("inline-block", body)
+                    self.assertNotRegex(body, r"overflow(?:-x)?\s*:\s*(?:auto|scroll)")
+                # Reading column bounds any wide inline formula without widening the viewport.
+                self.assertRegex(css, r"\.source-body\s*\{[^}]*overflow-x\s*:\s*auto")
+                # Block math keeps its block/scroll behavior intact.
+                self.assertRegex(css, r"\.source-body\s+math\[display=block\]\s*\{[^}]*display\s*:\s*block[^}]*overflow-x\s*:\s*auto")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -41,13 +41,12 @@ html[data-theme=dark] .hero-art-bg{background-image:linear-gradient(90deg,#111c2
 .reader-contents summary{font-weight:600;cursor:pointer;padding-block:8px}
 .reader-contents .toc-level-3{padding-left:14px;font-size:14px}
 .publication-record .article-aside [aria-current=page]{color:var(--teal);font-weight:600}
-.source-body{min-width:0}
+.source-body{min-width:0;overflow-x:auto}
 .source-body table,.journal-body table{display:block;max-width:100%;overflow-x:auto;margin-block:24px}
 .source-body th,.source-body td{min-width:115px}
 .source-body pre{overflow-x:auto;max-width:100%;white-space:pre;color:var(--ink)}
 .source-body math[display=block]{display:block;max-width:100%;overflow-x:auto;margin-block:22px;padding-block:6px}
 .source-body math{font-size:1em}
-.source-body math:not([display=block]){display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
 .document-citation{border-top:1px solid var(--line);margin-top:42px;padding-top:24px;font-size:15px;min-width:0;overflow-wrap:anywhere}
 .document-citation h2{font-size:22px}
 .spec-row>div{min-width:0}
