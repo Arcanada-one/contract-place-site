@@ -288,12 +288,31 @@ check('the one shared static 404 contains three complete language sections witho
       .map(m => ({href: (m[1].match(/\bhref="([^"]*)"/) || [])[1], text: m[2]}));
   };
   try {
+    const desktopCurrentLinks = html => {
+      const nav = html.match(/<nav class="desktop-nav"[^>]*>([\s\S]*?)<\/nav>/);
+      assert.ok(nav, 'desktop-nav missing');
+      return [...nav[1].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)]
+        .filter(m => /\baria-current="page"/.test(m[1]))
+        .map(m => ({href: (m[1].match(/\bhref="([^"]*)"/) || [])[1], text: m[2]}));
+    };
     for (const [lang, bare, expectedHref, expectedText] of [
       ['en', 'journal', '/en/journal/', 'Journal'],
       ['ru', 'journal', '/ru/journal/', 'Журнал'],
       ['zh-Hans', 'journal', '/zh-Hans/journal/', '专栏'],
       ['en', data.journal_issues[0].route, '/en/journal/', 'Journal'],
       ['ru', data.journal_issues[0].route, '/ru/journal/', 'Журнал'],
+      ['en', 'science', '/en/research/', 'Science'],
+      ['ru', 'science', '/ru/research/', 'Наука'],
+      ['zh-Hans', 'science', '/zh-Hans/research/', '科学'],
+      ['en', 'science/semantic-objects-and-context', '/en/research/', 'Science'],
+      ['ru', 'science/semantic-objects-and-context', '/ru/research/', 'Наука'],
+      ['en', 'engineering', '/en/docs/', 'Engineering'],
+      ['ru', 'engineering', '/ru/docs/', 'Инженерия'],
+      ['en', 'engineering/specifications', '/en/docs/', 'Engineering'],
+      ['ru', 'engineering/studies', '/ru/docs/', 'Инженерия'],
+      ['en', 'reference', '/en/wiki/', 'Reference'],
+      ['ru', 'reference', '/ru/wiki/', 'Справочник'],
+      ['en', 'reference/glossary', '/en/wiki/', 'Reference'],
       ['en', 'docs/availability', '/en/docs/', 'Engineering'],
       ['en', 'roadmap/coordinated-work', '/en/roadmap/', 'Roadmap'],
       ['en', 'data-compression/counting-argument', '/en/data-compression/', data.data_compression.pages.en.labels.Title],
@@ -306,13 +325,33 @@ check('the one shared static 404 contains three complete language sections witho
         assert.deepEqual(drawerCurrentLinks(menuDialog.innerHTML), [{href: expectedHref, text: expectedText}]);
       });
     }
-    for (const [lang, bare] of [['en', ''], ['ru', ''], ['zh-Hans', ''], ['en', 'about'], ['en', 'search']]) {
+    for (const [lang, bare, expectedHref, expectedText] of [
+      ['en', 'science', '/en/research/', 'Science'],
+      ['ru', 'science', '/ru/research/', 'Наука'],
+      ['en', 'science/semantic-objects-and-context', '/en/research/', 'Science'],
+      ['en', 'journal', '/en/journal/', 'Journal'],
+      ['ru', 'journal', '/ru/journal/', 'Журнал'],
+    ]) {
+      route(lang, bare);
+      context.render();
+      check('desktop nav current page ' + lang + '/' + bare, () => {
+        assert.deepEqual(desktopCurrentLinks(elements['#header'].innerHTML), [{href: expectedHref, text: expectedText}]);
+      });
+    }
+    for (const [lang, bare] of [['en', ''], ['ru', ''], ['zh-Hans', ''], ['en', 'about'], ['en', 'search'], ['en', 'references']]) {
       route(lang, bare);
       menuDialog.innerHTML = ''; menuDialog.shown = false;
       context.openMenu();
       check('drawer does not mis-mark ' + lang + '/' + (bare || '(home)'), () => {
         assert.equal(menuDialog.shown, true);
         assert.deepEqual(drawerCurrentLinks(menuDialog.innerHTML), []);
+      });
+    }
+    for (const lang of ['en', 'ru', 'zh-Hans']) {
+      route(lang, '');
+      context.render();
+      check('desktop nav does not mis-mark ' + lang + '/(home)', () => {
+        assert.deepEqual(desktopCurrentLinks(elements['#header'].innerHTML), []);
       });
     }
     context.location.pathname = '/';
