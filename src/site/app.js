@@ -455,6 +455,38 @@ function kcDecorateRequirementMarkers(root, lang) {
 }
 /* KC-READER-LABELS-END */
 
+function updateScrollableRegionAttrs(box, label) {
+  if (!box) return;
+  if (box.scrollWidth > box.clientWidth + 1) {
+    box.setAttribute('tabindex', '0');
+    box.setAttribute('role', 'region');
+    if (!box.getAttribute('aria-label')) box.setAttribute('aria-label', label);
+  } else if (box.dataset.cpScrollManaged === '1') {
+    box.removeAttribute('tabindex');
+    box.removeAttribute('role');
+    box.removeAttribute('aria-label');
+  }
+}
+function enhanceScrollableRegions(root) {
+  if (!root || typeof root.querySelectorAll !== 'function') return;
+  for (const table of root.querySelectorAll('.source-body table')) {
+    if (!table.closest('.table-scroll')) {
+      const wrap = table.ownerDocument.createElement('div');
+      wrap.className = 'table-scroll';
+      wrap.dataset.cpScrollManaged = '1';
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    }
+  }
+  for (const box of root.querySelectorAll('.source-body .table-scroll')) {
+    updateScrollableRegionAttrs(box, t('tableRegion'));
+  }
+  for (const pre of root.querySelectorAll('.source-body pre')) {
+    if (!pre.getAttribute('aria-label')) pre.dataset.cpScrollManaged = '1';
+    updateScrollableRegionAttrs(pre, t('codeRegion'));
+  }
+}
+
 function sourceRecord(r){
 const family=recordPath(r).split('/').slice(0,-1).join('/'),familyLabel=recordLabel(r),siblings=corpus.records.filter(s=>s.kind===r.kind);
 const cited='Pavel Valentov. '+r.title+'. Knowledge Contract Arcana, edition '+corpus.publication.edition+'.';
@@ -506,7 +538,7 @@ const cards=page.foundations.map((c,i)=>`<article class="foundation-card" data-f
 const files=pin.files.map(f=>`<tr><td><a href="${f.url}" target="_blank" rel="noopener"><code>${esc(f.path)}</code></a></td><td><code class="hash">${f.sha256}</code></td><td><code>${f.blob}</code></td></tr>`).join('');
 return `<div class="container source-record publication-record programme-page"><div class="page-head"><nav class="breadcrumb" aria-label="${t('breadcrumb')}">${link('',t('home'),'','')}<span>/</span><span>${t('programme')}</span></nav><div class="metadata"><span class="tag">${t('programme')}</span><span>${t('programmeLanguageSwitch')}: ${switcher}</span></div><h1 id="${esc(page.title_id)}" lang="${locale}">${esc(page.title)}</h1><p class="reading-language-note">${t('programmeReadingNote')}</p><div class="provenance metadata"><span>${t('source')}: <a href="${page.source}" target="_blank" rel="noopener"><code>${esc(page.path)}</code></a></span><span>${t('gitCommit')} <a href="https://github.com/${pin.repository}/tree/${pin.commit}"><code>${pin.commit}</code></a></span><span>${t('gitBlob')} <code>${page.blob}</code></span><span>SHA-256 <code class="hash">${page.source_sha256}</code></span></div></div>
 <section class="programme-foundations" aria-labelledby="programme-foundations"><h2 id="programme-foundations">${t('programmeFoundations')}</h2><div class="foundation-grid">${cards}</div></section>
-<div class="source-reading"><article><div class="source-body prose" lang="${locale}">${page.html}</div><section class="document-citation" aria-labelledby="programme-source"><h2 id="programme-source">${t('programmeSources')}</h2><p>Arcanada-one/knowledge-contract @ <code>${pin.commit}</code></p><div class="table-scroll" role="region" tabindex="0"><table><thead><tr><th scope="col">${t('filePath')}</th><th scope="col">SHA-256</th><th scope="col">${t('gitBlob')}</th></tr></thead><tbody>${files}</tbody></table></div></section></article><aside class="article-aside"><details class="reader-contents" open><summary>${t('contents')}</summary><nav aria-label="${t('contents')}">${page.toc.map(h=>`<a class="toc-level-${h.level}" href="#${esc(h.id)}" lang="${locale}">${esc(h.title)}</a>`).join('')}</nav></details><hr><strong>${t('programmeLanguageSwitch')}</strong><div class="programme-langs">${switcher}</div></aside></div></div>`;
+<div class="source-reading"><article><div class="source-body prose" lang="${locale}">${page.html}</div><section class="document-citation" aria-labelledby="programme-source"><h2 id="programme-source">${t('programmeSources')}</h2><p>Arcanada-one/knowledge-contract @ <code>${pin.commit}</code></p><div class="table-scroll" role="region" aria-label="${t('tableRegion')}" tabindex="0"><table><thead><tr><th scope="col">${t('filePath')}</th><th scope="col">SHA-256</th><th scope="col">${t('gitBlob')}</th></tr></thead><tbody>${files}</tbody></table></div></section></article><aside class="article-aside"><details class="reader-contents" open><summary>${t('contents')}</summary><nav aria-label="${t('contents')}">${page.toc.map(h=>`<a class="toc-level-${h.level}" href="#${esc(h.id)}" lang="${locale}">${esc(h.title)}</a>`).join('')}</nav></details><hr><strong>${t('programmeLanguageSwitch')}</strong><div class="programme-langs">${switcher}</div></aside></div></div>`;
 }
 function coordinatedWorkTeaser(){
  if(!corpus.coordinated_work)return '';
@@ -697,13 +729,14 @@ else{html=`<div class="container">${pageHead('404',t('notFound'))}${link('',t('b
 document.querySelector('#main').innerHTML=html;document.title=title+' — contract.place';document.querySelector('meta[name="description"]').content=description||t('heroDesc');
 bindFilters();bindLanguagePickers();if(path==='search'&&window.KcpSearch&&window.KcpSearch.mount)window.KcpSearch.mount(document);
 // Browser-only progressive enhancement: prerender keeps the exact canonical body.
-if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>kcDecorateRequirementMarkers(document.querySelector('#main'),locale));
+if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>{const main=document.querySelector('#main');kcDecorateRequirementMarkers(main,locale);enhanceScrollableRegions(main)});
 document.querySelectorAll('.nav-item').forEach(n=>{if(n.getAttribute('href')===url(navSectionPath(path).split('/')[0]))n.setAttribute('aria-current','page')});
 }
 
 
 function changeLocale(next){if(!langs.includes(next))return;try{localStorage.setItem('cp-locale',next)}catch{}location.assign(localeHref(next))}
 function bindLanguagePickers(scope=document){scope.querySelectorAll('.language-picker').forEach(picker=>{picker.addEventListener('toggle',()=>{if(picker.open)document.querySelectorAll('details[open]').forEach(other=>{if(other!==picker)other.open=false})});picker.addEventListener('focusout',()=>setTimeout(()=>{if(!picker.contains(document.activeElement))picker.open=false},0));picker.addEventListener('keydown',e=>{const options=[...picker.querySelectorAll('.locale-option')];const active=options.indexOf(document.activeElement);if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();picker.open=true;let index=e.key==='Home'?0:e.key==='End'?options.length-1:active<0?(e.key==='ArrowUp'?options.length-1:0):(active+(e.key==='ArrowUp'?-1:1)+options.length)%options.length;options[index].focus()}})});scope.querySelectorAll('.nav-group').forEach(group=>group.addEventListener('toggle',()=>{if(group.open)document.querySelectorAll('.language-picker[open]').forEach(p=>p.open=false)}))}
+if(typeof window!=='undefined'&&typeof window.addEventListener==='function')window.addEventListener('resize',()=>enhanceScrollableRegions(document.querySelector('#main')));
 if(typeof module!=='undefined'&&module.exports){
   module.exports={roadmapCard,setTestLocale(next){if(langs.includes(next))locale=next}};
 }else{
@@ -714,4 +747,6 @@ if(typeof module!=='undefined'&&module.exports){
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.locale-chip').forEach(a=>a.dataset.tooltipDismissed='')});
 document.addEventListener('focusout',e=>{const a=e.target.closest?.('.locale-chip');if(a)a.removeAttribute('data-tooltip-dismissed')});
 document.addEventListener('pointerout',e=>{const a=e.target.closest?.('.locale-chip');if(a&&!a.contains(e.relatedTarget))a.removeAttribute('data-tooltip-dismissed')});
+// Ensure keyboard focus never remains obscured behind the fixed cookie consent banner.
+document.addEventListener('focusin',e=>{const b=document.querySelector('.consent-banner');if(!b||b.contains(e.target)||e.target.closest?.('header,dialog'))return;const br=b.getBoundingClientRect();if(br.height<=0)return;const r=e.target.getBoundingClientRect();if(r.height>0&&r.bottom>br.top&&r.top<br.bottom){const hdr=document.querySelector('header')?.getBoundingClientRect().bottom||0;const dy=Math.min(r.bottom-br.top+16,Math.max(0,r.top-hdr-12));if(dy>0)window.scrollBy({top:dy,behavior:'instant'})}});
 

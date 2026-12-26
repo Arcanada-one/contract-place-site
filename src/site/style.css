@@ -86,8 +86,10 @@ col.table-width-1{width:1%}col.table-width-2{width:2%}col.table-width-3{width:3%
 .roadmap-body h2{font-size:1.875rem;margin-top:0;scroll-margin-top:5.625rem}
 .roadmap-table table{min-width:880px;margin-bottom:0}
 .roadmap-table caption{text-align:start;padding:12px 18px;font-weight:600;color:var(--ink);caption-side:top}
-.roadmap-table th[scope=row]{min-width:260px;font-weight:600;text-align:start}
+.roadmap-table :is(th,td),.roadmap-table :is(th,td) :not(code){overflow-wrap:normal;hyphens:manual}
+.roadmap-table th[scope=row]{min-width:10rem;font-weight:600;text-align:start}
 .roadmap-table td{min-width:90px}
+.roadmap-table td:nth-child(n+5){min-width:13.75rem}
 .roadmap-table a,.roadmap-card a,.roadmap-band a{color:var(--teal)}
 .roadmap-table code.hash{white-space:normal;overflow-wrap:anywhere;word-break:break-all}
 .roadmap-bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -229,6 +231,7 @@ html[data-theme=dark] {--reader-link:#83dce3;--reader-hover:#b5f4f6;--reader-vis
 /* Full supplied Journal illustrations retain their aspect ratio and open in the accessible lightbox. */
 .journal-body p,.journal-body li{overflow-wrap:anywhere}
 .journal-body .table-scroll table{display:table;margin-block:0}
+.source-body .table-scroll table{display:table;margin:0;overflow:visible;max-width:none}
 .source-body pre,.journal-body pre,.publication-body pre{overflow-x:auto;max-width:100%;white-space:pre;color:var(--ink);background:var(--subtle);border:1px solid var(--line-strong);border-radius:6px;padding:14px 16px}
 .journal-body figure{margin:28px 0}.journal-body figure img{display:block;max-width:100%;height:auto}.journal-body figcaption{font:0.8125rem/1.5 var(--sans);color:var(--muted);margin-top:10px}
 .journal-cover-trigger{position:relative;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line-strong);background:var(--subtle)}
@@ -280,6 +283,7 @@ header.lightbox-chrome{position:static;z-index:auto;background:var(--lb-surface)
 .lightbox-actions .icon-btn:hover{border-color:var(--lb-accent);color:var(--lb-accent)}
 .lightbox-actions .icon-btn:focus-visible{outline:3px solid var(--lb-accent);outline-offset:2px}
 .lightbox-zoom[aria-pressed="true"]{background:var(--lb-accent);color:var(--lb-surface);border-color:var(--lb-accent)}
+.lightbox-actions .lightbox-zoom[aria-pressed="true"]:hover{color:var(--lb-surface);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .lightbox-stage{display:grid;place-items:center;min-width:0;overflow:auto;padding:12px;background:var(--lb-backdrop);touch-action:pan-x pan-y pinch-zoom}
 .lightbox-img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 190px);object-fit:contain;border-radius:4px;transition:width 160ms ease}
 .lightbox-stage[data-zoom="1.5"]{place-items:start}
@@ -343,6 +347,23 @@ footer.lightbox-footer{min-width:0;background:var(--lb-surface);color:var(--lb-i
   #menu-dialog .dialog-content{padding:14px 20px}
   .drawer-links a{min-height:44px;padding:8px 12px;font-size:1rem;line-height:1.35}
   .drawer-settings{margin-top:16px;gap:14px;flex-wrap:wrap}
+}
+
+@media (max-height:30em){
+  .cover-lightbox{overflow-y:auto}
+  .lightbox-frame{display:flex;flex-direction:column;max-height:none}
+  .lightbox-stage{flex:none;min-height:0}
+  .lightbox-img{max-height:none}
+  footer.lightbox-footer{max-height:none;overflow:visible}
+  .consent-banner{max-height:55dvh;overflow-y:auto}
+  .consent-banner-actions{position:sticky;bottom:0;background:var(--surface);padding-block:6px}
+  .consent-banner-actions .button{padding-block:4px;min-height:44px;line-height:1.2}
+  html:has(.consent-banner){scroll-padding-bottom:55dvh}
+  body:has(.consent-banner){padding-bottom:55dvh}
+}
+@media (min-height:30.01em){
+  html:has(.consent-banner){scroll-padding-bottom:45dvh}
+  body:has(.consent-banner){padding-bottom:45dvh}
 }
 
 @media print{
