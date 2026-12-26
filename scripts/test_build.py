@@ -234,5 +234,31 @@ class InlineMathStylesheet(unittest.TestCase):
                 self.assertRegex(css, r"\.source-body\s+math\[display=block\]\s*\{[^}]*display\s*:\s*block[^}]*overflow-x\s*:\s*auto")
 
 
+class OwnFontsStylesheet(unittest.TestCase):
+    """Declared @font-face families must be valid CSS <family-name>s and test servers must serve them."""
+
+    def test_font_face_families_with_digits_or_spaces_are_quoted(self):
+        import re
+        for rel in ("src/site/style.css", "public/style.css"):
+            css = (ROOT / rel).read_text(encoding="utf-8")
+            with self.subTest(stylesheet=rel):
+                faces = re.findall(r"@font-face\s*\{([^}]*)\}", css)
+                self.assertGreaterEqual(len(faces), 3)
+                for face in faces:
+                    m = re.search(r"font-family\s*:\s*([^;]+)", face)
+                    self.assertIsNotNone(m, f"missing font-family in {face}")
+                    fam = m.group(1).strip()
+                    if " " in fam or any(ch.isdigit() for ch in fam):
+                        self.assertTrue(
+                            (fam.startswith("'") and fam.endswith("'")) or (fam.startswith('"') and fam.endswith('"')),
+                            f"unquoted multi-word/digit @font-face family {fam!r} is dropped by CSS parsers",
+                        )
+
+    def test_mobile_layout_script_serves_ttf_and_waits_for_fonts(self):
+        src = (ROOT / "scripts" / "check_mobile_layout.mjs").read_text(encoding="utf-8")
+        self.assertIn("'.ttf':'font/ttf'", src)
+        self.assertIn("document.fonts.ready", src)
+
+
 if __name__ == "__main__":
     unittest.main()

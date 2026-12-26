@@ -47,6 +47,11 @@ PAGES = [
 ASSETS = ('/style.css', '/app.js', '/analytics.js', '/content.js', '/search.js',
           '/theme.js', '/favicon.svg', '/robots.txt', '/llms.txt',
           '/sitemap.xml', '/publication.json', '/roadmap.json', '/programme.json', '/404.html')
+FONT_ASSETS = (
+    ('/assets/SourceSans3-Regular.woff2', 'font/woff2'),
+    ('/assets/SourceSerif4-Regular.woff2', 'font/woff2'),
+    ('/assets/Manrope-Variable.ttf', 'font/ttf'),
+)
 
 
 def main(directory: str) -> int:
@@ -77,12 +82,18 @@ def main(directory: str) -> int:
             with urlopen(base + path, timeout=5) as response:
                 assert response.status == 200, path
                 assert response.read(), path
+        for path, expected_ct in FONT_ASSETS:
+            with urlopen(base + path, timeout=5) as response:
+                assert response.status == 200, path
+                ct = (response.headers.get('Content-Type') or '').split(';')[0].strip().lower()
+                assert ct == expected_ct, (path, ct, expected_ct)
+                assert response.read(), path
         try:
             urlopen(base + '/en/no-such-page/', timeout=5)
             raise SystemExit('A missing page must not answer 200')
         except HTTPError as error:
             assert error.code == 404
-        expected = len(PAGES) + len(ASSETS) + 1
+        expected = len(PAGES) + len(ASSETS) + len(FONT_ASSETS) + 1
         assert served == expected, f'served {served} requests, expected {expected}'
     finally:
         http.client.HTTPConnection.connect = real_connect

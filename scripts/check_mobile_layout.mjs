@@ -9,7 +9,7 @@ import {createRequire} from 'module';import fs from 'fs';import path from 'path'
 const require=createRequire(path.join(process.env.PLAYWRIGHT_CORE_DIR||process.cwd(),'/'));const {chromium}=require('playwright-core');
 const root=process.argv[2], out=process.argv[3], pages=process.argv[4].split(','), sizes=(process.argv[5]||'360x800,390x844').split(',').map(s=>s.split('x').map(Number));
 const live=root==='--live';
-const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.xml':'application/xml','.png':'image/png','.jpg':'image/jpeg'};
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.ttf':'font/ttf','.xml':'application/xml','.png':'image/png','.jpg':'image/jpeg'};
 const b=await chromium.launch();const res=[];let fail=0;
 for(const [w,h] of sizes) for(const theme of ['light','dark']) for(const p of pages){
   const ctx=await b.newContext({viewport:{width:w,height:h},colorScheme:theme,hasTouch:true});
@@ -18,6 +18,7 @@ for(const [w,h] of sizes) for(const theme of ['light','dark']) for(const p of pa
     if(!fs.existsSync(f))return r.fulfill({status:404,body:'nf'});r.fulfill({status:200,contentType:types[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)})});
   else await ctx.route('**/*',r=>{const u=new URL(r.request().url());return u.hostname==='contract.place'?r.continue():r.abort()});
   const pg=await ctx.newPage();await pg.goto('https://contract.place'+p,{waitUntil:'networkidle'});
+  await pg.evaluate(()=>document.fonts.ready);
   const nb=pg.getByRole('button',{name:/Necessary only|Только необходимые|仅必要/});if(await nb.count())await nb.first().click();await pg.waitForTimeout(250);
   const m=await pg.evaluate((W)=>{const vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'};
     const hdr=document.querySelector('.header-inner');const ctl=[...hdr.querySelectorAll('a,button')].filter(vis).filter(e=>!e.parentElement.closest('a,button')).map(e=>{const r=e.getBoundingClientRect();return {c:(e.className.toString().split(' ')[0]||e.tagName),x:Math.round(r.left),w:Math.round(r.width),h:Math.round(r.height)}});
