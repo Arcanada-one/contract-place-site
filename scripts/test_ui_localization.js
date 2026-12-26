@@ -268,5 +268,68 @@ check('the one shared static 404 contains three complete language sections witho
   }
 }
 
+// Menu drawer marks the current section with aria-current="page" and a visible style rule.
+{
+  const queryOne = context.document.querySelector;
+  const menuDialog = {
+    innerHTML: '',
+    attrs: {},
+    shown: false,
+    setAttribute(name, value) {this.attrs[name] = value;},
+    querySelectorAll() {return [];},
+    showModal() {this.shown = true;},
+  };
+  context.document.querySelector = selector => selector === '#menu-dialog' ? menuDialog : queryOne(selector);
+  const drawerCurrentLinks = html => {
+    const nav = html.match(/<nav class="drawer-links">([\s\S]*?)<\/nav>/);
+    assert.ok(nav, 'drawer-links nav missing');
+    return [...nav[1].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)]
+      .filter(m => /\baria-current="page"/.test(m[1]))
+      .map(m => ({href: (m[1].match(/\bhref="([^"]*)"/) || [])[1], text: m[2]}));
+  };
+  try {
+    for (const [lang, bare, expectedHref, expectedText] of [
+      ['en', 'journal', '/en/journal/', 'Journal'],
+      ['ru', 'journal', '/ru/journal/', 'Журнал'],
+      ['zh-Hans', 'journal', '/zh-Hans/journal/', '专栏'],
+      ['en', data.journal_issues[0].route, '/en/journal/', 'Journal'],
+      ['ru', data.journal_issues[0].route, '/ru/journal/', 'Журнал'],
+      ['en', 'docs/availability', '/en/docs/', 'Engineering'],
+      ['en', 'roadmap/coordinated-work', '/en/roadmap/', 'Roadmap'],
+      ['en', 'data-compression/counting-argument', '/en/data-compression/', data.data_compression.pages.en.labels.Title],
+    ]) {
+      route(lang, bare);
+      menuDialog.innerHTML = ''; menuDialog.shown = false;
+      context.openMenu();
+      check('drawer current page ' + lang + '/' + bare, () => {
+        assert.equal(menuDialog.shown, true);
+        assert.deepEqual(drawerCurrentLinks(menuDialog.innerHTML), [{href: expectedHref, text: expectedText}]);
+      });
+    }
+    for (const [lang, bare] of [['en', ''], ['ru', ''], ['zh-Hans', ''], ['en', 'about'], ['en', 'search']]) {
+      route(lang, bare);
+      menuDialog.innerHTML = ''; menuDialog.shown = false;
+      context.openMenu();
+      check('drawer does not mis-mark ' + lang + '/' + (bare || '(home)'), () => {
+        assert.equal(menuDialog.shown, true);
+        assert.deepEqual(drawerCurrentLinks(menuDialog.innerHTML), []);
+      });
+    }
+    context.location.pathname = '/';
+    vm.runInContext('locale="en"', context);
+    menuDialog.innerHTML = ''; menuDialog.shown = false;
+    context.openMenu();
+    check('drawer does not mis-mark root /', () => {
+      assert.deepEqual(drawerCurrentLinks(menuDialog.innerHTML), []);
+    });
+  } finally {
+    context.document.querySelector = queryOne;
+  }
+  const css = fs.readFileSync(path.join(root, 'src/site/style.css'), 'utf8');
+  check('drawer current page has visible CSS mark', () => {
+    assert.match(css, /\.drawer-links a\[aria-current=page\]\s*\{[^}]*border-inline-start:/);
+  });
+}
+
 console.log(JSON.stringify({schema: 'kc-ui-localization/v1', scope: 'compiled UI and navigation; no native execution or translation acceptance', cases, journal_anchor_joins: journalJoins, programme_anchor_joins: programmeJoins, reader_title_joins: readerJoins, result: 'PASS'}));
 

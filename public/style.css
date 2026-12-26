@@ -174,6 +174,7 @@ html[data-theme=dark] {--reader-link:#83dce3;--reader-hover:#b5f4f6;--reader-vis
 .header-inner .search-trigger kbd {background:var(--surface);border-radius:.3rem}
 .nav-item:hover,.popover a:hover,.drawer-links a:hover,.footer-group a:hover {text-decoration:underline;text-underline-offset:.2em}
 .nav-item[aria-current=page] {color:var(--reader-link);box-shadow:inset 0 -2px var(--reader-link)}
+.drawer-links a[aria-current=page] {color:var(--reader-link);font-weight:600;background:var(--teal-soft);border-inline-start:3px solid var(--reader-link);padding-inline-start:9px}
 .footer-group a {text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:.2em}
 .locale-flags {display:flex;align-items:center;gap:.125rem;flex-shrink:0}
 .locale-chip {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:44px;min-width:44px;min-height:48px;padding:.2rem;gap:.12rem;border:1px solid transparent;border-radius:.65rem;color:var(--ink);text-decoration:none}
@@ -202,6 +203,7 @@ html[data-theme=dark] {--reader-link:#83dce3;--reader-hover:#b5f4f6;--reader-vis
 /* Forced colors drop box-shadow and tints and paint transparent borders, so the current page needs its own border. */
 @media(forced-colors:active) {
  .nav-item[aria-current=page]{padding-block-start:3px;border-block-end:3px solid Highlight}
+ .drawer-links a[aria-current=page]{border-inline-start:3px solid Highlight}
  .locale-chip{border:2px solid Canvas}
  .locale-chip[aria-current=page]{border-color:Highlight}
  :is(a,button,input,select,summary):focus-visible{outline-color:Highlight}
