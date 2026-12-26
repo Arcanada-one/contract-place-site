@@ -110,6 +110,7 @@ jobs:
           node --test scripts/test_lab_observation.mjs
           node --test scripts/test_retained_object_reader.mjs
           node scripts/test_analytics.js
+          node --test scripts/test_asset_versions.mjs
       - name: Check out the exact English source pin for reviewed-file regression
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
