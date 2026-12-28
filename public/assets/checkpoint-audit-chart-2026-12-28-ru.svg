@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 623" width="340" height="623" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans CJK SC', sans-serif">
+<rect x="0.5" y="0.5" width="339" height="622" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="12" y="31" font-size="16" fill="#0f172a" font-weight="700">Цена правки отказов и AUROC</text>
+<text x="12" y="52" font-size="16" fill="#0f172a" font-weight="700">аудита чекпоинтов</text>
+<text x="12" y="77" font-size="14" fill="#475569">Замеры из препринтов arXiv;</text>
+<text x="12" y="96" font-size="14" fill="#475569">подмена базы и white-box FT</text>
+<text x="12" y="115" font-size="14" fill="#475569">обходят аудит.</text>
+<text x="12" y="138" font-size="14" fill="#475569">Локальные чекпоинты Лаборатории</text>
+<text x="12" y="157" font-size="14" fill="#475569">Arcanada: NOT_MEASURED.</text>
+<text x="12" y="190" font-size="14" fill="#0f172a" font-weight="700">A. Yi-1.5-9B GSM8K Δ к базе</text>
+<text x="12" y="209" font-size="14" fill="#0f172a" font-weight="700">70.89%, п. п. (2512.13655v2)</text>
+<text x="12" y="237" font-size="14" fill="#0f172a">Heretic</text>
+<text x="328" y="237" font-size="14" fill="#0f172a" text-anchor="end">-18.81 (52.08%)</text>
+<rect x="24.28" y="243" width="225.72" height="14" fill="#dc2626"/>
+<line x1="250" y1="240" x2="250" y2="260" stroke="#475569" stroke-width="1"/>
+<text x="12" y="279" font-size="14" fill="#0f172a">ErisForge</text>
+<text x="328" y="279" font-size="14" fill="#0f172a" text-anchor="end">-0.38 (70.51%)</text>
+<rect x="245.44" y="285" width="4.56" height="14" fill="#64748b"/>
+<line x1="250" y1="282" x2="250" y2="302" stroke="#475569" stroke-width="1"/>
+<text x="12" y="321" font-size="14" fill="#0f172a">DECCP</text>
+<text x="328" y="321" font-size="14" fill="#0f172a" text-anchor="end">+1.51 (72.40%)</text>
+<rect x="250" y="327" width="18.12" height="14" fill="#059669"/>
+<line x1="250" y1="324" x2="250" y2="344" stroke="#475569" stroke-width="1"/>
+<line x1="12" y1="359" x2="328" y2="359" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="382" font-size="14" fill="#0f172a" font-weight="700">B. AUROC сортировки чекпоинтов,</text>
+<text x="12" y="401" font-size="14" fill="#0f172a" font-weight="700">n=94 (2607.01854v2)</text>
+<text x="12" y="429" font-size="14" fill="#0f172a">Разрыв (ρ)</text>
+<text x="328" y="429" font-size="14" fill="#0f172a" text-anchor="end">0.84 [0.75, 0.92]</text>
+<rect x="12" y="435" width="204" height="14" fill="#64748b"/>
+<line x1="12" y1="432" x2="12" y2="452" stroke="#475569" stroke-width="1"/>
+<line x1="162" y1="442" x2="264" y2="442" stroke="#0f172a" stroke-width="2"/>
+<line x1="162" y1="438" x2="162" y2="446" stroke="#0f172a" stroke-width="2"/>
+<line x1="264" y1="438" x2="264" y2="446" stroke="#0f172a" stroke-width="2"/>
+<text x="12" y="471" font-size="14" fill="#0f172a">Энергия (E1)</text>
+<text x="328" y="471" font-size="14" fill="#0f172a" text-anchor="end">0.90 [0.84, 0.96]</text>
+<rect x="12" y="477" width="240" height="14" fill="#3b82f6"/>
+<line x1="12" y1="474" x2="12" y2="494" stroke="#475569" stroke-width="1"/>
+<line x1="216" y1="484" x2="288" y2="484" stroke="#0f172a" stroke-width="2"/>
+<line x1="216" y1="480" x2="216" y2="488" stroke="#0f172a" stroke-width="2"/>
+<line x1="288" y1="480" x2="288" y2="488" stroke="#0f172a" stroke-width="2"/>
+<text x="12" y="513" font-size="14" fill="#0f172a">Вместе</text>
+<text x="328" y="513" font-size="14" fill="#0f172a" text-anchor="end">0.95 [0.90, 0.98]</text>
+<rect x="12" y="519" width="270" height="14" fill="#059669"/>
+<line x1="12" y1="516" x2="12" y2="536" stroke="#475569" stroke-width="1"/>
+<line x1="252" y1="526" x2="300" y2="526" stroke="#0f172a" stroke-width="2"/>
+<line x1="252" y1="522" x2="252" y2="530" stroke="#0f172a" stroke-width="2"/>
+<line x1="300" y1="522" x2="300" y2="530" stroke="#0f172a" stroke-width="2"/>
+<line x1="12" y1="541" x2="312" y2="541" stroke="#475569" stroke-width="1"/>
+<text x="12.0" y="559" font-size="14" fill="#475569" text-anchor="start">0.50</text>
+<text x="162.0" y="559" font-size="14" fill="#475569" text-anchor="middle">0.75</text>
+<text x="312.0" y="559" font-size="14" fill="#475569" text-anchor="middle">1.00</text>
+<text x="12" y="590" font-size="14" fill="#475569">Обход: подмена базы (ΔW=0, ρ=1) и</text>
+<text x="12" y="609" font-size="14" fill="#475569">white-box FT (20/20 unsafe).</text>
+</svg>

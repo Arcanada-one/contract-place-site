@@ -831,6 +831,25 @@
           "sha256": "eadf567467d0918aa37506df0637d438c3d0ae6396a665c137a039bcb8e2d0d2"
         }
       }
+    },
+    {
+      "slug": "when-checkpoint-audits-fail-without-attested-bases-2026-12-28",
+      "date": "2026-12-28",
+      "folder": "2026-12-28-when-checkpoint-audits-fail-without-attested-bases",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "cf0c7a511880b6c39b98b0753be16142d0306d6449d4744ef18380ede9a946d0"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "2f28a30fe63c98a86de23df10c1ba56e79b6c2136dc074a0436ae35af97793ba"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "c3bc59eb15c541224a1004a9fc2c155992e19dd49ce17c5c205e43713f7a2fed"
+        }
+      }
     }
   ]
 }

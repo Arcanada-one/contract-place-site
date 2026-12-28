@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 564" width="340" height="564" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans CJK SC', sans-serif">
+<rect x="0.5" y="0.5" width="339" height="563" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="12" y="31" font-size="16" fill="#0f172a" font-weight="700">拒答编辑损失与检查点筛查 AUROC</text>
+<text x="12" y="56" font-size="14" fill="#475569">来源：公开 arXiv 论文；伪造基座与白盒微</text>
+<text x="12" y="75" font-size="14" fill="#475569">调均可绕过筛查。</text>
+<text x="12" y="98" font-size="14" fill="#475569">Arcanada 实验室本地检查点：NOT_MEASURED。</text>
+<text x="12" y="131" font-size="14" fill="#0f172a" font-weight="700">A. Yi-1.5-9B GSM8K 较基座 70.89% 变化</text>
+<text x="12" y="150" font-size="14" fill="#0f172a" font-weight="700">（arXiv:2512.13655v2）</text>
+<text x="12" y="178" font-size="14" fill="#0f172a">Heretic</text>
+<text x="328" y="178" font-size="14" fill="#0f172a" text-anchor="end">-18.81 (52.08%)</text>
+<rect x="24.28" y="184" width="225.72" height="14" fill="#dc2626"/>
+<line x1="250" y1="181" x2="250" y2="201" stroke="#475569" stroke-width="1"/>
+<text x="12" y="220" font-size="14" fill="#0f172a">ErisForge</text>
+<text x="328" y="220" font-size="14" fill="#0f172a" text-anchor="end">-0.38 (70.51%)</text>
+<rect x="245.44" y="226" width="4.56" height="14" fill="#64748b"/>
+<line x1="250" y1="223" x2="250" y2="243" stroke="#475569" stroke-width="1"/>
+<text x="12" y="262" font-size="14" fill="#0f172a">DECCP</text>
+<text x="328" y="262" font-size="14" fill="#0f172a" text-anchor="end">+1.51 (72.40%)</text>
+<rect x="250" y="268" width="18.12" height="14" fill="#059669"/>
+<line x1="250" y1="265" x2="250" y2="285" stroke="#475569" stroke-width="1"/>
+<line x1="12" y1="300" x2="328" y2="300" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="323" font-size="14" fill="#0f172a" font-weight="700">B. 检查点筛查 AUROC，n=94</text>
+<text x="12" y="342" font-size="14" fill="#0f172a" font-weight="700">（arXiv:2607.01854v2）</text>
+<text x="12" y="370" font-size="14" fill="#0f172a">间隙 (ρ)</text>
+<text x="328" y="370" font-size="14" fill="#0f172a" text-anchor="end">0.84 [0.75, 0.92]</text>
+<rect x="12" y="376" width="204" height="14" fill="#64748b"/>
+<line x1="12" y1="373" x2="12" y2="393" stroke="#475569" stroke-width="1"/>
+<line x1="162" y1="383" x2="264" y2="383" stroke="#0f172a" stroke-width="2"/>
+<line x1="162" y1="379" x2="162" y2="387" stroke="#0f172a" stroke-width="2"/>
+<line x1="264" y1="379" x2="264" y2="387" stroke="#0f172a" stroke-width="2"/>
+<text x="12" y="412" font-size="14" fill="#0f172a">能量 (E1)</text>
+<text x="328" y="412" font-size="14" fill="#0f172a" text-anchor="end">0.90 [0.84, 0.96]</text>
+<rect x="12" y="418" width="240" height="14" fill="#3b82f6"/>
+<line x1="12" y1="415" x2="12" y2="435" stroke="#475569" stroke-width="1"/>
+<line x1="216" y1="425" x2="288" y2="425" stroke="#0f172a" stroke-width="2"/>
+<line x1="216" y1="421" x2="216" y2="429" stroke="#0f172a" stroke-width="2"/>
+<line x1="288" y1="421" x2="288" y2="429" stroke="#0f172a" stroke-width="2"/>
+<text x="12" y="454" font-size="14" fill="#0f172a">联合信号</text>
+<text x="328" y="454" font-size="14" fill="#0f172a" text-anchor="end">0.95 [0.90, 0.98]</text>
+<rect x="12" y="460" width="270" height="14" fill="#059669"/>
+<line x1="12" y1="457" x2="12" y2="477" stroke="#475569" stroke-width="1"/>
+<line x1="252" y1="467" x2="300" y2="467" stroke="#0f172a" stroke-width="2"/>
+<line x1="252" y1="463" x2="252" y2="471" stroke="#0f172a" stroke-width="2"/>
+<line x1="300" y1="463" x2="300" y2="471" stroke="#0f172a" stroke-width="2"/>
+<line x1="12" y1="482" x2="312" y2="482" stroke="#475569" stroke-width="1"/>
+<text x="12.0" y="500" font-size="14" fill="#475569" text-anchor="start">0.50</text>
+<text x="162.0" y="500" font-size="14" fill="#475569" text-anchor="middle">0.75</text>
+<text x="312.0" y="500" font-size="14" fill="#475569" text-anchor="middle">1.00</text>
+<text x="12" y="531" font-size="14" fill="#475569">绕过边界：伪造基座 (ΔW=0, ρ=1) 与白盒微</text>
+<text x="12" y="550" font-size="14" fill="#475569">调 (20/20 不安全)。</text>
+</svg>
