@@ -42,7 +42,7 @@ html[data-theme=dark] .hero-art-bg{background-image:linear-gradient(90deg,#111c2
 .reader-contents .toc-level-3{padding-left:14px;font-size:0.875rem}
 .publication-record .article-aside [aria-current=page]{color:var(--teal);font-weight:600}
 .source-body{min-width:0;overflow-x:auto}
-.source-body table,.journal-body table{display:block;max-width:100%;overflow-x:auto;margin-block:24px}
+.source-body table,.journal-body table{display:block;max-width:100%;overflow-x:auto;margin-block:24px;border:1px solid var(--line-strong);border-radius:5px}
 .source-body th,.source-body td{min-width:115px}
 .source-body pre{overflow-x:auto;max-width:100%;white-space:pre;color:var(--ink)}
 .source-body math[display=block]{display:block;max-width:100%;overflow-x:auto;margin-block:22px;padding-block:6px}
@@ -230,8 +230,8 @@ html[data-theme=dark] {--reader-link:#83dce3;--reader-hover:#b5f4f6;--reader-vis
 
 /* Full supplied Journal illustrations retain their aspect ratio and open in the accessible lightbox. */
 .journal-body p,.journal-body li{overflow-wrap:anywhere}
-.journal-body .table-scroll table{display:table;margin-block:0}
-.source-body .table-scroll table{display:table;margin:0;overflow:visible;max-width:none}
+.journal-body .table-scroll table{display:table;margin-block:0;border:0;border-radius:0}
+.source-body .table-scroll table{display:table;margin:0;overflow:visible;max-width:none;border:0;border-radius:0}
 .source-body pre,.journal-body pre,.publication-body pre{overflow-x:auto;max-width:100%;white-space:pre;color:var(--ink);background:var(--subtle);border:1px solid var(--line-strong);border-radius:6px;padding:14px 16px}
 .journal-body figure{margin:28px 0}.journal-body figure img{display:block;max-width:100%;height:auto}.journal-body figcaption{font:0.8125rem/1.5 var(--sans);color:var(--muted);margin-top:10px}
 .journal-cover-trigger{position:relative;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line-strong);background:var(--subtle)}
