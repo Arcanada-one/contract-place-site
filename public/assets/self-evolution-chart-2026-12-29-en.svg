@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 620" width="340" height="620" role="img" aria-label="RSIBench held-out regression rates and SkillsBench pass-rate deltas">
+  <rect x="0" y="0" width="340" height="620" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans CJK SC', sans-serif" fill="#0f172a">
+    <text x="12" y="28" font-size="18" font-weight="700">Self-Editing Regressions vs</text>
+    <text x="12" y="50" font-size="18" font-weight="700">Skill-Context Gains</text>
+    <text x="12" y="72" font-size="14" fill="#475569">arXiv benchmarks; RSIBench 1 run (multi-seed</text>
+    <text x="12" y="90" font-size="14" fill="#475569">NOT_MEASURED); SkillsBench excludes security.</text>
+    <text x="12" y="122" font-size="15" font-weight="600">A. RSIBench Regressions (2612.41450v1)</text>
+    <text x="12" y="148" font-size="14">Unrestricted (4/21)</text>
+    <rect x="12" y="156" width="76.0" height="18" rx="2" fill="#f59e0b"/>
+    <text x="96.0" y="170" font-size="14" font-weight="600">19.0%</text>
+    <text x="12" y="200" font-size="14">Codex/Claude L1 (3/9)</text>
+    <rect x="12" y="208" width="133.2" height="18" rx="2" fill="#ea580c"/>
+    <text x="153.2" y="222" font-size="14" font-weight="600">33.3%</text>
+    <text x="12" y="252" font-size="14">Single-surface (10/19)</text>
+    <rect x="12" y="260" width="210.4" height="18" rx="2" fill="#dc2626"/>
+    <text x="230.4" y="274" font-size="14" font-weight="600">52.6%</text>
+    <line x1="12" y1="306" x2="328" y2="306" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="12" y="334" font-size="15" font-weight="600">B. SkillsBench Pass Δ, pp (2602.12670v4)</text>
+    <text x="12" y="360" font-size="14">1 skill (N=23)</text>
+    <rect x="12" y="368" width="180.0" height="18" rx="2" fill="#3b82f6"/>
+    <text x="200.0" y="382" font-size="14" font-weight="600">+18.0 pp</text>
+    <text x="12" y="412" font-size="14">2–3 skills (N=43)</text>
+    <rect x="12" y="420" width="190.0" height="18" rx="2" fill="#059669"/>
+    <text x="210.0" y="434" font-size="14" font-weight="600">+19.0 pp</text>
+    <text x="12" y="464" font-size="14">≥4 skills (N=21)</text>
+    <rect x="12" y="472" width="101.0" height="18" rx="2" fill="#f59e0b"/>
+    <text x="121.0" y="486" font-size="14" font-weight="600">+10.1 pp</text>
+    <text x="12" y="516" font-size="14">Comprehensive prose</text>
+    <rect x="12" y="524" width="7.0" height="18" rx="2" fill="#64748b"/>
+    <text x="27.0" y="538" font-size="14" font-weight="600">+0.7 pp</text>
+    <text x="12" y="578" font-size="14" fill="#475569">RSIBench: 100 tasks, 7 models;</text>
+<text x="12" y="598" font-size="14" fill="#475569">SkillsBench: 87 tasks.</text>
+  </g>
+</svg>

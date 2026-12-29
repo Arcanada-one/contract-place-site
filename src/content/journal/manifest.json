@@ -850,6 +850,25 @@
           "sha256": "c3bc59eb15c541224a1004a9fc2c155992e19dd49ce17c5c205e43713f7a2fed"
         }
       }
+    },
+    {
+      "slug": "why-autonomous-agents-degrade-during-self-evolution-2026-12-29",
+      "date": "2026-12-29",
+      "folder": "2026-12-29-why-autonomous-agents-degrade-during-self-evolution",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "a499d56abbd997bfc2149ad1606bd81503d27d4c077570f79262ac8b22d9d7b1"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "9b22e03f05b57c725b82715f05e9aace11631592e8d45c6bdeafd62f3559405e"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "79d5d3aa5b5ba70220b808c82a97b7a6fc86460dc09a7ddc4eb0c917013d666d"
+        }
+      }
     }
   ]
 }
