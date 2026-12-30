@@ -869,6 +869,25 @@
           "sha256": "79d5d3aa5b5ba70220b808c82a97b7a6fc86460dc09a7ddc4eb0c917013d666d"
         }
       }
+    },
+    {
+      "slug": "aivss-independent-outcomes-2026-12-30",
+      "date": "2026-12-30",
+      "folder": "2026-12-30-aivss-independent-outcomes",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "64a5327fe65ed3260297775f0c2fdecf4326e8e83ecd68fec938fd6e231c9fcb"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "15c22cd464b0ca5cf60c2123d561d088b90f7894edbd6fdd06a57a3afe9bc480"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "dae33dad2eaa00b1a5d52094c6e798c7beb93359c5ddc7ab9c0d256973094283"
+        }
+      }
     }
   ]
 }
