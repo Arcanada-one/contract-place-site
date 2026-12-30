@@ -31,6 +31,7 @@ python3 -B scripts/check_roadmap.py public --source-dir /absolute/path/to/knowle
 python3 -B scripts/test_build.py
 python3 -B scripts/test_journal.py
 python3 -B scripts/test_feeds.py
+python3 -B scripts/test_svg_assets.py
 python3 -B scripts/test_renditions.py
 ROADMAP_SOURCE_DIR=/absolute/path/to/knowledge-contract-roadmap python3 -B scripts/test_roadmap.py
 node scripts/test_search.js
