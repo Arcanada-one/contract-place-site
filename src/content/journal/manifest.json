@@ -888,6 +888,25 @@
           "sha256": "dae33dad2eaa00b1a5d52094c6e798c7beb93359c5ddc7ab9c0d256973094283"
         }
       }
+    },
+    {
+      "slug": "why-multi-step-agents-silently-regress-2026-12-31",
+      "date": "2026-12-31",
+      "folder": "2026-12-31-why-multi-step-agents-silently-regress",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "28dc9a0bbec4688fbb5a8f0573668f2cc2d585aaf554b8bc03939a24edd7c257"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "b9e17bb65edae23b0324a6daf81bdcd02975a0c1462779ca0d6040964ff6d68d"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "6a8e3fa8c50a47381c25edbfcfdf34a6f288b08901c4aaa9f51d2a972e2b4a59"
+        }
+      }
     }
   ]
 }

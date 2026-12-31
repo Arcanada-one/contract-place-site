@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 620" width="340" height="620" role="img" aria-label="Регрессии 3DGameAgentBench и полнота ограничений при сжатии">
+  <rect x="0" y="0" width="340" height="620" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans CJK SC', sans-serif" fill="#0f172a">
+    <text x="12" y="28" font-size="18" font-weight="700">Регрессии агентов и полнота</text>
+    <text x="12" y="50" font-size="18" font-weight="700">ограничений при сжатии</text>
+    <text x="12" y="72" font-size="14" fill="#475569">Статьи arXiv; эффект в Лаборатории</text>
+    <text x="12" y="90" font-size="14" fill="#475569">Арканада: NOT_MEASURED.</text>
+    <text x="12" y="122" font-size="15" font-weight="600">A. 3DGameAgentBench (2612.41291v1)</text>
+    <text x="12" y="148" font-size="14">Ранний сбой (25/53)</text>
+    <rect x="12" y="156" width="118.0" height="18" rx="2" fill="#dc2626"/>
+    <text x="138.0" y="170" font-size="14" font-weight="600">47,2%</text>
+    <text x="12" y="200" font-size="14">Поймано в середине (84/196)</text>
+    <rect x="12" y="208" width="107.2" height="18" rx="2" fill="#f59e0b"/>
+    <text x="127.2" y="222" font-size="14" font-weight="600">42,9%</text>
+    <text x="12" y="252" font-size="14">VLM без вердикта (5788/26775)</text>
+    <rect x="12" y="260" width="54.1" height="18" rx="2" fill="#64748b"/>
+    <text x="74.1" y="274" font-size="14" font-weight="600">21,6%</text>
+    <line x1="12" y1="306" x2="328" y2="306" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="12" y="334" font-size="15" font-weight="600">B. Полнота C (arXiv:2608.22752v1)</text>
+    <text x="12" y="360" font-size="14">TypeCompact, 5 раундов</text>
+    <rect x="12" y="368" width="240.0" height="18" rx="2" fill="#059669"/>
+    <text x="260.0" y="382" font-size="14" font-weight="600">96%</text>
+    <text x="12" y="412" font-size="14">/compact, 1 раунд</text>
+    <rect x="12" y="420" width="132.5" height="18" rx="2" fill="#f59e0b"/>
+    <text x="152.5" y="434" font-size="14" font-weight="600">53%</text>
+    <text x="12" y="464" font-size="14">LLMLingua-2</text>
+    <rect x="12" y="472" width="52.5" height="18" rx="2" fill="#ea580c"/>
+    <text x="72.5" y="486" font-size="14" font-weight="600">21%</text>
+    <text x="12" y="516" font-size="14">/compact, 5 раундов</text>
+    <rect x="12" y="524" width="25.0" height="18" rx="2" fill="#dc2626"/>
+    <text x="45.0" y="538" font-size="14" font-weight="600">10%</text>
+    <text x="12" y="578" font-size="14" fill="#475569">3DGameAgentBench: 65 игр, 25 конф.;</text>
+    <text x="12" y="598" font-size="14" fill="#475569">AgentArtifactCorpus: 396 934 артефакта.</text>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 620" width="340" height="620" role="img" aria-label="3DGameAgentBench regressions and Compaction Cliff C-recall">
+  <rect x="0" y="0" width="340" height="620" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans CJK SC', sans-serif" fill="#0f172a">
+    <text x="12" y="28" font-size="18" font-weight="700">Multi-Turn Regressions &amp;</text>
+    <text x="12" y="50" font-size="18" font-weight="700">Compaction Constraint Recall</text>
+    <text x="12" y="72" font-size="14" fill="#475569">Published arXiv benchmarks; Arcanada</text>
+    <text x="12" y="90" font-size="14" fill="#475569">Laboratory live effect: NOT_MEASURED.</text>
+    <text x="12" y="122" font-size="15" font-weight="600">A. 3DGameAgentBench (2612.41291v1)</text>
+    <text x="12" y="148" font-size="14">Earlier-turn fail (25/53)</text>
+    <rect x="12" y="156" width="118.0" height="18" rx="2" fill="#dc2626"/>
+    <text x="138.0" y="170" font-size="14" font-weight="600">47.2%</text>
+    <text x="12" y="200" font-size="14">Midpoint caught (84/196)</text>
+    <rect x="12" y="208" width="107.2" height="18" rx="2" fill="#f59e0b"/>
+    <text x="127.2" y="222" font-size="14" font-weight="600">42.9%</text>
+    <text x="12" y="252" font-size="14">VLM unresolved (5788/26775)</text>
+    <rect x="12" y="260" width="54.1" height="18" rx="2" fill="#64748b"/>
+    <text x="74.1" y="274" font-size="14" font-weight="600">21.6%</text>
+    <line x1="12" y1="306" x2="328" y2="306" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="12" y="334" font-size="15" font-weight="600">B. Compaction C-Recall (2608.22752v1)</text>
+    <text x="12" y="360" font-size="14">TypeCompact 5-rnd</text>
+    <rect x="12" y="368" width="240.0" height="18" rx="2" fill="#059669"/>
+    <text x="260.0" y="382" font-size="14" font-weight="600">96%</text>
+    <text x="12" y="412" font-size="14">/compact 1-rnd</text>
+    <rect x="12" y="420" width="132.5" height="18" rx="2" fill="#f59e0b"/>
+    <text x="152.5" y="434" font-size="14" font-weight="600">53%</text>
+    <text x="12" y="464" font-size="14">LLMLingua-2</text>
+    <rect x="12" y="472" width="52.5" height="18" rx="2" fill="#ea580c"/>
+    <text x="72.5" y="486" font-size="14" font-weight="600">21%</text>
+    <text x="12" y="516" font-size="14">/compact 5-rnd</text>
+    <rect x="12" y="524" width="25.0" height="18" rx="2" fill="#dc2626"/>
+    <text x="45.0" y="538" font-size="14" font-weight="600">10%</text>
+    <text x="12" y="578" font-size="14" fill="#475569">3DGameAgentBench: 65 games, 25 configs;</text>
+    <text x="12" y="598" font-size="14" fill="#475569">AgentArtifactCorpus: 396,934 artifacts.</text>
+  </g>
+</svg>
