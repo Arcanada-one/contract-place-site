@@ -124,11 +124,12 @@ def decorate_inline_links(html: str) -> str:
         href_match = re.search(r'\bhref="([^"]*)"', attrs)
         if not href_match:
             return match.group(0)
-        href = href_match.group(1)
+        # Pandoc has escaped the address once already; escape() below must see the plain one.
+        href = unescape(href_match.group(1))
         if href.startswith("https://"):
             return f'<a href="{escape(href, quote=True)}" rel="noopener noreferrer">{inner}</a>'
         text = unescape(re.sub(r"<[^>]+>", "", inner))
-        if re.search(r'(?:^|\s)class="email"(?=\s|$)', attrs) and unescape(href) == "mailto:" + text:
+        if re.search(r'(?:^|\s)class="email"(?=\s|$)', attrs) and href == "mailto:" + text:
             return escape(text)
         return escape(f"[{text}]({href})")
 

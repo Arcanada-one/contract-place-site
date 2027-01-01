@@ -406,6 +406,12 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(audit.errors[-1]["code"], "SOURCE_BODY")
         self.assertEqual(render_body("[contact](mailto:contact@example.org)"), "<p>[contact](mailto:contact@example.org)</p>")
 
+    def test_link_with_several_query_parameters_is_escaped_once(self) -> None:
+        from build_journal import render_body
+        html = render_body("[record](https://example.org/fetch?db=pmc&id=7)")
+        self.assertIn('href="https://example.org/fetch?db=pmc&amp;id=7"', html)
+        self.assertEqual(render_body("[a](http://example.org/?x=1&y=2)"), "<p>[a](http://example.org/?x=1&amp;y=2)</p>")
+
     def test_ast_oracle_emphasis_and_relative_link_labels(self) -> None:
         body = (
             "## *Heading*\n\n**Correction**: Read [*the follow-up*](/en/journal/follow-up/) "
