@@ -907,6 +907,25 @@
           "sha256": "6a8e3fa8c50a47381c25edbfcfdf34a6f288b08901c4aaa9f51d2a972e2b4a59"
         }
       }
+    },
+    {
+      "slug": "post-labor-institutional-transition-2027-01-01",
+      "date": "2027-01-01",
+      "folder": "2027-01-01-post-labor-institutional-transition",
+      "languages": {
+        "en": {
+          "file": "en.md",
+          "sha256": "adfbd99d67b29a6cf9abf39af664c3482085b4b46e6fd92740e10be16f911c6d"
+        },
+        "ru": {
+          "file": "ru.md",
+          "sha256": "9a1f6c070ca44cf75be56a4286c1c5180715dcfa84b229dc0e12f6c4b3e3c2fc"
+        },
+        "zh-Hans": {
+          "file": "zh-Hans.md",
+          "sha256": "5b764cdd09febb073cd58a56bf3f9b04d210fbb6018e30db877551e466290653"
+        }
+      }
     }
   ]
 }
